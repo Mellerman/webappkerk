@@ -17,497 +17,568 @@
    "rol": "titel",
    "tekst": "Welkom in deze dienst vanuit de Grote Kerk Aanvang: 08:45 uur Ds. S.J. Verheij Thema: een open deur?",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 2,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 95: 4 WPs 72: 1, 2, 7 Ps 34: 1, 4 Ps 40: 8 Ps 34: 9 WLd 209: 1, 3, 4, 5 Psalm 34: 1-9 Mattheüs 5: 1-12",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 3,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 4,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. HGJS Kerkrentmeesterlijk Behee",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 5,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 95: 4 WPs 72: 1, 2, 7 Ps 34: 1, 4 Ps 40: 8 Ps 34: 9 WLd 209: 1, 3, 4, 5 Psalm 34: 1-9 Mattheüs 5: 1-12",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 6,
    "rol": "welkom",
    "tekst": "Welkom in deze dienst Voorganger: Ds. S.J. Verheij Organist: Martin Zonnenberg",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 7,
    "rol": "vast",
    "tekst": "Welkom en mededelingen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 8,
    "rol": "lied_titel",
    "tekst": "Psalm 95: 4",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 9,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 10,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 11,
    "rol": "vast",
    "tekst": "Stil gebed, votum en groet",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": "votum"
   },
   {
    "nr": 12,
    "rol": "lied_titel",
    "tekst": "Psalm 34: 1, 4",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 13,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 14,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 15,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 16,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 17,
    "rol": "wet",
    "tekst": "De Wet van God",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "wet"
   },
   {
    "nr": 18,
    "rol": "geloofsbelijdenis",
    "tekst": "Geloofsbelijdenis",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 19,
    "rol": "lied_titel",
    "tekst": "Psalm 34: 9",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 20,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 21,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 22,
    "rol": "vast",
    "tekst": "Formulier om het Heilig Avondmaal te houden (eerste gedeelte)",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "formulier"
   },
   {
    "nr": 23,
    "rol": "vast",
    "tekst": "G ebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "gebed"
   },
   {
    "nr": 24,
    "rol": "schriftlezing_titel",
    "tekst": "Schriftlezing Psalm 34: 1, 4 Mattheüs 5: 1-12",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "schriftlezing"
   },
   {
    "nr": 25,
    "rol": "bijbeltekst",
    "tekst": "Psalmen 34 : 1 - 9",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 26,
    "rol": "bijbeltekst",
    "tekst": "1 Een psalm van David; toen hij zijn gezicht had vertrokken bij Abimelech, die hem verdreef, zodat hij ervandoor ging. 2 Ik zal de HEERE te allen tijde loven, a",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 27,
    "rol": "bijbeltekst",
    "tekst": "horen en verblijd zijn. 4 Maak de HEERE met mij groot, gimel laten wij tezamen Zijn Naam roemen. 5 Ik heb de HEERE gezocht en Hij heeft mij geantwoord, daleth e",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 28,
    "rol": "bijbeltekst",
    "tekst": "van schaamte. 7 Deze ellendige riep en de HEERE hoorde; zain Hij verloste hem uit al zijn benauwdheden. 8 De engel van de HEERE legert zich cheth rondom hen die",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 29,
    "rol": "bijbeltekst",
    "tekst": "toevlucht neemt.",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 30,
    "rol": "bijbeltekst",
    "tekst": "Matteüs 5 : 1 - 12",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 31,
    "rol": "bijbeltekst",
    "tekst": "1 Toen Jezus de menigte zag, ging Hij de berg op, en nadat Hij was gaan zitten , kwamen Zijn discipelen bij Hem. 2 En Hij opende Zijn mond en onderwees hen. Hij",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 32,
    "rol": "bijbeltekst",
    "tekst": "vertroost worden . 5 Zalig zijn de zachtmoedigen , want zij zullen de aarde beërven . 6 Zalig zijn zij die hongeren en dorsten naar de gerechtigheid , want zij ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 33,
    "rol": "bijbeltekst",
    "tekst": "8 Zalig zijn de reinen van hart, want zij zullen God zien. 9 Zalig zijn de vredestichters, want zij zullen Gods kinderen genoemd worden. 10 Zalig zijn zij die v",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 34,
    "rol": "bijbeltekst",
    "tekst": "en door te liegen allerlei kwaad tegen u spreekt, omwille van Mij. 12 Verblijd en verheug u, want uw loon is groot in de hemelen, want zo hebben ze de profeten ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 35,
    "rol": "kerntekst",
    "tekst": "Kerntekst 3 Zalig zijn de armen van geest, want van hen is het Koninkrijk der hemelen. 4 Zalig zijn zij die treuren, want zij zullen vertroost worden. 5 Zalig z",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 36,
    "rol": "thema",
    "tekst": "Thema: een open deur?",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 37,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 38,
    "rol": "mededeling",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 39,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 40,
    "rol": "lied_titel",
    "tekst": "Weerklank Psalm 72: 1, 2 , 7",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 41,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 42,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. HGJS Kerkrentmeesterlijk Behee",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 43,
    "rol": "lied_titel",
    "tekst": "Weerklank Psalm 71: 1, 2, 7",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 44,
    "rol": "lied_titel",
    "tekst": "Weerklank lied 72: 1, 2 en 7",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 45,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 46,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 47,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 48,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 49,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 50,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 51,
    "rol": "verkondiging",
    "tekst": "Verkondiging Psalm 34: 1-9 Mattheüs 5: 1-12",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "verkondiging"
   },
   {
    "nr": 52,
    "rol": "kerntekst",
    "tekst": "Kerntekst 3 Zalig zijn de armen van geest, want van hen is het Koninkrijk der hemelen. 4 Zalig zijn zij die treuren, want zij zullen vertroost worden. 5 Zalig z",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 53,
    "rol": "thema",
    "tekst": "Thema: een open deur?",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 54,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 55,
    "rol": "lied_titel",
    "tekst": "Psalm 40: 8",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 56,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 57,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 58,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 59,
    "rol": "vast",
    "tekst": "Dankgebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "dankgebed"
   },
   {
    "nr": 60,
    "rol": "lied_titel",
    "tekst": "Weerklank Lied 209: 1, 3, 4, 5",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 61,
    "rol": "lied_titel",
    "tekst": "Weerklank lied 209: 1, 3, 4 en 5",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 62,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 63,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 64,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 65,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 66,
    "rol": "vast",
    "tekst": "Zegen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "zegen"
   },
   {
    "nr": 67,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 68,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 69,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. HGJS Kerkrentmeesterlijk Behee",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 70,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 71,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   }
  ],
  "liedplekken": [
@@ -527,10 +598,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 95: 4",
    "voorzang": true,
-   "nummer": 95
+   "nummer": 95,
+   "blok": null,
+   "soort": "voorzang"
   },
   {
-   "naam": "Lied 2 (na Stil gebed, votum en groet)",
+   "naam": "Lied 2 (na votum en groet)",
    "titel_dia": 12,
    "titel_dias": [
     12
@@ -547,10 +620,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 34: 1, 4",
    "voorzang": false,
-   "nummer": 34
+   "nummer": 34,
+   "blok": "votum",
+   "soort": "na_votum"
   },
   {
-   "naam": "Lied 3 (na Geloofsbelijdenis)",
+   "naam": "Lied 3 (na de wet)",
    "titel_dia": 19,
    "titel_dias": [
     19
@@ -565,10 +640,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 34: 9",
    "voorzang": false,
-   "nummer": 34
+   "nummer": 34,
+   "blok": "wet",
+   "soort": "na_wet"
   },
   {
-   "naam": "Lied 4 (na Preek)",
+   "naam": "Lied 4 (vóór de preek)",
    "titel_dia": 40,
    "titel_dias": [
     40,
@@ -589,10 +666,12 @@
    "weg_titels": [],
    "voorbeeld": "Weerklank Psalm 72: 1, 2 , 7",
    "voorzang": false,
-   "nummer": 72
+   "nummer": 72,
+   "blok": "schriftlezing",
+   "soort": "voor_preek"
   },
   {
-   "naam": "Lied 5 (na Preek)",
+   "naam": "Lied 5 (na de preek)",
    "titel_dia": 55,
    "titel_dias": [
     55
@@ -608,10 +687,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 40: 8",
    "voorzang": false,
-   "nummer": 40
+   "nummer": 40,
+   "blok": "verkondiging",
+   "soort": "na_preek"
   },
   {
-   "naam": "Lied 6 (na Dankgebed)",
+   "naam": "Lied 6 (slotlied)",
    "titel_dia": 60,
    "titel_dias": [
     60,
@@ -629,7 +710,9 @@
    "weg_titels": [],
    "voorbeeld": "Weerklank Lied 209: 1, 3, 4, 5",
    "voorzang": false,
-   "nummer": 209
+   "nummer": 209,
+   "blok": "dankgebed",
+   "soort": "slot"
   }
  ]
 }

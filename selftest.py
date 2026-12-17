@@ -307,8 +307,102 @@ def test_profielen():
             fout(f"dopelingen in '{tekst}': {vind_dopelingen(tekst)}, verwacht {verwacht}")
 
 
+def test_liturgie_labels():
+    """Echte liturgieen (mailstijl): labels voor het lied, Weerklank midden in
+    de regel en zonder verzen, tafelregels, bestandsnaam met datum/tijd."""
+    from liturgie_parser import (parse_muziekmomenten, voorganger_uit_regel,
+                                 vind_datum, _DATUM_COMPACT)
+    tekst = ("Voorzang Weerklank lied 47:1\n"
+             "Ps. 80:1,2\n"
+             "Na lezing wet: Weerklank 419:1,2\n"
+             "De belijdende leden zingen Weerklank 421'Als ik' (2x)\n"
+             "Ps. 89:1,9\n"
+             "Aan de tafel: 1e tafel: Ps. 32:3  3e of 4e: Ps. 32:4")
+    momenten = parse_muziekmomenten(tekst)
+    gezien = [(m["soort"], m["nummer"], m["verzen"], m.get("liturgie_label")) for m in momenten]
+    verwacht = [("Lied", "047", [1], "Voorzang"),
+                ("Psalm", "080", [1, 2], None),
+                ("Lied", "419", [1, 2], "Na lezing wet"),
+                ("Lied", "421", [], "De belijdende leden zingen"),
+                ("Psalm", "089", [1, 9], None),
+                ("Psalm", "032", [3, 4], "Aan de tafel: 1e tafel")]
+    if gezien != verwacht:
+        fout(f"liedregels met labels: {gezien}, verwacht {verwacht}")
+    # bestandsnaam
+    regel = "20260628 GK Liturgie avonddienst 1800 wijk4 ds SJ Verheijvoortzetting"
+    if voorganger_uit_regel(regel) != "SJ Verheij":
+        fout(f"voorganger uit '{regel}': {voorganger_uit_regel(regel)}")
+    regel = "20261129 GK Liturgie tweede morgendienst 1100 wijk4 ds sj Verheij HA"
+    if voorganger_uit_regel(regel) != "SJ Verheij":
+        fout(f"voorganger uit '{regel}': {voorganger_uit_regel(regel)}")
+    if str(vind_datum([regel])) != "2026-11-29":
+        fout(f"datum uit bestandsnaam: {vind_datum([regel])}")
+    # label uit de liturgie -> soort liedplek
+    from template_analyse import liedsoort_uit_label
+    for label, soort in [("Na lezing wet", "na_wet"), ("Voor preek", "voor_preek"),
+                         ("Slotlied", "slot"), ("Toezingen", "toezingen"),
+                         ("De belijdende leden zingen", "belijdende_leden"),
+                         ("Voorbereiden tafel", "voorbereiding_tafel"),
+                         ("Na de bediening HA", "bediening"), ("Voorzang", "voorzang"),
+                         (None, None)]:
+        if liedsoort_uit_label(label) != soort:
+            fout(f"liedsoort_uit_label('{label}'): {liedsoort_uit_label(label)}, verwacht {soort}")
+
+
+def test_liederen_verdelen():
+    """Liederen gaan op de plek waar hun label bij past; wat niet past wordt
+    een extra lied, een plek zonder lied blijft leeg."""
+    from profielen import laad_profielen, verdeel_liederen
+    profielen = laad_profielen(DATA)
+    # soorten liedplekken per meegeleverd profiel
+    for slug, soorten in {
+            "avondmaal": ["voorzang", "na_votum", "na_wet", "voor_preek", "na_preek",
+                          "voorbereiding_tafel", "bediening", "slot"],
+            "belijdenis": ["voorzang", "na_votum", "na_wet", "voor_preek", "na_preek",
+                           "belijdende_leden", "na_geloofsbelijdenis", "slot"],
+            "avondmaal_voortzetting": ["voorzang", "na_votum", "voorbereiding_tafel", "bediening",
+                                       "voor_preek", "na_preek", "slot"]}.items():
+        if slug not in profielen:
+            continue
+        gezien = [pl.get("soort") for pl in profielen[slug]["liedplekken"]]
+        if gezien != soorten:
+            fout(f"{slug}: soorten liedplekken {gezien}, verwacht {soorten}")
+    if "avondmaal" not in profielen or "belijdenis" not in profielen:
+        return
+
+    def m(nr, label=None):
+        return {"soort": "Psalm", "nummer": nr, "verzen": [1], "liturgie_label": label,
+                "label_soort": None, "ruwe_tekst": f"Psalm {nr}"}
+    from template_analyse import liedsoort_uit_label
+    def momenten(*items):
+        uit = []
+        for nr, label in items:
+            x = m(nr, label)
+            x["label_soort"] = liedsoort_uit_label(label)
+            uit.append(x)
+        return uit
+    # HA zonder lied na de wet: die plek blijft leeg, niets schuift op
+    rijen = verdeel_liederen(momenten(("1", "Voorzang"), ("2", None), ("3", "Voor preek"),
+                                      ("4", "Na preek"), ("5", "Voorbereiden tafel"),
+                                      ("6", "Aan de tafel"), ("7", "Slotlied")),
+                             profielen["avondmaal"]["liedplekken"])
+    per_soort = {r["soort"]: (r["moment"] or {}).get("nummer") for r in rijen if r.get("plek") is not None}
+    if per_soort.get("na_wet") or per_soort.get("voor_preek") != "3" or per_soort.get("bediening") != "6":
+        fout(f"avondmaal verdelen: {per_soort}")
+    # belijdenis met een lied meer dan er plekken zijn -> extra lied
+    rijen = verdeel_liederen(momenten(("1", "Voorzang"), ("2", None), ("3", None), ("4", None),
+                                      ("5", None), ("6", "De belijdende leden zingen"),
+                                      ("7", "Toezingen"), ("8", "Na het belijden"), ("9", "Slotlied")),
+                             profielen["belijdenis"]["liedplekken"])
+    extra = [r["moment"]["nummer"] for r in rijen if r.get("plek") is None and r.get("moment")]
+    geplaatst = [r["moment"]["nummer"] for r in rijen if r.get("moment")]
+    if extra != ["7"] or geplaatst != [str(i) for i in range(1, 10)]:
+        fout(f"belijdenis verdelen: extra {extra}, volgorde {geplaatst}")
+
+
 if __name__ == "__main__":
-    for test in (test_rooster, test_herkenning, test_sjabloon, test_data, test_profielen):
+    for test in (test_rooster, test_herkenning, test_sjabloon, test_data, test_profielen,
+                 test_liturgie_labels, test_liederen_verdelen):
         try:
             test()
         except Exception as e:  # een crash in een test is zelf ook een fout

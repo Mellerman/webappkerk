@@ -41,6 +41,8 @@ from bijbeltekst import (STANDAARD_VERTALING, splits_verwijzingen, verwijzing_op
 from dienstverslag import schrijf_dienstverslag
 from liturgie_parser import (herstel_kern_thema, parse_liturgie,
                              parse_muziekmomenten, parse_psalmregel)
+from profielen import verdeel_liederen
+from template_analyse import liedsoort_uit_label
 from psalmrooster_lookup import zoek_voorzang, _laad_rooster as _laad_psalmrooster
 from collecterooster_lookup import zoek_collectedoelen
 from weerklank import verwerk_zip
@@ -66,13 +68,56 @@ def _service_profiles():
     return profielen
 
 
-def _muziek_rijen(liturgie, profielen):
-    """Rijen voor de kaart 'Liederen per liedplek': de liederen uit de liturgie,
-    aangevuld met lege rijen tot het grootste aantal liedplekken van een profiel
-    (zo kun je op het controlescherm nog van dienstopbouw wisselen)."""
-    momenten = list(liturgie.get("muziekmomenten") or [])
-    meeste = max([len(p.get("liedplekken") or []) for p in profielen.values()] + [len(momenten)])
-    return momenten + [None] * (meeste - len(momenten))
+def _plek_code(rij):
+    """Code voor het verborgen veld muziek_plek[]: 'p3' = liedplek 3; 'x:p3' = extra
+    lied achter plek 3; 'x:m:wet:p3' = extra lied na het blok 'wet' (anders achter plek 3)."""
+    if rij.get("plek") is not None:
+        return f"p{rij['plek']}"
+    code = "x"
+    if rij.get("na_mijlpaal"):
+        code += f":m:{rij['na_mijlpaal']}"
+    if rij.get("na_plek") is not None:
+        code += f":p{rij['na_plek']}"
+    return code
+
+
+def _uit_plek_code(code):
+    code = code or ""
+    if re.fullmatch(r"p\d+", code):
+        return {"plek": int(code[1:])}
+    if code.startswith("x"):
+        m_mp, m_p = re.search(r":m:([a-z_]+)", code), re.search(r":p(\d+)", code)
+        return {"plek": None, "na_mijlpaal": m_mp.group(1) if m_mp else None,
+                "na_plek": int(m_p.group(1)) if m_p else None}
+    return None
+
+
+def _wk_voor_opbouw(weerklank_afbeeldingen, liedrijen_formulier):
+    """Weerklank-zipjes staan per rij van het controlescherm ('0', '1', ...); de
+    opbouw van een voorbeeld-profiel wil ze per liedplek ('3') of per extra lied
+    ('x<k>', k = plaats in liturgie['liedrijen'])."""
+    if not liedrijen_formulier:
+        return weerklank_afbeeldingen
+    res = {k: v for k, v in (weerklank_afbeeldingen or {}).items() if not k.isdigit()}
+    for i, k, rij in liedrijen_formulier:
+        plaatjes = (weerklank_afbeeldingen or {}).get(str(i))
+        if plaatjes:
+            res[str(rij["plek"]) if rij.get("plek") is not None else f"x{k}"] = plaatjes
+    return res
+
+
+def _profiel_rijen(liturgie, profielen):
+    """Per dienstopbouw (voorbeeld-profiel) de liedrijen van het controlescherm: de
+    liederen uit de liturgie verdeeld over de liedplekken (profielen.verdeel_liederen)."""
+    momenten = liturgie.get("muziekmomenten") or []
+    res = {}
+    for slug, profiel in profielen.items():
+        if profiel.get("kind") != "voorbeeld":
+            continue
+        res[slug] = [{"naam": r["naam"], "tekst": (r["moment"].get("ruwe_tekst") or regel_tekst(r["moment"]))
+                      if r["moment"] else "", "code": _plek_code(r)}
+                     for r in verdeel_liederen(momenten, profiel.get("liedplekken") or [])]
+    return res
 
 
 def _geheime_sleutel():
@@ -354,16 +399,20 @@ def parse():
     if liturgie.get("datum") and liturgie.get("aanvangstijd") and liturgie.get("kerk") \
             and "voorzang" not in (liturgie.get("secties") or {}):
         voorzang, _ = _voorzang_uit_rooster(liturgie["datum"], liturgie["aanvangstijd"], liturgie["kerk"])
-        if voorzang:
-            liturgie.setdefault("secties", {})["voorzang"] = voorzang
-            if profielen.get(liturgie.get("dienstprofiel"), {}).get("kind") == "voorbeeld":
-                liturgie.setdefault("muziekmomenten", []).insert(0, voorzang)
-    # Heeft de gekozen dienstopbouw een voorzang-plek, maar is er geen voorzang (niet in
-    # de liturgie, niet in het rooster)? Dan die plek leeg laten in plaats van alle
-    # liederen een plek op te schuiven.
-    plekken = profielen.get(liturgie.get("dienstprofiel"), {}).get("liedplekken") or []
-    if plekken and plekken[0].get("voorzang") and "voorzang" not in (liturgie.get("secties") or {}):
-        liturgie.setdefault("muziekmomenten", []).insert(0, None)
+        eigen_voorzang = next((m for m in liturgie.get("muziekmomenten") or []
+                               if liedsoort_uit_label((m or {}).get("liturgie_label")) == "voorzang"), None)
+        if eigen_voorzang or voorzang:
+            liturgie.setdefault("secties", {})["voorzang"] = eigen_voorzang or voorzang
+        if voorzang and not eigen_voorzang:
+            liturgie.setdefault("muziekmomenten", []).insert(
+                0, {**voorzang, "liturgie_label": "Voorzang",
+                    "ruwe_tekst": "Voorzang: " + (voorzang.get("ruwe_tekst") or regel_tekst(voorzang))})
+    # Liederen per dienstopbouw verdelen over de liedplekken (labels uit de liturgie
+    # zoals 'Voor preek', 'Toezingen'); geen voorzang = die plek blijft leeg.
+    profiel_rijen = _profiel_rijen(liturgie, profielen)
+    aantal_rijen = max([len(r) for r in profiel_rijen.values()] + [1])
+    gekozen_rijen = profiel_rijen.get(liturgie.get("dienstprofiel")) or []
+    muziek_weergave = (gekozen_rijen + [{"naam": "", "tekst": "", "code": ""}] * aantal_rijen)[:aantal_rijen]
 
     return render_template(
         "review.html",
@@ -372,7 +421,8 @@ def parse():
         weerklank_rijen=_weerklank_rijen(liturgie),
         sectie_volgorde=SECTIE_VOLGORDE,
         wk_namen=[r["naam"] for r in _weerklank_rijen(liturgie)],
-        muziek_weergave=_muziek_rijen(liturgie, profielen),
+        muziek_weergave=muziek_weergave,
+        profiel_rijen=profiel_rijen,
         dienstprofielen=profielen,
         gekozen_profiel=liturgie.get("dienstprofiel", "standard"),
     )
@@ -388,12 +438,23 @@ def generate():
     profile_cfg = profiles.get(service_profile, {})
     liturgie["dienstprofiel"] = service_profile
 
+    liedrijen_formulier = []      # (formulier-index, rij) -- voor de Weerklank-zipjes
     if profile_cfg.get("kind") == "voorbeeld":
-        muziek = []
-        for ruw in request.form.getlist("muziekmomenten[]"):
+        muziek, liedrijen = [], []
+        codes = request.form.getlist("muziek_plek[]")
+        for i, ruw in enumerate(request.form.getlist("muziekmomenten[]")):
             parsed_lijst = parse_muziekmomenten(ruw.strip()) if ruw.strip() else []
-            muziek.append(parsed_lijst[0] if parsed_lijst else None)
+            parsed = parsed_lijst[0] if parsed_lijst else None
+            muziek.append(parsed)
+            plaats = _uit_plek_code(codes[i] if i < len(codes) else f"p{i}")
+            if plaats is None or (plaats.get("plek") is None and not parsed):
+                continue
+            rij = {**plaats, "moment": parsed,
+                   "soort": liedsoort_uit_label((parsed or {}).get("liturgie_label")) if parsed else None}
+            liedrijen.append(rij)
+            liedrijen_formulier.append((i, len(liedrijen) - 1, rij))
         liturgie["muziekmomenten"] = muziek
+        liturgie["liedrijen"] = liedrijen
 
     if "dopelingen" in request.form:
         liturgie["dopelingen"] = [n.strip() for n in re.split(r",|\ben\b|&|\n",
@@ -611,7 +672,7 @@ def generate():
             aanvangstijd=aanvangstijd,
             collectedoelen=collectedoelen,
             bijbel_vertaling=bijbel_vertaling,
-            weerklank_afbeeldingen=weerklank_afbeeldingen or None,
+            weerklank_afbeeldingen=_wk_voor_opbouw(weerklank_afbeeldingen, liedrijen_formulier) or None,
             bevindingen=bevindingen,
             service_profile=service_profile,
         )

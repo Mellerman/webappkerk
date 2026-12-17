@@ -191,7 +191,92 @@ def analyseer(pptx_pad):
         if info["tekst"] or info["plaatjes"]:
             vorige_rol = rol
     _nabewerking(dias)
+    _zet_mijlpalen(dias)
     return dias
+
+
+# Dia's die een blok van de dienst beginnen. Een blok loopt tot de volgende
+# mijlpaal; als de liturgie een andere volgorde heeft (bv. eerst de bediening,
+# dan de wet) verschuift profiel_assemble hele blokken.
+_MIJLPAAL_TEKST = [
+    ("votum", r"votum"),
+    ("formulier", r"^(?:vervolg\s+)?(?:lezing\s+)?formulier"),
+    ("bediening", r"^(?:viering\s+(?:van\s+het\s+)?heilig\s+avondmaal|voortzetting\s+en\s+dankzegging"
+                  r"|bediening\s+(?:van\s+de\s+)?heilige\s+doop)"),
+    ("afleggen", r"^afleggen"),
+    ("bevestiging", r"^\(?her\)?bevestiging|^ambtsdragersbevestiging"),
+    ("persoonlijk_woord", r"^persoonlijk\s+woord"),
+    ("slot_formulier", r"^slot\s+(?:van\s+het\s+)?formulier"),
+    ("dankgebed", r"^dankgebed"),
+    ("gebed", r"^gebed$"),
+    ("zegen", r"^zegen"),
+]
+
+
+def mijlpaal_van(d, vorige=None):
+    """Mijlpaal-sleutel van een dia (of None). `vorige` = de niet-lege dia ervoor."""
+    rol = d.get("rol")
+    if rol in ("wet", "geloofsbelijdenis"):
+        # wet en geloofsbelijdenis wisselen elkaar af en staan naast elkaar: één blok
+        if vorige and vorige.get("rol") in ("wet", "geloofsbelijdenis"):
+            return None
+        return "wet"
+    if rol == "schriftlezing_titel":
+        return "schriftlezing"
+    if rol in ("verkondiging", "catechismus", "doop_namen"):
+        return {"doop_namen": "doop"}.get(rol, rol)
+    if rol != "vast" or not d.get("tekst"):
+        return None
+    kop = re.sub(r"\s+", " ", (d.get("kop") or d["tekst"])).strip().lower()
+    if kop == "geloofsbelijdenis":
+        return "geloofsbelijdenis"      # losse geloofsbelijdenis (bv. in het belijdenisformulier)
+    for sleutel, patroon in _MIJLPAAL_TEKST:
+        if re.search(patroon, kop):
+            return sleutel
+    return None
+
+
+def _zet_mijlpalen(dias):
+    vorige = None
+    for d in dias:
+        d["mijlpaal"] = None if d.get("leeg") else mijlpaal_van(d, vorige)
+        if not d.get("leeg"):
+            vorige = d
+
+
+# Soorten liedplekken, en hoe een label uit de liturgie heet ('Voor preek:', ...)
+LIEDSOORTEN = {
+    "voorzang": "voorzang", "na_votum": "na votum en groet", "na_wet": "na de wet",
+    "voor_preek": "vóór de preek", "na_preek": "na de preek", "voorbereiding_tafel": "bij voorbereiding tafel",
+    "bediening": "bij de bediening", "belijdende_leden": "belijdende leden", "toezingen": "toezingen",
+    "na_geloofsbelijdenis": "na de geloofsbelijdenis", "slot": "slotlied", "overig": "",
+}
+_LABEL_SOORT = [
+    ("voorzang", r"voorzang|aanvangs(?:psalm|lied)|intocht"),
+    ("voorbereiding_tafel", r"voorbereid\w*\s+(?:van\s+)?(?:de\s+)?tafel|bij\s+voorbereiding"),
+    ("bediening", r"tafel|bediening|tijdens\s+de\s+viering|uitdeling"),
+    ("belijdende_leden", r"belijdende\s+leden|(?:nieuwe\s+)?lidmaten\s+zingen"),
+    ("toezingen", r"toe\s*(?:zingen|gezongen)|na\s+de\s+doop"),
+    ("na_geloofsbelijdenis", r"na\s+het\s+belijden|na\s+de\s+(?:apostolische\s+)?geloofsbelijdenis|apostolische"),
+    ("na_wet", r"na\s+(?:de\s+)?(?:lezing\s+)?(?:van\s+)?(?:de\s+)?(?:wet|tien\s+geboden|leefregels)"),
+    ("voor_preek", r"v[oó][oó]r\s+(?:de\s+)?(?:preek|verkondiging|prediking)|na\s+(?:de\s+)?(?:schrift)?lezing"),
+    ("na_preek", r"na\s+(?:de\s+)?(?:preek|verkondiging|prediking)"),
+    ("slot", r"slot(?:lied|zang|psalm)?\b|na\s+(?:het\s+)?dankgebed|zegen"),
+    ("na_votum", r"na\s+(?:het\s+)?(?:votum|groet)"),
+]
+# waar een extra lied met dit soort label komt als er geen passende liedplek is
+SOORT_MIJLPAAL = {"na_wet": "wet", "bediening": "bediening", "voorbereiding_tafel": "formulier",
+                  "na_preek": "verkondiging", "slot": "dankgebed", "na_votum": "votum",
+                  "na_geloofsbelijdenis": "geloofsbelijdenis", "belijdende_leden": "afleggen"}
+
+
+def liedsoort_uit_label(label):
+    """'Voor preek' -> 'voor_preek', 'Na lezing wet' -> 'na_wet', ... (of None)."""
+    t = (label or "").lower()
+    for soort, patroon in _LABEL_SOORT:
+        if re.search(patroon, t):
+            return soort
+    return None
 
 
 def _buren(dias, i):
@@ -265,6 +350,7 @@ def liedplekken(dias):
     """
     plekken = []
     laatste_kop = None
+    laatste_mijlpaal = None
     votum_gezien = False
     open_titel = None          # plek met alleen titel(s) en nog geen verzen
     leeg_sinds = []            # lege dia's sinds de laatste titel/vers van de huidige plek
@@ -272,6 +358,10 @@ def liedplekken(dias):
         if "votum" in (d.get("tekst") or "").lower():
             votum_gezien = True
         rol = d["rol"]
+        if d.get("mijlpaal"):
+            laatste_mijlpaal = d["mijlpaal"]
+            if plekken and "_volgende" not in plekken[-1]:
+                plekken[-1]["_volgende"] = d["mijlpaal"]
         if d.get("leeg"):
             if plekken and rol == "vast":
                 leeg_sinds.append(d["nr"])
@@ -297,7 +387,7 @@ def liedplekken(dias):
             plek = {"naam": naam, "titel_dia": d["nr"], "titel_dias": [d["nr"]], "vers_dias": [],
                     "leeg_dias": [], "leeg_voor_eerste": False, "leeg_tussen": False,
                     "weg_titels": [], "voorbeeld": d["tekst"], "voorzang": voorzang,
-                    "nummer": nummer, "_laatst_vers": False}
+                    "nummer": nummer, "_laatst_vers": False, "_mijlpaal_voor": laatste_mijlpaal}
             plekken.append(plek)
             open_titel = plek
             leeg_sinds = []
@@ -326,13 +416,56 @@ def liedplekken(dias):
         if d["tekst"] and rol not in ("lied_vers", "bijbeltekst", "mededeling", "collecte",
                                       "catechismus_tekst"):
             laatste_kop = _korte_kop(d)
-    for plek in plekken:
-        plek.pop("_laatst_vers", None)
-        # na samenvoegen van titels: hernummeren
+    vorige_mp = object()
     for i, plek in enumerate(plekken):
-        if not plek["voorzang"]:
+        plek.pop("_laatst_vers", None)
+        mp_voor, mp_na = plek.pop("_mijlpaal_voor", None), plek.pop("_volgende", None)
+        plek["blok"] = mp_voor
+        uit_titel = _plek_soort_uit_titel(plek)
+        if uit_titel:
+            plek["soort"] = uit_titel
+        elif mp_voor == vorige_mp and mp_voor is not None:
+            # tweede lied in hetzelfde blok (bv. toezingen, daarna het lied vóór de preek)
+            plek["soort"] = "voor_preek" if mp_na == "verkondiging" else (
+                "slot" if i == len(plekken) - 1 else "overig")
+        else:
+            plek["soort"] = _plek_soort(plek, mp_voor, mp_na, is_laatste=(i == len(plekken) - 1))
+        vorige_mp = mp_voor
+        if plek["voorzang"]:
+            plek["naam"] = "Voorzang"
+        elif LIEDSOORTEN.get(plek["soort"]):
+            plek["naam"] = f"Lied {i + 1} ({LIEDSOORTEN[plek['soort']]})"
+        else:   # geen bekende soort: 'na <kop van de dia ervoor>'
             plek["naam"] = re.sub(r"^Lied \d+", f"Lied {i + 1}", plek["naam"])
     return plekken
+
+
+def _plek_soort_uit_titel(plek):
+    if plek["voorzang"]:
+        return "voorzang"
+    titel = (plek.get("voorbeeld") or "").lower()
+    if re.match(r"\s*bij\s+(?:de\s+)?voorbereiding", titel):
+        return "voorbereiding_tafel"
+    if re.match(r"\s*bij\s+de\s+bediening", titel):
+        return "bediening"
+    if re.match(r"\s*toezingen", titel):
+        return "toezingen"
+    return None
+
+
+def _plek_soort(plek, mijlpaal_voor, mijlpaal_na, is_laatste=False):
+    """Wat voor liedplek is dit? Uit de titel ('Bij de bediening ...') en de
+    mijlpalen ervoor en erna."""
+    uit_titel = _plek_soort_uit_titel(plek)
+    if uit_titel:
+        return uit_titel
+    titel = (plek.get("voorbeeld") or "").lower()
+    if mijlpaal_na == "verkondiging" and mijlpaal_voor in ("schriftlezing", "catechismus", "gebed", None):
+        return "voor_preek"
+    return {"votum": "na_votum", "wet": "na_wet", "verkondiging": "na_preek", "afleggen": "belijdende_leden",
+            "geloofsbelijdenis": "na_geloofsbelijdenis", "dankgebed": "slot",
+            "doop": "toezingen", "bediening": "bediening"}.get(mijlpaal_voor,
+                                                                              "slot" if is_laatste else "overig")
 
 
 def _korte_kop(d):
@@ -355,7 +488,8 @@ def maak_profiel(dias, *, slug, label, template_file, herken_woorden=None):
         "template_file": template_file,
         "herken_woorden": herken_woorden or [],
         "dias": [{"nr": d["nr"], "rol": d["rol"], "tekst": d["tekst"],
-                  "leeg": bool(d.get("leeg")), "plaatjes": d.get("plaatjes", 0)} for d in dias],
+                  "leeg": bool(d.get("leeg")), "plaatjes": d.get("plaatjes", 0),
+                  "mijlpaal": d.get("mijlpaal")} for d in dias],
         "liedplekken": liedplekken(dias),
     }
 

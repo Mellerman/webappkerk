@@ -62,7 +62,12 @@ _PSALMREGEL_PATROON = re.compile(
     re.IGNORECASE)
 # Regel zonder soortwoord: 'Weerklank 192: 1, 2' -> nummer = Liednummer
 _WEERKLANK_ZONDER_SOORT = re.compile(
-    r"^\s*(?:weerklank|wk)\s*:?\s*(?:lied\s*:?\s*)?(\d{1,3})\b(.*)$",
+    r"(?<![a-z])(?:weerklank|wk)\s*:?\s*(?:lied\s*:?\s*)?(\d{1,3})(?!\d)(.*)$",
+    re.IGNORECASE)
+# Begin van één liedverwijzing ergens in een regel (voor regels met meer liederen)
+_LIED_BEGIN = re.compile(
+    r"(?<![a-z])(?:(?:weerklank|wk)\s*:?\s*(?:lied\s*:?\s*)?"
+    r"|(?:w?ps\.?|psalm|lied|w?ld|gezang|w?gz\.?|w?gez\.?)\s*:?\s*)\d{1,3}(?!\d)",
     re.IGNORECASE)
 
 
@@ -101,7 +106,7 @@ def parse_psalmregel(tekst):
     else:
         # geen psalm/lied-woord gevonden: alleen zinvol als er wél een
         # Weerklank-markering staat ('Weerklank 192: 1, 2')
-        m2 = _WEERKLANK_ZONDER_SOORT.match(tekst)
+        m2 = _WEERKLANK_ZONDER_SOORT.search(tekst)
         if not m2 or not is_wk:
             return None
         nummer = m2.group(1).zfill(3)
@@ -141,8 +146,9 @@ def parse_psalmregel(tekst):
         if vm.group(2):
             herhaal.append(v)
 
-    if not verzen:
+    if not verzen and not re.search(r"weerklank", tekst, re.IGNORECASE):
         return None
+    # 'De belijdende leden zingen Weerklank 421' (zonder verzen): het hele lied
 
     # alleen échte psalmen (zonder Weerklank-markering) en de 12 gezangen uit
     # de eigen bibliotheek (Gezang 1-12, zonder Weerklank-markering) komen uit
@@ -166,39 +172,108 @@ def verzen_label(parsed):
     'Psalm 43: 3, 4, 5 (Weerklank)'."""
     verzen_str = ", ".join(str(v) for v in parsed['verzen'])
     soort = parsed['soort'] if parsed['bundel'] == 'OB' else "Lied"
-    label = f"{soort} {int(parsed['nummer'])}{parsed.get('suffix', '')}: {verzen_str}"
+    label = f"{soort} {int(parsed['nummer'])}{parsed.get('suffix', '')}"
+    if verzen_str:
+        label += f": {verzen_str}"
     if parsed['bundel'] == 'Wk':
         label += " (Weerklank)"
     return label
 
 
+_VERS_LIJST_NA = re.compile(
+    r"\s*[:.,]?\s*(?:\d{1,3}(?:\s*her)?(?:\s*(?:,|&|\ben\b|-|\u2013|t/?m|tot\s+en\s+met)\s*(?=\d))?)*",
+    re.IGNORECASE)
+
+
+def _label_schoon(tekst):
+    return re.sub(r"[\s:;,\-\u2013]+$", "", re.sub(r"^[\s:;,\-\u2013]+", "", tekst or "")).strip() or None
+
+
 def parse_muziekmomenten(tekst):
     """Leest liedverwijzingen in documentvolgorde, ook als een liturgieregel
-    meerdere momenten bevat (zoals '1e tafel ... , laatste tafel ...')."""
+    meerdere liederen bevat ('1e tafel: Ps. 32:3  3e of 4e: Ps. 32:4').
+
+    Elk lied krijgt als 'label' de tekst die ervoor staat ('Voor preek',
+    'Na lezing wet', 'Toezingen', 'De belijdende leden zingen'); daarmee
+    kiest een dienstopbouw de juiste liedplek (zie profielen.verdeel_liederen).
+    Op een tafel-regel worden verzen van hetzelfde lied samengevoegd
+    (Ps 32: 3, 4: één lied, gezongen aan de verschillende tafels)."""
     momenten = []
+    na_preek = False
     for regel in (tekst or "").splitlines():
-        stukken = re.split(r"(?=\blaatste\s+tafel\b)", regel, flags=re.IGNORECASE)
-        for stuk in stukken:
-            label = "Bij voorbereiding tafel" if re.search(
-                r"voorbereid(?:en|ing)?\s+(?:van\s+)?(?:de\s+)?tafel|voorbereiding\s+tafel",
-                stuk, re.IGNORECASE) else None
-            gebed_des_heeren = re.search(r"gebed\s+des\s+heeren", stuk, re.IGNORECASE)
-            if gebed_des_heeren:
-                verzen = re.search(r"gebed\s+des\s+heeren\D*([0-9][0-9, en]*)", stuk, re.IGNORECASE)
-                if verzen:
-                    parsed = parse_psalmregel("Gezang 5: " + verzen.group(1))
-                    if parsed:
-                        parsed["label"] = "Gebed des Heeren"
-                        parsed["ruwe_tekst"] = stuk.strip()
-                        momenten.append(parsed)
-                continue
-            parsed = parse_psalmregel(stuk)
-            if parsed:
-                parsed["label"] = label
-                parsed["ruwe_tekst"] = stuk.strip()
-                momenten.append(parsed)
+        if not regel.strip():
+            continue
+        # een losse regel 'Preek' tussen de liederen: het lied ervoor is vóór de
+        # preek, het eerste lied erna na de preek
+        if re.fullmatch(r"\s*(?:preek|verkondiging|prediking|predicatie)\s*[.:]?\s*", regel, re.IGNORECASE):
+            if momenten and not momenten[-1].get("liturgie_label"):
+                momenten[-1]["liturgie_label"] = "Voor preek"
+            na_preek = True
+            continue
+        aantal_voor = len(momenten)
+        _lees_liedregel(regel, momenten)
+        if na_preek and len(momenten) > aantal_voor:
+            if not momenten[aantal_voor].get("liturgie_label"):
+                momenten[aantal_voor]["liturgie_label"] = "Na preek"
+            na_preek = False
+    for m in momenten:
+        m.pop("_regel", None)
     return momenten
 
+
+def _lees_liedregel(regel, momenten):
+    """Voegt de liederen van één liturgieregel toe aan momenten."""
+    gebed_des_heeren = re.search(r"gebed\s+des\s+heeren", regel, re.IGNORECASE)
+    if gebed_des_heeren:
+        verzen = re.search(r"gebed\s+des\s+heeren\D*([0-9][0-9, en]*)", regel, re.IGNORECASE)
+        if verzen:
+            parsed = parse_psalmregel("Gezang 5: " + verzen.group(1))
+            if parsed:
+                parsed["label"] = "Gebed des Heeren"
+                parsed["liturgie_label"] = _label_schoon(regel[:gebed_des_heeren.start()])
+                parsed["ruwe_tekst"] = regel.strip()
+                momenten.append(parsed)
+        return
+    begins = [m.start() for m in _LIED_BEGIN.finditer(regel)]
+    if len(begins) <= 1:
+        parsed = parse_psalmregel(regel)
+        if parsed:
+            voor = regel[:begins[0]] if begins else ""
+            parsed["liturgie_label"] = _label_schoon(voor)
+            if re.search(r"voorbereid(?:en|ing)?\s+(?:van\s+)?(?:de\s+)?tafel", regel, re.IGNORECASE):
+                parsed["label"] = "Bij voorbereiding tafel"
+            else:
+                parsed["label"] = None
+            parsed["ruwe_tekst"] = regel.strip()
+            momenten.append(parsed)
+        return
+    # meerdere liederen op één regel: elk stuk = verwijzing + verzen
+    regel_label = _label_schoon(regel[:begins[0]])
+    stukken, vorige_eind = [], 0
+    for i, b in enumerate(begins):
+        einde = begins[i + 1] if i + 1 < len(begins) else len(regel)
+        ref = _LIED_BEGIN.match(regel, b)
+        verzen_eind = ref.end() + _VERS_LIJST_NA.match(regel, ref.end()).end() - ref.end()
+        stuk = regel[b:einde] if i + 1 == len(begins) else regel[b:verzen_eind]
+        parsed = parse_psalmregel(stuk)
+        if parsed:
+            parsed["liturgie_label"] = _label_schoon(regel[vorige_eind:b]) or regel_label
+            parsed["label"] = None
+            parsed["ruwe_tekst"] = (f"{parsed['liturgie_label']}: " if parsed["liturgie_label"] else "") + stuk.strip()
+            stukken.append(parsed)
+        vorige_eind = verzen_eind
+    tafel = re.search(r"tafel|bediening", regel, re.IGNORECASE)
+    for parsed in stukken:
+        vorige = momenten[-1] if momenten else None
+        if (tafel and vorige is not None and vorige.get("_regel") == regel
+                and (vorige["soort"], vorige["nummer"], vorige["bundel"]) ==
+                    (parsed["soort"], parsed["nummer"], parsed["bundel"])):
+            vorige["verzen"] += [v for v in parsed["verzen"] if v not in vorige["verzen"]]
+            vorige["ruwe_tekst"] = regel.strip()
+            continue
+        if tafel:
+            parsed["_regel"] = regel
+        momenten.append(parsed)
 
 
 # ---------------------------------------------------------------------------
@@ -740,7 +815,8 @@ def docx_naar_tekst(pad):
             text=True,
             check=True,
         )
-        return out.stdout
+        # pandoc-markdown zet een backslash voor leestekens (\'Heer\' , 1\.): weghalen
+        return re.sub(r"\\([\\`*_{}\[\]()#+\-.!'\"<>|~^$])", r"\1", out.stdout)
     except (FileNotFoundError, subprocess.CalledProcessError):
         from docx import Document
 
@@ -788,6 +864,10 @@ def _naam_na_titel(rest):
     """Pakt de naam die direct na 'ds.' staat: initialen, tussenvoegsels en
     hoofdletter-woorden, tot het eerste leesteken/cijfer/kleine woord."""
     tokens = []
+    # 'ds sj Verheij' (bestandsnaam): initialen zonder punten in kleine letters
+    rest = re.sub(r"^(\s*)([a-z]{1,3})(\s+)(?=[A-Z])",
+                  lambda m: m.group(0) if m.group(2) in _TUSSENVOEGSELS
+                  else m.group(1) + m.group(2).upper() + m.group(3), rest)
     for woord in rest.split():
         eind_leesteken = woord[-1] in ",;:)-\u2013\u2014|"
         kaal = woord.strip(",;:()|-\u2013\u2014")
@@ -806,9 +886,22 @@ def _naam_na_titel(rest):
     # minstens één echte achternaam (dus niet alleen initialen/tussenvoegsels)
     if not any(t[0].isupper() and not _INITIALEN.match(t) for t in tokens):
         return None
+    # bestandsnamen als '..._ds_SJ_Verheij_HA' of '..._Verheijvoortzetting':
+    # het soort dienst hoort niet bij de naam
+    while tokens and tokens[-1].lower() in _DIENST_ACHTERVOEGSELS:
+        tokens.pop()
+    if tokens:
+        tokens[-1] = re.sub(r"(?<=[a-z]{2})(" + "|".join(sorted((a for a in _DIENST_ACHTERVOEGSELS if len(a) > 3),
+                            key=len, reverse=True)) + r")$", "", tokens[-1])
     while tokens and tokens[-1].lower() in _TUSSENVOEGSELS:
         tokens.pop()
+    if not any(t[0].isupper() and not _INITIALEN.match(t) for t in tokens):
+        return None
     return " ".join(tokens) or None
+
+
+_DIENST_ACHTERVOEGSELS = {"ha", "ob", "vb", "nb", "hd", "voortzetting", "nabetrachting", "voorbereiding",
+                          "dankzegging", "doop", "doopdienst", "bevestiging", "belijdenis", "avondmaal"}
 
 
 def tokens_heeft_geen_achternaam(tokens):
@@ -885,6 +978,8 @@ _WEEKDAGEN = {"maandag": 0, "dinsdag": 1, "woensdag": 2, "donderdag": 3,
 _DATUM_MET_MAAND = re.compile(
     rf"(?<![\d:.])(\d{{1,2}})(?:e|ste|de)?[\s\-]+({_MAAND_ALT})\b\.?(?:[\s,\-]+(\d{{4}}))?", re.IGNORECASE)
 _DATUM_NUMERIEK = re.compile(r"(?<![\d:.])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?![\d:])")
+# '20260322' (bestandsnaam)
+_DATUM_COMPACT = re.compile(r"(?<!\d)(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?!\d)")
 _WEEKDAG_ZOEK = re.compile(r"(?<![a-z])(" + "|".join(_WEEKDAGEN) + ")", re.IGNORECASE)
 
 
@@ -923,6 +1018,12 @@ def vind_datum(regels, vandaag=None):
             d = _kies_jaar(dag, maand, weekdag, vandaag)
             if d:
                 return d.isoformat()
+        m = _DATUM_COMPACT.search(regel)
+        if m:
+            try:
+                return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+            except ValueError:
+                pass
         m = _DATUM_NUMERIEK.search(regel)
         if m:
             dag, maand, jaar = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -938,6 +1039,8 @@ _TIJD_MET_CONTEXT = re.compile(
     r"\b(?:aanvang(?:stijd)?|begin(?:tijd)?|tijdstip|tijd|om|vanaf|start)\b\s*:?\s*(?:ca\.?\s*)?"
     r"(\d{1,2})(?:\s*[:.]\s*([0-5]\d))?\s*(?:uur|u|h)?(?![\d:.,])", re.IGNORECASE)
 _TIJD_MET_UUR = re.compile(r"(?<![\d:.,])(\d{1,2})(?:\s*[:.]\s*([0-5]\d))?\s*(?:uur|u)\b", re.IGNORECASE)
+# 'morgendienst 1045' / 'avonddienst_1800' (bestandsnaam)
+_TIJD_COMPACT = re.compile(r"dienst\W{0,3}([01]\d|2[0-3])([0-5]\d)(?!\d)", re.IGNORECASE)
 _TIJD_LOS = re.compile(r"(?<![\d:.,])(\d{1,2})\s*[:.]\s*([0-5]\d)(?![\d:.,])")
 
 
@@ -956,7 +1059,7 @@ def vind_aanvangstijd(titelregels, regels):
     for regel in titelregels:
         if begint_met_boeknaam(regel):
             continue
-        for patroon in (_TIJD_MET_CONTEXT, _TIJD_MET_UUR, _TIJD_LOS):
+        for patroon in (_TIJD_MET_CONTEXT, _TIJD_MET_UUR, _TIJD_LOS, _TIJD_COMPACT):
             m = patroon.search(regel)
             if m:
                 t = _tijd_normaliseren(m.group(1), m.group(2))

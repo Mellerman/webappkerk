@@ -133,7 +133,7 @@ def _meld(bevindingen, tekst):
     console (zoals voorheen) én -- als de aanroeper een lijst meegeeft -- in
     het dienstverslag dat na het genereren naar schijf wordt geschreven
     (zie dienstverslag.py)."""
-    if bevindingen is not None:
+    if bevindingen is not None and tekst not in bevindingen:
         bevindingen.append(tekst)
     print(tekst)
 
@@ -198,10 +198,11 @@ def _sectie_titel(parsed_regel):
                             for v in parsed_regel.get("verzen", []))
     soort = parsed_regel.get("soort", "Lied")
     nummer = _nummer_tekst(parsed_regel)
+    achter = f": {verzen_str}" if verzen_str else ""     # 'Weerklank Lied 421' (hele lied)
     if parsed_regel.get("bundel") == "Wk":
         prefix = "Wk " if soort == "Psalm" else "Weerklank "
-        return f"{prefix}{soort} {nummer}: {verzen_str}"
-    return f"{soort} {nummer}: {verzen_str}"
+        return f"{prefix}{soort} {nummer}{achter}"
+    return f"{soort} {nummer}{achter}"
 
 
 def _vul_muziekmoment(ws, slot_config, parsed_regel, psalm_index,

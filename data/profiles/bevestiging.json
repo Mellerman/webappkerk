@@ -17,504 +17,576 @@
    "rol": "titel",
    "tekst": "Welkom in deze dienst vanuit de Grote Kerk Aanvang: 10 :45 uur Ds. P.D. Teeuw Serie ‘Lukas 9 – Leerling zijn van Jezus’ (1): Uitgezonden",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 2,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 75: 1 Ps 146: 4, 5 Wk Ld 432: 1, 2 Ps 143: 10 Ps 106: 4 Wk Ld 359: 1, 3, 4 Ps 107: 6, 10 Ps 108: 1, 2 Lukas 9: 1-6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 3,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 4,
    "rol": "mededeling",
    "tekst": "De collecteopbrengst van Wijk 3 en 4 is bestemd voor Stichting Timon. Timon is een bevlogen organisatie met een christelijke benadering van de zorg. Vanaf het e",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": null
   },
   {
    "nr": 5,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Stichting Timon Kerkrentmeeste",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 6,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 75: 1 Ps 146: 4, 5 Wk Ld 432: 1, 2 Ps 143: 10 Ps 106: 4 Wk Ld 359: 1, 3, 4 Ps 107: 6, 10 Ps 108: 1, 2 Lukas 9: 1-6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 7,
    "rol": "welkom",
    "tekst": "Welkom in deze dienst Voorganger: Ds. P.D. Teeuw Organist: Rene van den Bos",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 8,
    "rol": "vast",
    "tekst": "Welkom en mededelingen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 9,
    "rol": "lied_titel",
    "tekst": "Psalm 75 : 1",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 10,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 11,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 12,
    "rol": "vast",
    "tekst": "Stil gebed, votum en groet",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": "votum"
   },
   {
    "nr": 13,
    "rol": "lied_titel",
    "tekst": "Weerklank Lied 432: 1, 2",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 14,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 15,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 16,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 17,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 18,
    "rol": "wet",
    "tekst": "De Wet van God",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "wet"
   },
   {
    "nr": 19,
    "rol": "geloofsbelijdenis",
    "tekst": "Geloofsbelijdenis",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 20,
    "rol": "lied_titel",
    "tekst": "Psalm 106: 4",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 21,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 22,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 23,
    "rol": "vast",
    "tekst": "Gebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "gebed"
   },
   {
    "nr": 24,
    "rol": "schriftlezing_titel",
    "tekst": "Schriftlezing Lukas 9: 1-6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "schriftlezing"
   },
   {
    "nr": 25,
    "rol": "bijbeltekst",
    "tekst": "1 Hij riep Zijn twaalf discipelen bijeen en gaf aan hen kracht en macht over alle demonen, en om ziekten te genezen, 2 en Hij zond hen op weg om het Koninkrijk ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 26,
    "rol": "bijbeltekst",
    "tekst": "geen staf, geen reiszak, geen brood, geen geld. Ook mag niemand van u twee stel onderkleren bij zich hebben. 4 En welk huis u ook zult binnengaan, blijf daar en",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 27,
    "rol": "bijbeltekst",
    "tekst": "ook het stof af van uw voeten, tot een getuigenis tegen hen. 6 Zij vertrokken en reisden door alle dorpen, en zij verkondigden het Evangelie en genazen overal d",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 28,
    "rol": "kerntekst",
    "tekst": "Kerntekst Lukas 9: 1-6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 29,
    "rol": "thema",
    "tekst": "Serie ‘Lukas 9 – Leerling zijn van Jezus’ (1): Uitgezonden",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 30,
    "rol": "lied_titel",
    "tekst": "Psalm 107: 6, 10",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 31,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 32,
    "rol": "mededeling",
    "tekst": "De collecteopbrengst van Wijk 3 en 4 is bestemd voor Stichting Timon. Timon is een bevlogen organisatie met een christelijke benadering van de zorg. Vanaf het e",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": null
   },
   {
    "nr": 33,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Stichting Timon Kerkrentmeeste",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 34,
    "rol": "lied_titel",
    "tekst": "Psalm 107: 6, 10",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 35,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 36,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 37,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 38,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 39,
    "rol": "verkondiging",
    "tekst": "Preek Lukas 9: 1-6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "verkondiging"
   },
   {
    "nr": 40,
    "rol": "kerntekst",
    "tekst": "Kerntekst Lukas 9: 1-6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 41,
    "rol": "thema",
    "tekst": "Serie ‘Lukas 9 – Leerling zijn van Jezus’ (1): Uitgezonden",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 42,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 43,
    "rol": "lied_titel",
    "tekst": "Psalm 146: 4, 5",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 44,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 45,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 46,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 47,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 48,
    "rol": "vast",
    "tekst": "Ambtsdragersbevestiging",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": "bevestiging"
   },
   {
    "nr": 49,
    "rol": "vast",
    "tekst": "Lezing formulier",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "formulier"
   },
   {
    "nr": 50,
    "rol": "vast",
    "tekst": "(Her)bevestiging ambtsdragers",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": "bevestiging"
   },
   {
    "nr": 51,
    "rol": "lied_titel",
    "tekst": "Kerkenraad zingt Psalm 143: 10",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 52,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 53,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 54,
    "rol": "lied_titel",
    "tekst": "Toezingen door gemeente Weerklank Lied 359: 1, 3, 4",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 55,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 56,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 57,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 58,
    "rol": "vast",
    "tekst": "Persoonlijk woord",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "persoonlijk_woord"
   },
   {
    "nr": 59,
    "rol": "vast",
    "tekst": "Slot formulier",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "slot_formulier"
   },
   {
    "nr": 60,
    "rol": "vast",
    "tekst": "Dankgebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "dankgebed"
   },
   {
    "nr": 61,
    "rol": "lied_titel",
    "tekst": "Psalm 108: 1, 2",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 62,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 63,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 64,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 65,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 66,
    "rol": "vast",
    "tekst": "Zegen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "zegen"
   },
   {
    "nr": 67,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 68,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 69,
    "rol": "mededeling",
    "tekst": "De collecteopbrengst van Wijk 3 en 4 is bestemd voor Stichting Timon. Timon is een bevlogen organisatie met een christelijke benadering van de zorg. Vanaf het e",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": null
   },
   {
    "nr": 70,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Stichting Timon Kerkrentmeeste",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 71,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 72,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   }
  ],
  "liedplekken": [
@@ -534,10 +606,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 75 : 1",
    "voorzang": true,
-   "nummer": 75
+   "nummer": 75,
+   "blok": null,
+   "soort": "voorzang"
   },
   {
-   "naam": "Lied 2 (na Stil gebed, votum en groet)",
+   "naam": "Lied 2 (na votum en groet)",
    "titel_dia": 13,
    "titel_dias": [
     13
@@ -554,10 +628,12 @@
    "weg_titels": [],
    "voorbeeld": "Weerklank Lied 432: 1, 2",
    "voorzang": false,
-   "nummer": 432
+   "nummer": 432,
+   "blok": "votum",
+   "soort": "na_votum"
   },
   {
-   "naam": "Lied 3 (na Geloofsbelijdenis)",
+   "naam": "Lied 3 (na de wet)",
    "titel_dia": 20,
    "titel_dias": [
     20
@@ -572,10 +648,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 106: 4",
    "voorzang": false,
-   "nummer": 106
+   "nummer": 106,
+   "blok": "wet",
+   "soort": "na_wet"
   },
   {
-   "naam": "Lied 4 (na Preek)",
+   "naam": "Lied 4 (vóór de preek)",
    "titel_dia": 30,
    "titel_dias": [
     30,
@@ -593,10 +671,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 107: 6, 10",
    "voorzang": false,
-   "nummer": 107
+   "nummer": 107,
+   "blok": "schriftlezing",
+   "soort": "voor_preek"
   },
   {
-   "naam": "Lied 5 (na Preek)",
+   "naam": "Lied 5 (na de preek)",
    "titel_dia": 43,
    "titel_dias": [
     43
@@ -613,7 +693,9 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 146: 4, 5",
    "voorzang": false,
-   "nummer": 146
+   "nummer": 146,
+   "blok": "verkondiging",
+   "soort": "na_preek"
   },
   {
    "naam": "Lied 6 (na (Her)bevestiging ambtsdragers)",
@@ -631,10 +713,12 @@
    "weg_titels": [],
    "voorbeeld": "Kerkenraad zingt Psalm 143: 10",
    "voorzang": false,
-   "nummer": 143
+   "nummer": 143,
+   "blok": "bevestiging",
+   "soort": "overig"
   },
   {
-   "naam": "Lied 7 (na (Her)bevestiging ambtsdragers)",
+   "naam": "Lied 7 (toezingen)",
    "titel_dia": 54,
    "titel_dias": [
     54
@@ -650,10 +734,12 @@
    "weg_titels": [],
    "voorbeeld": "Toezingen door gemeente Weerklank Lied 359: 1, 3, 4",
    "voorzang": false,
-   "nummer": 359
+   "nummer": 359,
+   "blok": "bevestiging",
+   "soort": "toezingen"
   },
   {
-   "naam": "Lied 8 (na Dankgebed)",
+   "naam": "Lied 8 (slotlied)",
    "titel_dia": 61,
    "titel_dias": [
     61
@@ -670,7 +756,9 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 108: 1, 2",
    "voorzang": false,
-   "nummer": 108
+   "nummer": 108,
+   "blok": "dankgebed",
+   "soort": "slot"
   }
  ]
 }

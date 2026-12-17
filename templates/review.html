@@ -355,7 +355,7 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
         <select id="service_profile" name="service_profile" form="genform">
           {% for key, profiel in dienstprofielen.items() %}
           <option value="{{ key }}" data-kind="{{ profiel.kind }}"
-                  data-plekken='{{ (profiel.liedplekken or [])|map(attribute="naam")|list|tojson }}'
+                  data-rijen='{{ (profiel_rijen.get(key) or [])|tojson }}'
                   data-doop="{{ '1' if (profiel.dias or [])|selectattr('rol', 'equalto', 'doop_namen')|list else '' }}"
                   {% if key == gekozen_profiel %}selected{% endif %}>{{ profiel.label }}</option>
           {% endfor %}
@@ -377,20 +377,24 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
     <section class="card" id="muziekmomenten-kaart" {% if dienstprofielen.get(gekozen_profiel, {}).get('kind') != 'voorbeeld' %}hidden{% endif %}>
       <h2>Liederen per liedplek</h2>
       <div class="rows">
-        {% for moment in muziek_weergave %}
-        <div class="row single muziek-rij" data-index="{{ loop.index0 }}">
-          <div class="row-label"><span class="plek-naam">Liedmoment {{ loop.index }}</span>{% if moment and moment.label %} — {{ moment.label }}{% endif %}</div>
+        {% for rij in muziek_weergave %}
+        <div class="row single muziek-rij" data-index="{{ loop.index0 }}" {% if not rij.code %}hidden{% endif %}>
+          <div class="row-label"><span class="plek-naam">{{ rij.naam }}</span></div>
           <div class="bewerk-regel">
+            <input type="hidden" name="muziek_plek[]" form="genform" value="{{ rij.code }}">
             <input type="text" name="muziekmomenten[]" form="genform"
-                   value="{{ (moment.ruwe_tekst or regel_tekst(moment)) if moment else '' }}" placeholder="bv. Psalm 65: 2 (leeg = plek weglaten)">
+                   value="{{ rij.tekst }}" placeholder="bv. Psalm 65: 2 (leeg = plek weglaten)">
             <button type="button" class="omhoog" title="Lied een plek omhoog">↑</button>
             <button type="button" class="omlaag" title="Lied een plek omlaag">↓</button>
           </div>
         </div>
         {% endfor %}
       </div>
-      <p class="hint">De liederen staan in de volgorde van de liturgie op de liedplekken van de gekozen dienst.
-      Staat een lied op de verkeerde plek, schuif het dan met ↑ ↓. Een lege regel laat die liedplek weg.</p>
+      <p class="hint">De liederen staan op de liedplekken van de gekozen dienst; de woorden uit de liturgie
+      (<i>Voor preek</i>, <i>Toezingen</i>, <i>Bij de bediening</i>, ...) bepalen de plek. Een lied zonder passende
+      plek wordt een <b>extra lied</b> met eigen dia's. Staat een lied op de verkeerde plek, schuif het dan met ↑ ↓.
+      Een lege regel laat die liedplek weg. Staan in de liturgie blokken in een andere volgorde dan in het voorbeeld
+      (bv. eerst de bediening, dan de wet), dan verschuift de app die dia's mee.</p>
     </section>
 
     <section class="card" id="secties-kaart">
@@ -450,9 +454,9 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
         <input type="file" name="wkzip_{{ naam }}" accept=".zip">
       </div>
       {% endfor %}
-      {% for moment in muziek_weergave %}
-      <div class="row single wk-moment-rij" data-wk-moment="{{ loop.index0 }}" {% if moment.bundel != 'Wk' %}hidden{% endif %}>
-        <div class="row-label" style="margin-bottom:6px;">Liedmoment {{ loop.index }} — Weerklank-dia's (optioneel)</div>
+      {% for rij in muziek_weergave %}
+      <div class="row single wk-moment-rij" data-wk-moment="{{ loop.index0 }}" hidden>
+        <div class="row-label" style="margin-bottom:6px;"><span class="wk-moment-naam">{{ rij.naam }}</span> — <span class="wk-moment-lied">{{ rij.tekst }}</span> — Weerklank-dia's (optioneel)</div>
         <input type="file" name="wkzip_moment_{{ loop.index0 }}" accept=".zip" form="genform">
       </div>
       {% endfor %}
@@ -611,13 +615,9 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
         var option = profileSelect.options[profileSelect.selectedIndex];
         var voorbeeld = option && option.dataset.kind === 'voorbeeld';
         muziekKaart.hidden = !voorbeeld;
-        // liedplekken van dit profiel: namen tonen, overbodige lege rijen verbergen
-        var plekken = [];
-        try { plekken = JSON.parse(option.dataset.plekken || '[]'); } catch (e) {}
-        document.querySelectorAll('.muziek-rij').forEach(function (rij, i) {
-          var input = rij.querySelector('input');
-          rij.querySelector('.plek-naam').textContent = plekken[i] || ('Liedmoment ' + (i + 1));
-          rij.hidden = plekken.length > 0 && i >= plekken.length && !input.value.trim();
+        // rijen zonder liedplek (dit profiel heeft er minder) verbergen
+        document.querySelectorAll('.muziek-rij').forEach(function (rij) {
+          rij.hidden = !rij.querySelector('input[name="muziek_plek[]"]').value;
         });
         var doopKaart = document.getElementById('doop-kaart');
         doopKaart.hidden = !(option && option.dataset.doop);
@@ -628,25 +628,44 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
           else r.hidden = !{{ wk_namen|tojson }}.includes(r.dataset.wk);
         });
         document.querySelectorAll('.wk-moment-rij').forEach(function (r) {
-          var idx = r.dataset.wkMoment;
-          var songInput = document.querySelectorAll('input[name="muziekmomenten[]"]')[Number(idx)];
+          var idx = Number(r.dataset.wkMoment);
+          var songInput = document.querySelectorAll('input[name="muziekmomenten[]"]')[idx];
+          var muziekRij = document.querySelectorAll('.muziek-rij')[idx];
           var isWk = songInput && /\b(?:wk|weerklank|lied|ld)\b/i.test(songInput.value);
-          r.hidden = !voorbeeld || !isWk;
+          r.hidden = !voorbeeld || !isWk || (muziekRij && muziekRij.hidden);
+          if (songInput) {
+            r.querySelector('.wk-moment-lied').textContent = songInput.value;
+            r.querySelector('.wk-moment-naam').textContent = muziekRij.querySelector('.plek-naam').textContent;
+          }
         });
         toonWk();
       }
       document.querySelectorAll('.muziek-rij').forEach(function (rij) {
         function wissel(stap) {
           var alle = Array.prototype.slice.call(document.querySelectorAll('input[name="muziekmomenten[]"]'));
+          var rijen = document.querySelectorAll('.muziek-rij');
           var i = Number(rij.dataset.index), j = i + stap;
-          if (j < 0 || j >= alle.length) return;
+          if (j < 0 || j >= alle.length || rijen[j].hidden) return;
           var t = alle[i].value; alle[i].value = alle[j].value; alle[j].value = t;
           profielWeergave();
         }
         rij.querySelector('.omhoog').addEventListener('click', function () { wissel(-1); });
         rij.querySelector('.omlaag').addEventListener('click', function () { wissel(1); });
       });
-      profileSelect.addEventListener('change', profielWeergave);
+      // ander profiel gekozen: de liederen opnieuw over de liedplekken van dat profiel verdelen
+      function laadRijen() {
+        var option = profileSelect.options[profileSelect.selectedIndex];
+        var lijst = [];
+        try { lijst = JSON.parse(option.dataset.rijen || '[]'); } catch (e) {}
+        if (!lijst.length) return;
+        document.querySelectorAll('.muziek-rij').forEach(function (rij, i) {
+          var r = lijst[i] || {naam: '', tekst: '', code: ''};
+          rij.querySelector('.plek-naam').textContent = r.naam;
+          rij.querySelector('input[name="muziekmomenten[]"]').value = r.tekst;
+          rij.querySelector('input[name="muziek_plek[]"]').value = r.code;
+        });
+      }
+      profileSelect.addEventListener('change', function () { laadRijen(); profielWeergave(); });
       profielWeergave();
       document.querySelectorAll('input[name="muziekmomenten[]"]').forEach(function (input) {
         input.addEventListener('input', profielWeergave);

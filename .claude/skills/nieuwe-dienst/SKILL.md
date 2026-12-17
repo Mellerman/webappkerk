@@ -96,8 +96,22 @@ voorbeeld-PowerPoint van een eerdere dienst waarvan elke dia een *rol* heeft.
   één liedplek (titels samengevoegd). Een poster tussen twee collectedia's is een mededeling.
 - **Oude collectedoelen** in het voorbeeld worden vervangen door die uit het collecterooster
   (`_vervang_doellijst`); zonder lijstje komt de Rondgang-dia uit het standaardsjabloon.
-- **Voorzang**: het eerste lied vóór "votum" is de voorzang uit het psalmrooster. Zonder voorzang
-  blijft die plek leeg (`None`), anders schuiven alle liederen een plek op.
+- **Voorzang**: het eerste lied vóór "votum" is de voorzang. Een voorzang in de liturgie wint van
+  het psalmrooster; zonder voorzang blijft de plek leeg.
+- **Liedplek-soorten en mijlpalen**: `analyseer` zet een `mijlpaal` op dia's die een blok beginnen
+  (votum, wet, formulier, bediening, schriftlezing, verkondiging, catechismus, doop, afleggen,
+  dankgebed, zegen ...). `liedplekken` geeft elke plek een `soort` (titelvoorvoegsel eerst, dan de
+  mijlpalen eromheen) en een `blok`. Kijk na het analyseren of de soorten kloppen
+  (`[p["soort"] for p in plekken]`): `verdeel_liederen` (profielen.py) koppelt de labels uit de
+  liturgie (`liedsoort_uit_label`) aan die soorten. Nieuw label of nieuwe soort? Voeg hem toe in
+  `_LABEL_SOORT`, `LIEDSOORTEN` en `SOORT_MIJLPAAL` in `template_analyse.py`.
+- **Extra liederen / andere volgorde**: wat niet past wordt een extra lied (kopie van een liedtitel-
+  dia + verzen, `_zet_extra_liederen`). Staan labels in een andere volgorde dan de blokken van het
+  voorbeeld, dan verschuift `_volg_liturgie` het blok (`PptxWorkspace.verplaats_dias`). Beide geven
+  een bevinding.
+- **Echte liturgieën** zijn vaak mailstijl: "Voor preek: Ps. 89:1,9", "Weerklank 421'Als...'"
+  (zonder 'lied', zonder verzen), "1e tafel: Ps. 32:3  3e of 4e: Ps. 32:4" (één lied, verzen 3 en 4).
+  Test met zulke regels; zet echte liturgieën nooit in de repo (namen van gemeenteleden).
 - **Mededelingen**: datum/aanmelden/"collecteopbrengst"/"is bestemd voor", een poster na een
   mededeling, en een losse foto zonder tekst tussen lege dia's (preekillustratie) worden weggehaald.
 - **Lege dia's tussen verzen** (avondmaal: 'Bij voorbereiding tafel', 'Bij de bediening'): het
@@ -117,4 +131,7 @@ voorbeeld-PowerPoint van een eerdere dienst waarvan elke dia een *rol* heeft.
 
 - Catechismus-vragen en -antwoorden van een andere Zondag moeten met de hand geplakt worden.
 - Een lied dat over twee groepen verdeeld is wordt één liedplek.
+- Een extra lied komt direct na het vorige lied of het blok uit zijn label; soms moet het nog
+  met de hand verschoven worden.
+- De orde van dienst heeft plaats voor 8 liederen.
 - Echte liturgie-.docx-bestanden van zo'n dienst zijn nodig om de herkenning goed te testen.

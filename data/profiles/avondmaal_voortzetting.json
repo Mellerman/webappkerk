@@ -18,630 +18,720 @@
    "rol": "titel",
    "tekst": "Welkom in deze dienst vanuit de Maranatha Kerk Aanvang: 18:00 uur Ds. S.J. Verheij Thema: leven naar Gods wil, het oog op Jezus!",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 2,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 103: 2 Ps 119: 3, 5, 6 Ps 147: 2, 10 Ps 119: 45, 53 Ps 40: 4 Ps 103: 1, 9 Ps 40: 5, (8) Mattheüs 5: 17-20 & 15: 1-19 HC Zondag 32",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 3,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 4,
    "rol": "mededeling",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 5,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Avondmaalscollecte Stichting W",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 6,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 103: 2 Ps 119: 3, 5, 6 Ps 147: 2, 10 Ps 119: 45, 53 Ps 40: 4 Ps 103: 1, 9 Ps 40: 5, (8) Mattheüs 5: 17-20 & 15: 1-19 HC Zondag 32",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 7,
    "rol": "welkom",
    "tekst": "Welkom in deze dienst Voorganger: Ds. S.J. Verheij Organist: Jaco van de Graaf",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 8,
    "rol": "vast",
    "tekst": "Welkom en mededelingen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 9,
    "rol": "lied_titel",
    "tekst": "Psalm 103: 2 Serie ‘Hebreeën’ (2): Maar wij zien Jezus",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 10,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 11,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 12,
    "rol": "vast",
    "tekst": "Stil gebed, votum en groet",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": "votum"
   },
   {
    "nr": 13,
    "rol": "lied_titel",
    "tekst": "Psalm 147: 2, 10",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 14,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 15,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 16,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 17,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 18,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 19,
    "rol": "wet",
    "tekst": "De Wet van God",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "wet"
   },
   {
    "nr": 20,
    "rol": "geloofsbelijdenis",
    "tekst": "Geloofsbelijdenis",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 21,
    "rol": "vast",
    "tekst": "Formulier Viering Heilig Avondmaal (vervolg)",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "formulier"
   },
   {
    "nr": 22,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 23,
    "rol": "lied_titel",
    "tekst": "Bij voorbereiding Psalm 40: 4",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 24,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 25,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 26,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 27,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 28,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 29,
    "rol": "vast",
    "tekst": "Voortzetting en dankzegging Heilig Avondmaal",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "bediening"
   },
   {
    "nr": 30,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 31,
    "rol": "lied_titel",
    "tekst": "Bij de bediening Psalm 40: 5, (8)",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 32,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 33,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 34,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 35,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 36,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 37,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 38,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 39,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 40,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 41,
    "rol": "vast",
    "tekst": "Gebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "gebed"
   },
   {
    "nr": 42,
    "rol": "schriftlezing_titel",
    "tekst": "Schriftlezing Mattheüs 5: 17-20 & 15: 1-9 HC Zondag 32",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "schriftlezing"
   },
   {
    "nr": 43,
    "rol": "bijbeltekst",
    "tekst": "Matt h eüs 5 : 17 - 20",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 44,
    "rol": "bijbeltekst",
    "tekst": "17 Denk niet dat Ik gekomen ben om de Wet of de Profeten af te schaffen; Ik ben niet gekomen om die af te schaffen, maar te vervullen. 18 Want, voorwaar, Ik zeg",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 45,
    "rol": "bijbeltekst",
    "tekst": "totdat het alles geschied is. 19 Wie dan een van deze geringste geboden afschaft en de mensen zo onderwijst, zal de geringste genoemd worden in het Koninkrijk d",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 46,
    "rol": "bijbeltekst",
    "tekst": "hemelen. 20 Want Ik zeg u: Als uw gerechtigheid niet overvloediger is dan die van de schriftgeleerden en de Farizeeën, zult u het Koninkrijk der hemelen beslist",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 47,
    "rol": "bijbeltekst",
    "tekst": "Matt h eüs 15 : 1 - 9",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 48,
    "rol": "bijbeltekst",
    "tekst": "1 Toen kwamen enige schriftgeleerden en Farizeeën uit Jeruzalem bij Jezus en zeiden: 2 Waarom overtreden Uw discipelen de overlevering van de ouden? Want zij wa",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 49,
    "rol": "bijbeltekst",
    "tekst": "Waarom overtreedt ook u het gebod van God door uw overlevering? 4 God heeft immers geboden: Eer uw vader en moeder, en: Wie vader of moeder vervloekt, moet zeke",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 50,
    "rol": "bijbeltekst",
    "tekst": "wat u van mij had kunnen krijgen, en zijn vader en moeder niet zal eren, met hem is het in orde. 6 En zo hebt u door uw overlevering het gebod van God krachtelo",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 51,
    "rol": "bijbeltekst",
    "tekst": "met hun mond en eert Mij met de lippen, maar hun hart houdt zich ver bij Mij vandaan; 9 maar tevergeefs eren zij Mij, omdat zij leringen onderwijzen die geboden",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 52,
    "rol": "catechismus",
    "tekst": "Heidelbergse Catechismus Zondag 32",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "catechismus"
   },
   {
    "nr": 53,
    "rol": "catechismus_tekst",
    "tekst": "Vraag 86: Aangezien wij uit al onze ellende zonder enige verdienste van onze kant alleen uit genade door Christus verlost zijn, waarom moeten wij dan nog goede ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 54,
    "rol": "catechismus_tekst",
    "tekst": "tot Zijn beeld vernieuwt, opdat wij God met geheel ons leven dankbaarheid bewijzen voor Zijn weldaden en Hij door ons geprezen wordt. Verder, opdat ieder voor z",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 55,
    "rol": "catechismus_tekst",
    "tekst": "Vraag 87: Kunnen dan degenen die in hun goddeloos, ondankbaar leven voortgaan en zich niet tot God bekeren, niet zalig worden? Antwoord: Volstrekt niet, want de",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 56,
    "rol": "kerntekst",
    "tekst": "Kerntekst",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 57,
    "rol": "thema",
    "tekst": "Thema: leven naar Gods wil, het oog op Jezus!",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 58,
    "rol": "lied_titel",
    "tekst": "Psalm 119: 3, 5, 6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 59,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 60,
    "rol": "mededeling",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 61,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Avondmaalscollecte Stichting W",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 62,
    "rol": "lied_titel",
    "tekst": "Psalm 119: 3, 5, 6",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 63,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 64,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 65,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 66,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 67,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 68,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 69,
    "rol": "verkondiging",
    "tekst": "Verkondiging Mattheüs 5: 17-20 & 15: 1-9 HC Zondag 32",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "verkondiging"
   },
   {
    "nr": 70,
    "rol": "kerntekst",
    "tekst": "Kerntekst",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 71,
    "rol": "thema",
    "tekst": "Thema: leven naar Gods wil, het oog op Jezus!",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 72,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 73,
    "rol": "lied_titel",
    "tekst": "Psalm 119: 45, 53",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 74,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 75,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 76,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 77,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 78,
    "rol": "vast",
    "tekst": "Dankgebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "dankgebed"
   },
   {
    "nr": 79,
    "rol": "lied_titel",
    "tekst": "Psalm 103: 1, 9",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 80,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 81,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 82,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 83,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 84,
    "rol": "vast",
    "tekst": "Zegen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "zegen"
   },
   {
    "nr": 85,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 86,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 87,
    "rol": "mededeling",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 88,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Avondmaalscollecte Stichting W",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 89,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 90,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   }
  ],
  "liedplekken": [
@@ -661,10 +751,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 103: 2 Serie ‘Hebreeën’ (2): Maar wij zien Jezus",
    "voorzang": true,
-   "nummer": 103
+   "nummer": 103,
+   "blok": null,
+   "soort": "voorzang"
   },
   {
-   "naam": "Lied 2 (na Stil gebed, votum en groet)",
+   "naam": "Lied 2 (na votum en groet)",
    "titel_dia": 13,
    "titel_dias": [
     13
@@ -681,10 +773,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 147: 2, 10",
    "voorzang": false,
-   "nummer": 147
+   "nummer": 147,
+   "blok": "votum",
+   "soort": "na_votum"
   },
   {
-   "naam": "Lied 3 (na Formulier Viering Heilig Avondmaal (verv)",
+   "naam": "Lied 3 (bij voorbereiding tafel)",
    "titel_dia": 23,
    "titel_dias": [
     23
@@ -702,10 +796,12 @@
    "weg_titels": [],
    "voorbeeld": "Bij voorbereiding Psalm 40: 4",
    "voorzang": false,
-   "nummer": 40
+   "nummer": 40,
+   "blok": "formulier",
+   "soort": "voorbereiding_tafel"
   },
   {
-   "naam": "Lied 4 (na Voortzetting en dankzegging Heilig Avond)",
+   "naam": "Lied 4 (bij de bediening)",
    "titel_dia": 31,
    "titel_dias": [
     31
@@ -727,10 +823,12 @@
    "weg_titels": [],
    "voorbeeld": "Bij de bediening Psalm 40: 5, (8)",
    "voorzang": false,
-   "nummer": 40
+   "nummer": 40,
+   "blok": "bediening",
+   "soort": "bediening"
   },
   {
-   "naam": "Lied 5 (na Preek)",
+   "naam": "Lied 5 (vóór de preek)",
    "titel_dia": 58,
    "titel_dias": [
     58,
@@ -750,10 +848,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 119: 3, 5, 6",
    "voorzang": false,
-   "nummer": 119
+   "nummer": 119,
+   "blok": "catechismus",
+   "soort": "voor_preek"
   },
   {
-   "naam": "Lied 6 (na Preek)",
+   "naam": "Lied 6 (na de preek)",
    "titel_dia": 73,
    "titel_dias": [
     73
@@ -770,10 +870,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 119: 45, 53",
    "voorzang": false,
-   "nummer": 119
+   "nummer": 119,
+   "blok": "verkondiging",
+   "soort": "na_preek"
   },
   {
-   "naam": "Lied 7 (na Dankgebed)",
+   "naam": "Lied 7 (slotlied)",
    "titel_dia": 79,
    "titel_dias": [
     79
@@ -790,7 +892,9 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 103: 1, 9",
    "voorzang": false,
-   "nummer": 103
+   "nummer": 103,
+   "blok": "dankgebed",
+   "soort": "slot"
   }
  ]
 }

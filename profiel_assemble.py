@@ -103,7 +103,7 @@ def _zet_cel(tc, tekst):
     return tc.replace("</a:p>", f"<a:r><a:t>{escape(tekst)}</a:t></a:r></a:p>", 1)
 
 
-def _vul_orde_tabel(ws, nr, momenten, n_plekken, lezingen):
+def _vul_orde_tabel(ws, nr, momenten, n_plekken, lezingen, bevindingen=None, weg_eerst=()):
     """Orde van dienst als tabel: per rij liedgroepen van 3 cellen (soort, nummer,
     verzen), gescheiden door lege kolommen; eerst de linkerkolom van boven naar
     beneden, dan de rechter. Lezingen in het losse tekstvak eronder."""
@@ -131,7 +131,15 @@ def _vul_orde_tabel(ws, nr, momenten, n_plekken, lezingen):
         per_kolom = len(rijen)
         bruikbaar = list(range(len(rijen)))
     if per_kolom * len(groepen) < n_plekken:
-        raise ValueError(f"de orde van dienst heeft te weinig regels voor {n_plekken} liederen")
+        past = per_kolom * len(groepen)
+        # eerst extra liederen weglaten, daarna de laatste
+        te_veel = len(momenten) - past
+        weg = list(weg_eerst)[:te_veel]
+        weg += [k for k in range(len(momenten) - 1, -1, -1) if k not in weg][:te_veel - len(weg)]
+        _meld(bevindingen, f"De orde van dienst heeft plek voor {past} liederen; "
+              f"{', '.join(_sectie_titel(momenten[k]) for k in sorted(weg))} staat er niet op.")
+        momenten = [m for k, m in enumerate(momenten) if k not in weg]
+        n_plekken = past
     toewijzing = {}
     for k in range(n_plekken):
         g, r = divmod(k, per_kolom)
@@ -166,14 +174,14 @@ def _vul_orde_tabel(ws, nr, momenten, n_plekken, lezingen):
     ws.herschrijf_alineas(nr, lambda v, a, t: plek.get((v, a)))
 
 
-def _vul_orde(ws, nr, momenten, n_plekken, lezingen):
+def _vul_orde(ws, nr, momenten, n_plekken, lezingen, bevindingen=None, weg_eerst=()):
     """Kop + liedregels + lezingen. De runs na de liederen worden per alinea
     gevuld (1 lezing per regel), zodat een lezing die in het voorbeeld over
     meerdere runs verdeeld stond niet aan de volgende vast komt te zitten."""
     xml = ws._read("ppt/slides", f"slide{nr}.xml")
     lezingen = [re.sub(r"(?i)heidelbergse\s+catechismus", "HC", l) for l in lezingen]
     if "<a:tbl>" in xml:
-        return _vul_orde_tabel(ws, nr, momenten, n_plekken, lezingen)
+        return _vul_orde_tabel(ws, nr, momenten, n_plekken, lezingen, bevindingen, weg_eerst)
     per_alinea = [len(_RUN.findall(p)) for p in re.findall(r"<a:p(?:\s[^>]*)?>.*?</a:p>", xml, re.S)]
     per_alinea = [n for n in per_alinea if n]
     liederen = ["Orde van dienst"] + _orde_regels(momenten, n_plekken)
@@ -494,14 +502,11 @@ def assemble_uit_rollen(profiel, liturgie, kerk, output_path, *, organist=None,
 
     # -- liedplekken (in documentvolgorde) ---------------------------------
     plekken = liedplekken(profiel["dias"])
-    momenten = list(liturgie.get("muziekmomenten") or [])
-    while momenten and not momenten[-1]:
-        momenten.pop()
-    if len(momenten) > len(plekken):
-        over = ", ".join((m or {}).get("ruwe_tekst") or "?" for m in momenten[len(plekken):])
-        raise ValueError(f"Deze dienstopbouw ({profiel.get('label')}) heeft {len(plekken)} liedplekken, "
-                         f"maar er zijn {len(momenten)} liederen ({over} te veel). "
-                         "Laat op het controlescherm een lied weg of voeg het samen.")
+    rijen = liedrijen_van(liturgie, plekken)
+    momenten = [None] * len(plekken)
+    for r in rijen:
+        if r.get("plek") is not None and 0 <= r["plek"] < len(plekken):
+            momenten[r["plek"]] = r.get("moment")
     template_pad = os.path.join(data_dir, profiel["template_file"])
     for i, plek in enumerate(plekken):
         parsed = momenten[i] if i < len(momenten) else None
@@ -553,6 +558,11 @@ def assemble_uit_rollen(profiel, liturgie, kerk, output_path, *, organist=None,
         if leeg or weg:
             ws.remove_slides(leeg + weg)
 
+    # -- extra liederen (geen passende liedplek in het voorbeeld) -------------
+    extra_dias = _zet_extra_liederen(ws, profiel, plekken, rijen, volgorde, template_pad,
+                                     psalm_index, gezang_index, render_cache_dir,
+                                     weerklank_afbeeldingen, bevindingen)
+
     # -- titel, welkom, orde van dienst --------------------------------------
     voorganger = voorganger_override or liturgie.get("voorganger") or "(nog aan te vullen)"
     heeft_al_titel = bool(re.match(r'^(ds\.?|prop\.?|dhr\.?|drs\.?|dr\.?|prof\.?|kand\.?)\s',
@@ -575,12 +585,16 @@ def assemble_uit_rollen(profiel, liturgie, kerk, output_path, *, organist=None,
         _vul_welkom(ws, nr, f"{titel_prefix}{voorganger}", organist)
     for nr in met_rol("orde_van_dienst"):
         try:
-            _vul_orde(ws, nr, momenten, len(plekken), lezingen)
+            orde = [r["moment"] for r in rijen if r.get("moment")]
+            weg_eerst = [k for k, r in enumerate(r for r in rijen if r.get("moment")) if r.get("plek") is None]
+            _vul_orde(ws, nr, orde, len(orde), lezingen, bevindingen=bevindingen, weg_eerst=weg_eerst)
         except Exception as e:
             _meld(bevindingen, f"Orde van dienst op dia {nr} invullen mislukt: {e}")
 
     # -- Wet van God / Geloofsbelijdenis --------------------------------------
     is_ochtend = liturgie.get("type_dienst") == "ochtend"
+    if any(r.get("soort") == "na_wet" for r in rijen if r.get("moment")):
+        is_ochtend = True     # de liturgie noemt de lezing van de wet ('Na lezing wet: ...')
     for nr in met_rol("wet"):
         ws.set_slide_hidden(nr, hidden=not is_ochtend)
     for nr in met_rol("geloofsbelijdenis"):
@@ -745,5 +759,138 @@ def assemble_uit_rollen(profiel, liturgie, kerk, output_path, *, organist=None,
     if mededelingen:
         ws.remove_slides(mededelingen)
 
+    # -- volgorde van de liturgie -------------------------------------------------
+    try:
+        _volg_liturgie(ws, profiel, plekken, rijen, extra_dias, bevindingen)
+    except Exception as e:
+        _meld(bevindingen, f"Volgorde aanpassen aan de liturgie mislukt ({e}); de volgorde van het voorbeeld is gehouden.")
+
     ws.repack(output_path)
     return output_path
+
+
+def liedrijen_van(liturgie, plekken):
+    """De liedrijen van het controlescherm (liturgie['liedrijen'], zie
+    profielen.verdeel_liederen). Zonder die rijen: liturgie['muziekmomenten']
+    per liedplek (zoals vroeger); liederen voorbij de laatste plek worden extra
+    liederen achter het laatste lied."""
+    if liturgie.get("liedrijen") is not None:
+        return [r for r in liturgie["liedrijen"] if r]
+    momenten = list(liturgie.get("muziekmomenten") or [])
+    rijen = [{"plek": i, "moment": m, "naam": plekken[i]["naam"]} for i, m in enumerate(momenten[:len(plekken)])]
+    for m in momenten[len(plekken):]:
+        if m:
+            rijen.append({"plek": None, "moment": m, "naam": "Extra lied", "na_plek": len(plekken) - 1})
+    return rijen
+
+
+def _blok_eind_voor(ws, profiel, mijlpaal):
+    """Het nummer van de dia waarvóór het blok van `mijlpaal` ophoudt (de volgende
+    mijlpaal-dia die er nog is), en het nummer van de mijlpaal-dia zelf."""
+    orde = ws.slide_order()
+    mp_van = {d["nr"]: d.get("mijlpaal") for d in profiel["dias"]}
+    begin = next((n for n in orde if mp_van.get(n) == mijlpaal), None)
+    if begin is None:
+        return None, None
+    for n in orde[orde.index(begin) + 1:]:
+        if mp_van.get(n):
+            return n, begin
+    return None, begin
+
+
+def _zet_extra_liederen(ws, profiel, plekken, rijen, volgorde, template_pad, psalm_index, gezang_index,
+                        render_cache_dir, weerklank_afbeeldingen, bevindingen):
+    """Een lied zonder passende liedplek krijgt een eigen liedtitel-dia (kopie van
+    een liedtitel uit het voorbeeld) met de verzen erachter: na het blok uit het
+    label ('na lezing wet' -> na de wet), anders direct na het vorige lied.
+    Geeft per extra lied de nieuwe dianummers (voor _volg_liturgie)."""
+    extra = [(k, r) for k, r in enumerate(rijen) if r.get("plek") is None and r.get("moment")]
+    if not extra:
+        return {}
+    # bron voor de titeldia: een gewone liedtitel (geen voorzang, geen 'Bij ...'-titel)
+    bron = next((p["titel_dias"][0] for p in plekken if p.get("soort") in ("na_votum", "na_wet", "na_preek",
+                                                                            "voor_preek", "slot", "overig")),
+                plekken[0]["titel_dias"][0] if plekken else None)
+    if bron is None:
+        _meld(bevindingen, "Extra liederen konden niet worden toegevoegd: het voorbeeld heeft geen liedtitel-dia.")
+        return {}
+    layout = ws.get_slide_layout(bron)
+    nieuw = {}
+    for k, r in extra:
+        parsed = r["moment"]
+        voor_nr = None
+        if r.get("na_mijlpaal"):
+            voor_nr, begin = _blok_eind_voor(ws, profiel, r["na_mijlpaal"])
+            if begin is None:
+                voor_nr = None
+        if voor_nr is None and r.get("na_plek") is not None and 0 <= r["na_plek"] < len(plekken):
+            p = plekken[r["na_plek"]]
+            eigen = set(p.get("titel_dias", []) + p["vers_dias"] + p.get("leeg_dias", []))
+            laatste = max(eigen, key=volgorde.index)
+            orde = ws.slide_order()
+            voor_nr = next((n for n in volgorde[volgorde.index(laatste) + 1:] if n in orde and n not in eigen), None)
+        orde = ws.slide_order()
+        if voor_nr is not None and voor_nr in orde and orde.index(voor_nr) > 0:
+            na_rid = ws.get_rid_for_slide(orde[orde.index(voor_nr) - 1])
+        else:
+            na_rid = ws.get_rid_for_slide(orde[-1])
+        rid, titel_nr = ws.copy_slide_from(template_pad, bron, na_rid, layout)
+        titel = _sectie_titel(parsed)
+        if parsed.get("label") == "Gebed des Heeren":
+            titel = "Gezang 5, Gebed des Heeren"
+        _vervang_liedtitel(ws, titel_nr, titel)
+        voor = set(ws.slide_order())
+        _vul_muziekmoment(ws, {"titel_dias": [], "oude_versdias": [], "anker_dia": titel_nr},
+                          parsed, psalm_index, render_cache_dir, gezang_index=gezang_index,
+                          wk_plaatjes=(weerklank_afbeeldingen or {}).get(f"x{k}"),
+                          bevindingen=bevindingen, label=parsed.get("label"))
+        nieuw[k] = [titel_nr] + [n for n in ws.slide_order() if n not in voor]
+        waar = (f"na '{r['na_mijlpaal']}'" if r.get("na_mijlpaal") and voor_nr is not None
+                else "achter het vorige lied")
+        _meld(bevindingen, f"{titel}: geen passende liedplek in het voorbeeld -- als extra lied toegevoegd ({waar}).")
+    return nieuw
+
+
+def _volg_liturgie(ws, profiel, plekken, rijen, extra_dias, bevindingen):
+    """Staan de gelabelde liederen in de liturgie in een andere volgorde dan de
+    blokken van het voorbeeld (bv. 'Na de bediening' vóór 'Na lezing wet'), dan
+    verschuift het hele blok (mijlpaal-dia t/m de dia vóór de volgende mijlpaal,
+    met de liederen erin) naar achter het blok dat er in de liturgie vóór komt."""
+    mp_van = {d["nr"]: d.get("mijlpaal") for d in profiel["dias"]}
+    namen = {d["nr"]: (d.get("tekst") or "").strip() for d in profiel["dias"]}
+    # blok per gelabeld lied, in liturgievolgorde
+    reeks = []
+    for k, r in enumerate(rijen):
+        if not r.get("moment") or not r.get("soort") or r.get("soort") == "voorzang":
+            continue
+        if r.get("plek") is not None:
+            blok = plekken[r["plek"]].get("blok") if r["plek"] < len(plekken) else None
+        else:
+            blok = r.get("na_mijlpaal") if k in extra_dias else None
+        if blok and (not reeks or reeks[-1] != blok):
+            reeks.append(blok)
+
+    def blokken():
+        orde = ws.slide_order()
+        res, huidig = {}, None
+        for n in orde:
+            mp = mp_van.get(n)
+            if mp and mp not in res:
+                huidig = mp
+                res[mp] = []
+            elif mp:
+                huidig = None    # tweede dia met dezelfde mijlpaal: hoort niet bij het eerste blok
+            if huidig:
+                res[huidig].append(n)
+        return res
+
+    for vorige, blok in zip(reeks, reeks[1:]):
+        b = blokken()
+        if vorige not in b or blok not in b:
+            continue
+        orde = ws.slide_order()
+        if orde.index(b[blok][0]) > orde.index(b[vorige][0]):
+            continue          # staat al goed
+        ws.verplaats_dias(b[blok], b[vorige][-1])
+        _meld(bevindingen, f"Volgorde aangepast aan de liturgie: '{namen.get(b[blok][0]) or blok}' staat nu na "
+              f"'{namen.get(b[vorige][0]) or vorige}'.")

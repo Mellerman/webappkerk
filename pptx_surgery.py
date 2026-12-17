@@ -280,6 +280,25 @@ class PptxWorkspace:
         return [rid_naar_nr[r] for r in re.findall(r'<p:sldId\b[^>]*r:id="(rId\d+)"', pres)
                 if r in rid_naar_nr]
 
+    def verplaats_dias(self, slide_nums, na_slide_num):
+        """Zet de dia's `slide_nums` (in die volgorde) direct na dia `na_slide_num`
+        in de zichtbare volgorde (sldIdLst). Alleen de volgorde verandert."""
+        pres = self._read("ppt/presentation.xml")
+        stukken = []
+        for n in slide_nums:
+            rid = self.get_rid_for_slide(n)
+            m = re.search(rf'<p:sldId\b[^>]*r:id="{rid}"\s*/>', pres)
+            if not m:
+                continue
+            stukken.append(m.group(0))
+            pres = pres[:m.start()] + pres[m.end():]
+        rid_na = self.get_rid_for_slide(na_slide_num)
+        m = re.search(rf'<p:sldId\b[^>]*r:id="{rid_na}"\s*/>', pres)
+        if not m:
+            raise ValueError(f"dia {na_slide_num} staat niet in de presentatie")
+        pres = pres[:m.end()] + "".join(stukken) + pres[m.end():]
+        self._write(pres, "ppt/presentation.xml")
+
     def copy_slide_from(self, other_pptx, other_slide_num, after_rid, layout):
         """Kopieert één dia uit een ANDER pptx-bestand (bv. de collectedia met
         'Eerste/Tweede/Derde Rondgang' uit het standaardsjabloon) en zet hem

@@ -18,665 +18,760 @@
    "rol": "titel",
    "tekst": "Welkom in deze dienst vanuit de Grote Kerk Aanvang: 09:00 uur Ds. P.D. Teeuw Serie ‘Hebreeën’ (4): Zullen we ooit rust hebben?",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 2,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 111: 2 Ps 134: 3 Ps 95: 1, 2 Ps 95: 5, 6, 7 Ps 95: 3, 4 Ps 116: 4 Ps 105: 5 Ps 36: 2 Hebreeën 3: 7 – 4: 13",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 3,
    "rol": "mededeling",
    "tekst": "Donderdag 27 februari programma | 09.30 – 11.30 Wie neem jij mee? We zoeken nog medewerkers om deze dag mogelijk te maken! Meld jij/u je aan? via echtbelangrijk",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 4,
    "rol": "mededeling",
    "tekst": "Aanmelden: vanaf 1 maart, zie voor meer info de KerkKlets -app en het kerkblad Verbindingsdag 2025 Wanneer: alleen zaterdag 5 juli We starten om 13:00 uur tot o",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": null
   },
   {
    "nr": 5,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 6,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 7,
    "rol": "orde_van_dienst",
    "tekst": "Orde van dienst Ps 111: 2 Ps 134: 3 Ps 95: 1, 2 Ps 95: 5, 6, 7 Ps 95: 3, 4 Ps 116: 4 Ps 105: 5 Ps 36: 2 Hebreeën 3 : 7 t/m 4 : 13",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 8,
    "rol": "welkom",
    "tekst": "Welkom in deze dienst Voorganger: Ds. P.D. Teeuw Organist: Jan Dekker",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 9,
    "rol": "vast",
    "tekst": "Welkom en mededelingen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 10,
    "rol": "lied_titel",
    "tekst": "Psalm 111: 2",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 11,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 12,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 13,
    "rol": "vast",
    "tekst": "Stil gebed, votum en groet",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": "votum"
   },
   {
    "nr": 14,
    "rol": "lied_titel",
    "tekst": "Psalm 95: 1, 2",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 15,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 16,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 17,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 18,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 19,
    "rol": "wet",
    "tekst": "De Wet van God",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "wet"
   },
   {
    "nr": 20,
    "rol": "geloofsbelijdenis",
    "tekst": "Geloofsbelijdenis",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 21,
    "rol": "lied_titel",
    "tekst": "Psalm 95 : 3, 4",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 22,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 23,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 24,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 25,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 26,
    "rol": "vast",
    "tekst": "G ebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "gebed"
   },
   {
    "nr": 27,
    "rol": "schriftlezing_titel",
    "tekst": "Schriftlezing Hebreeën 3 : 7 t/m 4 : 13",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "schriftlezing"
   },
   {
    "nr": 28,
    "rol": "bijbeltekst",
    "tekst": "7 Daarom, zoals de Heilige Geest zegt: Heden, indien u Zijn stem hoort, 8 verhard dan uw hart niet, zoals bij de verbittering, op de dag van de verzoeking in de",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 29,
    "rol": "bijbeltekst",
    "tekst": "veertig jaar lang. 10 Daarom ben Ik toornig geworden op dat geslacht en heb gesproken: Altijd dwalen zij met hun hart, en zij hebben Mijn wegen niet gekend. 11 ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 30,
    "rol": "bijbeltekst",
    "tekst": "iemand van u een verdorven hart zal zijn, vol ongeloof, om daardoor afvallig te worden van de levende God; 13 maar vermaan elkaar elke dag, zolang men van een h",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 31,
    "rol": "bijbeltekst",
    "tekst": "hebben deel aan Christus gekregen, als wij tenminste het beginsel van de vaste grond van het geloof tot het einde toe onwrikbaar vasthouden, 15 terwijl er wordt",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 32,
    "rol": "bijbeltekst",
    "tekst": "16 Want hoewel sommigen die stem gehoord hadden, hebben zij Hem verbitterd, maar niet allen die onder leiding van Mozes uit Egypte waren getrokken. 17 Op wie is",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 33,
    "rol": "bijbeltekst",
    "tekst": "lichamen zijn gevallen in de woestijn? 18 En aan wie heeft Hij gezworen dat zij Zijn rust niet zouden binnengaan, dan aan hen die ongehoorzaam geweest waren? 19",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 34,
    "rol": "bijbeltekst",
    "tekst": "dat iemand van u ooit schijnt achter te blijven, terwijl de belofte om in Zijn rust binnen te gaan nog van kracht is. 2 Want ook aan ons is het Evangelie verkon",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 35,
    "rol": "bijbeltekst",
    "tekst": "hen die het hoorden. 3 Wij die tot geloof gekomen zijn, gaan immers de rust binnen, zoals Hij gezegd heeft: Daarom heb Ik in Mijn toorn gezworen: Mijn rust zull",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 36,
    "rol": "bijbeltekst",
    "tekst": "4 Want Hij heeft ergens over de zevende dag als volgt gesproken: En God heeft op de zevende dag van al Zijn werken gerust. 5 En op deze plaats opnieuw: Zij zull",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 37,
    "rol": "bijbeltekst",
    "tekst": "Evangelie eerst verkondigd was, niet binnengegaan zijn vanwege hun ongehoorzaamheid, 7 bepaalt Hij opnieuw een zekere dag, namelijk heden, wanneer Hij zo lange ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 38,
    "rol": "bijbeltekst",
    "tekst": "hart niet. 8 Want als Jozua hen al in de rust gebracht had, zou God daarna niet gesproken hebben over een andere dag. 9 Er blijft dus nog een sabbatsrust over v",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 39,
    "rol": "bijbeltekst",
    "tekst": "van de Zijne. 11 Laten wij ons dan beijveren om die rust binnen te gaan, opdat niemand door het volgen van dit voorbeeld van ongehoorzaamheid ten val zal komen.",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 40,
    "rol": "bijbeltekst",
    "tekst": "en het dringt door tot op de scheiding van ziel en geest, van gewrichten en merg, en het oordeelt de overleggingen en gedachten van het hart. 13 En er is geen s",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 41,
    "rol": "bijbeltekst",
    "tekst": "Wie wij rekenschap hebben af te leggen.",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 42,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 43,
    "rol": "vast",
    "tekst": "Formulier Bediening Heilige Doop",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "formulier"
   },
   {
    "nr": 44,
    "rol": "vast",
    "tekst": "Formulier om de Heilige Doop te bedienen aan de kleine kinderen van de gelovigen De hoofdsom van de leer van de Heilige Doop omvat de volgende drie delen.",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": "formulier"
   },
   {
    "nr": 45,
    "rol": "vast",
    "tekst": "In de eerste plaats zijn wij met onze kinderen in zonde ontvangen en geboren. Daarom zijn wij mensen op wie de toorn van God rust, zodat wij in Zijn rijk niet k",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 46,
    "rol": "vast",
    "tekst": "Zo worden wij geroepen om een afkeer van onze zonde te hebben, ons voor God te verootmoedigen en onze reiniging en zaligheid buiten onszelf te zoeken. In de twe",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 47,
    "rol": "vast",
    "tekst": "in de Naam van de Vader en van de Zoon en van de Heilige Geest Als wij gedoopt worden in de Naam van de Vader, betuigt en verzegelt ons God de Vader dat Hij met",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 48,
    "rol": "vast",
    "tekst": "Daarom wil Hij ons met al het goede verzorgen, al het kwade van ons weren of dat kwade voor ons doen meewerken ten goede. Als wij gedoopt worden in de Naam van ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 49,
    "rol": "vast",
    "tekst": "Zo worden wij van al onze zonden bevrijd en rechtvaardig voor God gerekend. Als wij gedoopt worden in de Naam van de Heilige Geest, verzekert ons de Heilige Gee",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 50,
    "rol": "vast",
    "tekst": "Zo wil Hij ons schenken wat wij in Christus hebben, namelijk de afwassing van onze zonde en de dagelijkse vernieuwing van ons leven, totdat wij uiteindelijk in ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 51,
    "rol": "vast",
    "tekst": "In de derde plaats, omdat elk verbond twee kanten in zich heeft, worden wij door God door middel van de doop opgeroepen en verplicht tot een nieuwe gehoorzaamhe",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 52,
    "rol": "vast",
    "tekst": "Dit betekent dat wij innig verbonden zijn met deze enige God – Vader, Zoon en Heilige Geest – Hem vertrouwen en liefhebben met heel ons hart, met heel onze ziel",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 53,
    "rol": "vast",
    "tekst": "wandelen. En wanneer wij soms uit zwakheid in zonden vallen, moeten wij aan Gods genade niet twijfelen, en ook niet in zonde blijven liggen. De doop is immers e",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 54,
    "rol": "vast",
    "tekst": "Hoewel onze kleine kinderen dit alles niet begrijpen, mogen we hen toch niet van de doop uitsluiten. Want zonder dat zij het weten, hebben zij ook deel aan de v",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 55,
    "rol": "vast",
    "tekst": "Immers, wat God zegt tot Abraham, de vader van alle gelovigen, geldt ook voor ons en onze kinderen: ‘Ik zal Mijn verbond maken tussen Mij, u en uw nageslacht na",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 56,
    "rol": "vast",
    "tekst": "Hetzelfde verklaart Petrus met deze woorden: ‘Want voor u is de belofte en voor uw kinderen en voor allen die veraf zijn, zovelen als de Heere, onze God, ertoe ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 57,
    "rol": "vast",
    "tekst": "gerechtigheid van het geloof. Zo heeft ook Christus de kinderen omhelsd, de handen opgelegd en gezegend. Omdat (onder het nieuwe verbond) de doop in plaats van ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 58,
    "rol": "vast",
    "tekst": "De ouders hebben de plicht hun kinderen bij het opgroeien hierin uitvoeriger te onderwijzen. Opdat wij deze heilige instellingen van God tot Zijn eer, tot onze ",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 59,
    "rol": "vast",
    "tekst": "G ebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "gebed"
   },
   {
    "nr": 60,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 61,
    "rol": "lied_titel",
    "tekst": "Psalm 105: 5",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 62,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 63,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 64,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 65,
    "rol": "doop_namen",
    "tekst": "Bediening Heilige Doop Viennaly",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "doop"
   },
   {
    "nr": 66,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 67,
    "rol": "lied_titel",
    "tekst": "Psalm 134: 3",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 68,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 69,
    "rol": "lied_titel",
    "tekst": "Psalm 95 : 5, 6, 7",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 70,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 71,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 72,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 73,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 74,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 75,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 76,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 77,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 78,
    "rol": "verkondiging",
    "tekst": "Verkondiging Hebreeën 4 vers 3a",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "verkondiging"
   },
   {
    "nr": 79,
    "rol": "kerntekst",
    "tekst": "Kerntekst Hebreeën 4 vers 3a 3 Wij die tot geloof gekomen zijn, gaan immers de rust binnen, zoals Hij gezegd heeft: Daarom heb Ik in Mijn toorn gezworen: Mijn r",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 80,
    "rol": "thema",
    "tekst": "Serie ‘Hebreeën’ (4): Zullen we ooit rust hebben?",
    "leeg": false,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 81,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 82,
    "rol": "lied_titel",
    "tekst": "Psalm 116: 4",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 83,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 84,
    "rol": "vast",
    "tekst": "Dankgebed",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "dankgebed"
   },
   {
    "nr": 85,
    "rol": "lied_titel",
    "tekst": "Psalm 36 : 2",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 86,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 87,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 88,
    "rol": "lied_vers",
    "tekst": "",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 89,
    "rol": "vast",
    "tekst": "Zegen",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": "zegen"
   },
   {
    "nr": 90,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   },
   {
    "nr": 91,
    "rol": "collecte",
    "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 92,
    "rol": "collecte",
    "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 93,
    "rol": "mededeling",
    "tekst": "Donderdag 27 februari programma | 09.30 – 11.30 Wie neem jij mee? We zoeken nog medewerkers om deze dag mogelijk te maken! Meld jij/u je aan? via echtbelangrijk",
    "leeg": false,
-   "plaatjes": 1
+   "plaatjes": 1,
+   "mijlpaal": null
   },
   {
    "nr": 94,
    "rol": "mededeling",
    "tekst": "Aanmelden: vanaf 1 maart, zie voor meer info de KerkKlets -app en het kerkblad Verbindingsdag 2025 Wanneer: alleen zaterdag 5 juli We starten om 13:00 uur tot o",
    "leeg": false,
-   "plaatjes": 2
+   "plaatjes": 2,
+   "mijlpaal": null
   },
   {
    "nr": 95,
    "rol": "vast",
    "tekst": "",
    "leeg": true,
-   "plaatjes": 0
+   "plaatjes": 0,
+   "mijlpaal": null
   }
  ],
  "liedplekken": [
@@ -696,10 +791,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 111: 2",
    "voorzang": true,
-   "nummer": 111
+   "nummer": 111,
+   "blok": null,
+   "soort": "voorzang"
   },
   {
-   "naam": "Lied 2 (na Stil gebed, votum en groet)",
+   "naam": "Lied 2 (na votum en groet)",
    "titel_dia": 14,
    "titel_dias": [
     14
@@ -716,10 +813,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 95: 1, 2",
    "voorzang": false,
-   "nummer": 95
+   "nummer": 95,
+   "blok": "votum",
+   "soort": "na_votum"
   },
   {
-   "naam": "Lied 3 (na Geloofsbelijdenis)",
+   "naam": "Lied 3 (na de wet)",
    "titel_dia": 21,
    "titel_dias": [
     21
@@ -736,7 +835,9 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 95 : 3, 4",
    "voorzang": false,
-   "nummer": 95
+   "nummer": 95,
+   "blok": "wet",
+   "soort": "na_wet"
   },
   {
    "naam": "Lied 4 (na Gebed)",
@@ -754,10 +855,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 105: 5",
    "voorzang": false,
-   "nummer": 105
+   "nummer": 105,
+   "blok": "gebed",
+   "soort": "overig"
   },
   {
-   "naam": "Lied 5 (na Bediening Heilige Doop)",
+   "naam": "Lied 5 (toezingen)",
    "titel_dia": 67,
    "titel_dias": [
     67
@@ -771,10 +874,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 134: 3",
    "voorzang": false,
-   "nummer": 134
+   "nummer": 134,
+   "blok": "doop",
+   "soort": "toezingen"
   },
   {
-   "naam": "Lied 6 (na Bediening Heilige Doop)",
+   "naam": "Lied 6 (vóór de preek)",
    "titel_dia": 69,
    "titel_dias": [
     69
@@ -793,10 +898,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 95 : 5, 6, 7",
    "voorzang": false,
-   "nummer": 95
+   "nummer": 95,
+   "blok": "doop",
+   "soort": "voor_preek"
   },
   {
-   "naam": "Lied 7 (na Preek)",
+   "naam": "Lied 7 (na de preek)",
    "titel_dia": 82,
    "titel_dias": [
     82
@@ -810,10 +917,12 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 116: 4",
    "voorzang": false,
-   "nummer": 116
+   "nummer": 116,
+   "blok": "verkondiging",
+   "soort": "na_preek"
   },
   {
-   "naam": "Lied 8 (na Dankgebed)",
+   "naam": "Lied 8 (slotlied)",
    "titel_dia": 85,
    "titel_dias": [
     85
@@ -829,7 +938,9 @@
    "weg_titels": [],
    "voorbeeld": "Psalm 36 : 2",
    "voorzang": false,
-   "nummer": 36
+   "nummer": 36,
+   "blok": "dankgebed",
+   "soort": "slot"
   }
  ]
 }

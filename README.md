@@ -127,9 +127,24 @@ profiel in `data/profiles/<naam>.json`):
   hem een rol: liedtitel + versdia's (= een *liedplek*), schriftlezing, kerntekst, verkondiging,
   thema, collecte, dopeling(en), mededeling, of vaste dia (blijft zoals hij is).
   `profiel_assemble.py` vult per rol in wat de liturgie geeft.
-- **Liederen** komen in de volgorde van de liturgie op de liedplekken. De eerste plek vóór
-  "votum en groet" is de voorzang (uit het psalmrooster); is er geen voorzang, dan blijft die plek
-  leeg. Op het controlescherm zie je per liedplek welk lied er komt en schuif je met ↑ ↓.
+- **Liederen** komen in de volgorde van de liturgie, op de plek waar ze horen. Elke liedplek heeft
+  een soort (voorzang, na votum, na de wet, vóór/na de preek, bij voorbereiding tafel, bij de
+  bediening, belijdende leden, toezingen, na de geloofsbelijdenis, slotlied). Staat er in de
+  liturgie een label vóór het lied ("Voor preek:", "Na lezing wet:", "Toezingen:", "Aan de tafel:",
+  "Slotlied:"), dan gaat het lied naar de plek die daarbij past; een plek zonder lied wordt
+  weggelaten in plaats van dat alles een plek opschuift. Een losse regel "Preek" telt ook.
+- **Voorzang**: staat er een voorzang in de liturgie, dan wint die; anders komt hij uit het
+  psalmrooster. Zonder voorzang blijft die plek leeg.
+- **Extra liederen**: heeft de liturgie meer liederen dan het voorbeeld plekken, dan voegt de app
+  een liedtitel + versdia's toe (na het blok uit het label, bv. "na lezing wet" → na de wet, anders
+  direct na het vorige lied) en meldt dat. Op het controlescherm heet zo'n rij "Extra lied (...)".
+- **Andere volgorde**: noemt de liturgie onderdelen in een andere volgorde dan het voorbeeld (bv. de
+  wet ná de bediening bij een voortzetting), dan verschuift het hele blok dia's mee en staat dat in
+  de aandachtspunten. De wet wordt ook 's avonds getoond als de liturgie een lied "na de wet" heeft.
+- **Orde van dienst** heeft plaats voor 8 liederen; passen ze niet, dan vallen extra liederen eraf
+  (met melding).
+- **Bestandsnaam**: datum (`20261129`), aanvangstijd (`..._dienst_1100_...`) en voorganger
+  (zonder achtervoegsels als `HA`, `OB`, `voortzetting`) worden ook uit de bestandsnaam gelezen.
 - **Doop**: de naam/namen van de dopeling(en) worden uit de liturgie gelezen ("Doop van Sem en Noa",
   "Dopelingen: ...") en staan in het veld *Dopeling(en)*; ze komen op de dia 'Bediening Heilige Doop'.
 - **Collecte**: staan er op de collectedia's van het voorbeeld nog doelen van een vorige dienst, dan
