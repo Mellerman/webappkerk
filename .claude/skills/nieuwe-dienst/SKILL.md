@@ -94,8 +94,11 @@ voorbeeld-PowerPoint van een eerdere dienst waarvan elke dia een *rol* heeft.
   oude naam. De namen gaan in de eerste lege run onder de titel; andere runs worden leeg.
 - **Collecte tussen liedtitel en verzen**: titel → collectedia's → (zelfde) titel → verzen is
   één liedplek (titels samengevoegd). Een poster tussen twee collectedia's is een mededeling.
-- **Oude collectedoelen** in het voorbeeld worden vervangen door die uit het collecterooster
-  (`_vervang_doellijst`); zonder lijstje komt de Rondgang-dia uit het standaardsjabloon.
+- **Collecte**: per collectereeks blijft de dia met 'penningmeesters' staan; de andere collecte-dia's
+  (oude doelen) gaan weg en `collecte.zet_collecte_dias` zet de doelen-dia + Huis-van-de-Kerk-poster
+  uit `data/assets/collecte_dias.pptx` erachter. Die doelen-dia krijgt de layout van de
+  'Collecten'-dia; vet staat op de runs zelf (`_vet_uit_layout`), want andere layouts zetten het niet.
+  Kijk in de render of elke reeks Collecten → doelen → poster is.
 - **Voorzang**: het eerste lied vóór "votum" is de voorzang. Een voorzang in de liturgie wint van
   het psalmrooster; zonder voorzang blijft de plek leeg.
 - **Liedplek-soorten en mijlpalen**: `analyseer` zet een `mijlpaal` op dia's die een blok beginnen

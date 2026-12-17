@@ -147,9 +147,13 @@ profiel in `data/profiles/<naam>.json`):
   (zonder achtervoegsels als `HA`, `OB`, `voortzetting`) worden ook uit de bestandsnaam gelezen.
 - **Doop**: de naam/namen van de dopeling(en) worden uit de liturgie gelezen ("Doop van Sem en Noa",
   "Dopelingen: ...") en staan in het veld *Dopeling(en)*; ze komen op de dia 'Bediening Heilige Doop'.
-- **Collecte**: staan er op de collectedia's van het voorbeeld nog doelen van een vorige dienst, dan
-  worden die vervangen door de doelen uit het collecterooster. Zonder zo'n lijstje komt de
-  Rondgang-dia uit het standaardsjabloon ervoor.
+- **Collecte** (in élke dienst, ook de standaarddienst): na de dia 'Collecten – De penningmeesters…'
+  komen de doelen-dia ('De collecten in deze dienst zijn bestemd voor:', ingevuld uit het
+  collecterooster) en de poster van het Huis van de Kerk. Die twee dia's staan in
+  `data/assets/collecte_dias.pptx` en vervangen de oude doelen-dia en oude poster van elk sjabloon
+  (`collecte.py`). De poster komt er alleen bij als 'Huis van de Kerk' een doel is (zonder rooster
+  altijd). Nieuwe collectedia's? Vervang dat bestand door een PowerPoint met dezelfde opbouw:
+  dia 1 met 'Eerste/Tweede/Derde Rondgang:', dia 2 de poster.
 - **Mededelingen** uit het voorbeeld (data, aanmelden, collecteopbrengsten, posters, een losse
   preekfoto) worden weggehaald.
 - **Avondmaal**: tussen de verzen van de liederen 'Bij voorbereiding tafel' en 'Bij de bediening'
@@ -303,6 +307,8 @@ De simpelste, degelijke manier voor een homeserver:
 | `weerklank.py` | Zet liedbundel-zipjes (liedbundels online) om naar dia-png's (port van de losse kerkdia-app) |
 | `dienstverslag.py` | Schrijft na elke gegenereerde dienst een monitorverslag per dienst (buiten de webapp om) |
 | `data/template_map.json` | Legt vast waar alles in het sjabloon staat |
+| `collecte.py` | Zet de doelen-dia en Huis-van-de-Kerk-poster in elke dienst |
+| `data/assets/collecte_dias.pptx` | Die 2 collectedia's (vervangen om ze te wijzigen) |
 | `data/assets/orgel_*.png` | Titeldia-foto's per kerkgebouw |
 | `data/bijbeltekst/` | Bijbel-JSONs (HSV/NBV/NBV21) voor automatisch gevulde schriftlezingen |
 | `templates/*.html` | De webpagina's |

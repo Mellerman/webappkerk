@@ -494,12 +494,23 @@ def assemble_dienst(liturgie, kerk, output_path,
     # zonder de titel of eventuele "(zie vlg dia)"-opmerkingen te raken
     # (zie fill_rondgang_collecte in pptx_surgery.py voor waarom dat met de
     # oude, simpele tekstvervanging niet goed ging).
-    if collectedoelen:
-        for slide_num in tmap["collecte_doel_dias"]:
-            try:
+    # De doelen-dia en de Huis-van-de-Kerk-poster komen uit
+    # data/assets/collecte_dias.pptx (zie collecte.py) en vervangen die van het
+    # sjabloon.
+    from collecte import asset_pad, zet_collecte_dias
+    posters = tmap.get("collecte_poster_dias", [])
+    for i, slide_num in enumerate(tmap["collecte_doel_dias"]):
+        try:
+            if os.path.exists(asset_pad(data_dir)):
+                oud_poster = posters[i] if i < len(posters) else None
+                zet_collecte_dias(ws, slide_num, ws.get_slide_layout(slide_num), collectedoelen,
+                                  data_dir, poster_layout=ws.get_slide_layout(oud_poster)
+                                  if oud_poster else None)
+                ws.remove_slides([slide_num] + ([oud_poster] if oud_poster else []))
+            elif collectedoelen:
                 ws.fill_rondgang_collecte(slide_num, collectedoelen)
-            except Exception as e:
-                _meld(bevindingen, f"Collectedoelen invullen op dia {slide_num} mislukt: {e}")
+        except Exception as e:
+            _meld(bevindingen, f"Collectedoelen invullen op dia {slide_num} mislukt: {e}")
 
     # -- orde van dienst overzicht -----------------------------------------
     # LET OP: de volgorde hier is NIET gewoon de chronologische dienst-volgorde.

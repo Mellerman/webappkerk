@@ -25,6 +25,8 @@
     "_uitleg": "precies 1 van de 2 moet zichtbaar zijn: wet bij ochtenddienst, geloofsbelijdenis bij avonddienst"
   },
 
+  "collecte_poster_dias": [5, 33, 57],
+  "_uitleg_collecte_poster": "de oude Huis-van-de-Kerk-poster na elke Rondgang-dia; beide worden vervangen door de dia's uit assets/collecte_dias.pptx (zie collecte.py)",
   "collecte_doel_dias": [4, 32, 56],
   "_let_op_collecte": "dit sjabloon gebruikt al het Eerste/Tweede/Derde-Rondgang-format (net als data/assets/collecte_dia.pptx), maar de assemble.py in deze zip heeft nog de oudere, simpele schrijfwijze (1 samengevoegde tekst i.p.v. de nette import) -- dat verandert niets aan template_map, alleen aan hoe de collectedoelen-tekst er straks uitziet.",
 

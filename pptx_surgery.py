@@ -531,15 +531,20 @@ class PptxWorkspace:
             groep_eind = label_posities[idx + 1] if idx + 1 < len(label_posities) else len(runs)
             groep = list(range(label_i + 1, groep_eind))
 
-            # zoek een eventuele "(...)"-opmerking binnen de groep (kan over
-            # meerdere runs verdeeld zijn) -- de waarde begint pas ERNA.
+            # zoek een eventuele "(...)"-opmerking direct na het label (kan
+            # over meerdere runs verdeeld zijn) -- de waarde begint pas ERNA.
+            # Haakjes verderop horen bij het doel zelf ('Kerk op Straat (KopS)').
             groep_tekst_per_run = [runs[i].group(1) for i in groep]
             waarde_start = 0
             open_paren = False
             for j, t in enumerate(groep_tekst_per_run):
-                if "(" in t:
+                if not open_paren and not t.strip() and j == waarde_start:
+                    continue
+                if not open_paren:
+                    if not t.lstrip().startswith("("):
+                        break
                     open_paren = True
-                if open_paren and ")" in t:
+                if ")" in t:
                     waarde_start = j + 1
                     open_paren = False
 

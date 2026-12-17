@@ -215,6 +215,30 @@ def test_sjabloon():
             xml = z.read(naam).decode("utf-8")
             if re.search(r"<a:t\s[^>]*>|<a:t/>", xml):
                 let_op(f"sjabloon: dia {n} heeft <a:t ...>/<a:t/>-runs; de vervang-functies zien die niet")
+    # oude Huis-van-de-Kerk-posters: dia's met alleen een afbeelding
+    for n in tm.get("collecte_poster_dias", []):
+        naam = f"ppt/slides/slide{n}.xml"
+        if naam not in namen:
+            fout(f"sjabloon: collecte-poster dia {n} bestaat niet")
+        elif tekst(n).strip() or "/image" not in z.read(f"ppt/slides/_rels/slide{n}.xml.rels").decode():
+            fout(f"sjabloon: dia {n} hoort de oude Huis-van-de-Kerk-poster te zijn (alleen een afbeelding)")
+    # de collectedia's die in elke dienst komen (collecte.py)
+    from collecte import asset_pad
+    asset = asset_pad(DATA)
+    if not os.path.exists(asset):
+        fout("data/assets/collecte_dias.pptx ontbreekt: geen collectedia's in de diensten")
+    else:
+        za = zipfile.ZipFile(asset)
+        dias = sorted(n for n in za.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n))
+        if len(dias) < 2:
+            fout("collecte_dias.pptx: verwacht 2 dia's (doelen-dia en poster)")
+        else:
+            t1 = " ".join(re.findall(r"<a:t>([^<]*)</a:t>", za.read("ppt/slides/slide1.xml").decode()))
+            for label in ("Eerste Rondgang:", "Tweede Rondgang:", "Derde Rondgang:"):
+                if label not in t1:
+                    fout(f"collecte_dias.pptx dia 1 mist '{label}'")
+            if "/image" not in za.read("ppt/slides/_rels/slide2.xml.rels").decode():
+                fout("collecte_dias.pptx dia 2 heeft geen afbeelding (poster)")
     print("  sjabloon gecontroleerd")
 
 

@@ -12,8 +12,9 @@ liturgie geeft:
 - titel/welkom/orde van dienst/thema/kerntekst/verkondiging;
 - schriftlezingen (titeldia + bijbeltekstdia's, zoals de standaarddienst);
 - dopeling(en) op de 'Bediening Heilige Doop'-dia;
-- collectedoelen: vóór elke collectereeks komt de Rondgang-dia uit het
-  standaardsjabloon, ingevuld met de doelen uit het collecterooster;
+- collecte: na de dia 'Collecten' van elke collectereeks komen de doelen-dia
+  (ingevuld uit het collecterooster) en de Huis-van-de-Kerk-poster uit
+  data/assets/collecte_dias.pptx; de oude doelen-dia's gaan weg (collecte.py);
 - mededelingen uit het voorbeeld worden weggehaald.
 
 De standaarddienst gebruikt deze module NIET (die blijft op template_map.json).
@@ -292,39 +293,6 @@ def _kerntekst_xml(pagina, sz=4400):
                  rf'<a:rPr lang="nl-NL" sz="{sz}"\1><a:solidFill><a:prstClr val="white"/></a:solidFill>'
                  r'<a:latin typeface="Century Gothic"/></a:rPr>', xml)
     return xml.replace("<a:p>", '<a:p><a:pPr marL="0" indent="0"><a:buNone/></a:pPr>')
-
-
-def _bekende_doelen(data_dir):
-    """Alle collectedoelen die in een collecterooster voorkomen."""
-    import glob, json
-    doelen = set()
-    for pad in glob.glob(os.path.join(data_dir, "collecterooster_*.json")):
-        with open(pad, encoding="utf-8") as f:
-            for regels in json.load(f).values():
-                doelen |= {r["doel"].strip().lower() for r in regels if r.get("doel")}
-    return doelen
-
-
-def _vervang_doellijst(ws, nr, bekend, doelen):
-    """Vervangt het lijstje collectedoelen van een vorige dienst (te herkennen
-    aan een regel die in het collecterooster voorkomt) door de nieuwe doelen,
-    één regel per doel in de opmaak van die regel. Labels in het oude lijstje
-    ('Avondmaalscollecte', 'Rondgang') gaan mee weg: de doelen uit het rooster
-    zeggen het zelf al. Geeft True als er een lijstje was."""
-    alineas = ws.alineas(nr)
-    for vak in sorted({v for v, _, _ in alineas}):
-        regels = [(a, t.strip()) for v, a, t in alineas if v == vak]
-        treffers = [a for a, t in regels if t and t.lower() in bekend]
-        if not treffers:
-            continue
-        begin = regels[0][0]
-        for a, t in regels:
-            if a < treffers[0] and t and (len(t) > 40 or t.endswith((".", ":", "!", "?"))):
-                begin = a + 1
-        if doelen:
-            ws.replace_paragraphs_from(nr, vak, begin, list(doelen), treffers[0])
-        return True
-    return False
 
 
 def _vervang_liedtitel(ws, nr, nieuwe_titel):
@@ -717,9 +685,11 @@ def assemble_uit_rollen(profiel, liturgie, kerk, output_path, *, organist=None,
             _meld(bevindingen, "Geen naam van de dopeling(en) ingevuld: de doopdia heeft nu alleen de titel.")
 
     # -- collectedoelen ---------------------------------------------------------------
-    # Staan er in een collectereeks al doelen van een vorige dienst (regels die
-    # in het collecterooster voorkomen), dan worden die vervangen. Heeft de reeks
-    # geen eigen lijstje, dan komt de Rondgang-dia uit het standaardsjabloon ervoor.
+    # Per collectereeks blijft de dia 'Collecten - De penningmeesters ...' staan;
+    # de oude doelen-dia('s) van het voorbeeld gaan weg en daarvoor in de plaats
+    # komen de doelen-dia en de Huis-van-de-Kerk-poster uit
+    # data/assets/collecte_dias.pptx (zie collecte.py).
+    from collecte import asset_pad, zet_collecte_dias
     leeg_nrs = {d["nr"] for d in profiel["dias"] if d.get("leeg")}
     rij = [n for n in volgorde if rol_van.get(n) != "mededeling" and n not in leeg_nrs]
     groepen = []
@@ -730,29 +700,26 @@ def assemble_uit_rollen(profiel, liturgie, kerk, output_path, *, organist=None,
             groepen[-1].append(nr)
         else:
             groepen.append([nr])
-    bekend = _bekende_doelen(data_dir)
+    if not os.path.exists(asset_pad(data_dir)):
+        groepen = []
+        _meld(bevindingen, "data/assets/collecte_dias.pptx ontbreekt: de collectedia's uit het voorbeeld "
+              "zijn blijven staan. Kijk de collectedoelen zelf na.")
     for groep in groepen:
         try:
-            heeft_lijst = False
-            for nr in groep:
-                heeft_lijst |= _vervang_doellijst(ws, nr, bekend, collectedoelen or [])
-            if not collectedoelen:
-                if heeft_lijst:
-                    _meld(bevindingen, f"Geen collectedoelen voor deze datum: op dia {groep[0]} staan nog de "
-                          "doelen uit het voorbeeld. Pas die zelf aan.")
-                continue
-            if heeft_lijst:
-                continue
-            std_map = _load_json(os.path.join(data_dir, "template_map.json"))
-            voor = _vorige(volgorde, groep[0])
-            if not voor:
-                continue
-            _, nieuw_nr = ws.copy_slide_from(os.path.join(data_dir, std_map["template_file"]),
-                                             std_map["collecte_doel_dias"][0],
-                                             ws.get_rid_for_slide(voor), ws.get_slide_layout(groep[0]))
-            ws.fill_rondgang_collecte(nieuw_nr, collectedoelen)
+            intro = [nr for nr in groep if "penningmeester" in " ".join(_runs(ws, nr)).lower()]
+            oud = [nr for nr in groep if nr not in intro]
+            if intro:
+                na, layout = intro[0], ws.get_slide_layout(intro[0])
+            else:
+                na = _vorige(volgorde, groep[0])
+                layout = ws.get_slide_layout(groep[0])
+                if not na:
+                    continue
+            zet_collecte_dias(ws, na, layout, collectedoelen, data_dir)
+            if oud:
+                ws.remove_slides(oud)
         except Exception as e:
-            _meld(bevindingen, f"Collectedoelen bij dia {groep[0]} invullen mislukt: {e}")
+            _meld(bevindingen, f"Collectedia's bij dia {groep[0]} vervangen mislukt: {e}")
 
     # -- mededelingen uit het voorbeeld weg -------------------------------------
     mededelingen = met_rol("mededeling")
