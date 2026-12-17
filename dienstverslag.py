@@ -117,6 +117,9 @@ def schrijf_dienstverslag(uitvoer_map, *, bestandsnaam, liturgie, kerk,
     l(f"Voorganger:    {voorganger or '(niet ingevuld)'}")
     l(f"Organist:      {organist or '(niet ingevuld)'}")
     l(f"Thema:         {liturgie.get('thema') or '(geen thema opgegeven)'}")
+    l(f"Dienstopbouw:  {liturgie.get('dienstprofiel') or 'standard'}")
+    if liturgie.get("dopelingen") is not None and liturgie.get("dienstprofiel") != "standard":
+        l(f"Dopeling(en):  {', '.join(liturgie.get('dopelingen') or []) or '(niet ingevuld)'}")
     l(f"Bijbelteksten: automatisch ingevuld uit de {bijbel_vertaling}")
     l("")
 

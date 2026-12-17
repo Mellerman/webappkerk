@@ -111,6 +111,36 @@ Dat schrijft `data/gezang_index.json` en `data/render_cache/Gezang_*` (en een
 `review_needed_gezang.json` met wat je even zelf moet nakijken; een handmatig
 gecontroleerde indeling zet je in `data/gezang_correcties.json`).
 
+## Andere soorten diensten (doop, avondmaal, ...)
+
+Naast de standaarddienst kan de app diensten maken uit een **ingevulde voorbeeld-PowerPoint**
+van zo'n dienst. De doopdienst (`data/templates/doop_voorbeeld.pptx`, profiel
+`data/profiles/doop.json`) zit er al in.
+
+- **Hoe het werkt** (`template_analyse.py`): de app bekijkt elke dia van het voorbeeld en geeft
+  hem een rol: liedtitel + versdia's (= een *liedplek*), schriftlezing, kerntekst, verkondiging,
+  thema, collecte, dopeling(en), mededeling, of vaste dia (blijft zoals hij is).
+  `profiel_assemble.py` vult per rol in wat de liturgie geeft.
+- **Liederen** komen in de volgorde van de liturgie op de liedplekken. De eerste plek vóór
+  "votum en groet" is de voorzang (uit het psalmrooster); is er geen voorzang, dan blijft die plek
+  leeg. Op het controlescherm zie je per liedplek welk lied er komt en schuif je met ↑ ↓.
+- **Doop**: de naam/namen van de dopeling(en) worden uit de liturgie gelezen ("Doop van Sem en Noa",
+  "Dopelingen: ...") en staan in het veld *Dopeling(en)*; ze komen op de dia 'Bediening Heilige Doop'.
+- **Collecte**: staan er op de collectedia's van het voorbeeld nog doelen van een vorige dienst, dan
+  worden die vervangen door de doelen uit het collecterooster. Zonder zo'n lijstje komt de
+  Rondgang-dia uit het standaardsjabloon ervoor.
+- **Mededelingen** uit het voorbeeld (data, aanmelden, ...) worden weggehaald.
+- **Herkennen**: staan de *herkenningswoorden* van een profiel in de liturgie (bij doop o.a.
+  "heilige doop", "dopeling"), dan is dat profiel op het controlescherm al gekozen.
+
+**Een nieuwe soort dienst toevoegen** (bv. avondmaal, belijdenis, bevestiging): zet op de server
+`BEHEER_WACHTWOORD=...` en ga naar `/beheer`. Upload een complete PowerPoint van een eerdere dienst,
+geef hem een naam en herkenningswoorden, kijk de rollen na (onzekere dia's zijn oranje) en sla op.
+`python selftest.py` controleert daarna of elk profiel nog bij zijn PowerPoint past.
+
+De oude avondmaalsprofielen (handmatig uitgezochte dia-nummers) staan niet meer in de keuzelijst;
+maak avondmaal opnieuw aan via `/beheer` met nieuwe voorbeeld-PowerPoints.
+
 ## Deployen op je homeserver
 
 De simpelste, degelijke manier voor een homeserver:

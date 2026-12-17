@@ -302,6 +302,88 @@ class PptxWorkspace:
         self._ensure_jpg_registered()
         return self._register_slide(n, after_rid)
 
+    def slide_order(self):
+        """Dia-nummers (slideN.xml) in de huidige zichtbare volgorde."""
+        rels = self._read("ppt/_rels/presentation.xml.rels")
+        rid_naar_nr = {}
+        for rel in re.findall(r"<Relationship\b[^>]*/>", rels):
+            rid = re.search(r'Id="(rId\d+)"', rel)
+            doel = re.search(r'Target="slides/slide(\d+)\.xml"', rel)
+            if rid and doel:
+                rid_naar_nr[rid.group(1)] = int(doel.group(1))
+        pres = self._read("ppt/presentation.xml")
+        return [rid_naar_nr[r] for r in re.findall(r'<p:sldId\b[^>]*r:id="(rId\d+)"', pres)
+                if r in rid_naar_nr]
+
+    def copy_slide_from(self, other_pptx, other_slide_num, after_rid, layout):
+        """Kopieert één dia uit een ANDER pptx-bestand (bv. de collectedia met
+        'Eerste/Tweede/Derde Rondgang' uit het standaardsjabloon) en zet hem
+        direct na `after_rid`. De afbeeldingen gaan mee; de dia krijgt de
+        opgegeven layout van DIT bestand (layouts verschillen per bestand).
+        Notities en andere relaties gaan niet mee. Retourneert (rId, dianummer)."""
+        with zipfile.ZipFile(other_pptx) as z:
+            xml = z.read(f"ppt/slides/slide{other_slide_num}.xml").decode("utf-8")
+            rels_naam = f"ppt/slides/_rels/slide{other_slide_num}.xml.rels"
+            rels = z.read(rels_naam).decode("utf-8") if rels_naam in z.namelist() else ""
+            nieuwe_rels = []
+            os.makedirs(self._p("ppt/media"), exist_ok=True)
+            for rel in re.findall(r"<Relationship\b[^>]*/>", rels):
+                rid = re.search(r'Id="([^"]+)"', rel).group(1)
+                doel = re.search(r'Target="([^"]+)"', rel).group(1)
+                if rel.find("/relationships/image") != -1 or "hdphoto" in rel:
+                    bron = "ppt/" + doel.replace("../", "")
+                    ext = os.path.splitext(doel)[1]
+                    media_naam = f"image{self._next_media_num()}{ext}"
+                    with open(self._p("ppt/media", media_naam), "wb") as f:
+                        f.write(z.read(bron))
+                    self._ensure_extension_registered(ext.lstrip("."))
+                    soort = re.search(r'Type="([^"]+)"', rel).group(1)
+                    nieuwe_rels.append(f'<Relationship Id="{rid}" Type="{soort}" '
+                                       f'Target="../media/{media_naam}"/>')
+                elif "/relationships/slideLayout" in rel:
+                    nieuwe_rels.append(
+                        f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/'
+                        f'officeDocument/2006/relationships/slideLayout" '
+                        f'Target="../slideLayouts/{layout}"/>')
+                elif 'TargetMode="External"' in rel:
+                    nieuwe_rels.append(rel)
+        n = self._next_slide_num()
+        self._write(xml, "ppt/slides", f"slide{n}.xml")
+        os.makedirs(self._p("ppt/slides/_rels"), exist_ok=True)
+        self._write('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+                    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                    + "".join(nieuwe_rels) + "</Relationships>",
+                    "ppt/slides/_rels", f"slide{n}.xml.rels")
+        return self._register_slide(n, after_rid), n
+
+    def _ensure_extension_registered(self, ext):
+        soorten = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
+                   "gif": "image/gif", "wdp": "image/vnd.ms-photo", "svg": "image/svg+xml",
+                   "emf": "image/x-emf", "wmf": "image/x-wmf"}
+        ext = ext.lower()
+        if ext not in soorten:
+            return
+        xml = self._read("[Content_Types].xml")
+        if f'Extension="{ext}"' not in xml and f'Extension="{ext.upper()}"' not in xml:
+            xml = xml.replace("</Types>", f'<Default Extension="{ext}" ContentType="{soorten[ext]}"/></Types>')
+            self._write(xml, "[Content_Types].xml")
+
+    def replace_shape_paragraphs(self, slide_num, shape_index, paragraphs_xml):
+        """Vervangt alle <a:p>-alinea's in het N-de tekstvak (p:sp met
+        tekst) van een dia door de gegeven XML. Opmaak van het tekstvak zelf
+        (positie, autofit) blijft staan."""
+        path = ("ppt/slides", f"slide{slide_num}.xml")
+        xml = self._read(*path)
+        vakken = [m for m in re.finditer(r"<p:sp\b.*?</p:sp>", xml, re.S) if "<p:txBody>" in m.group(0)]
+        if shape_index >= len(vakken):
+            raise IndexError(f"dia {slide_num} heeft geen tekstvak {shape_index + 1}")
+        vak = vakken[shape_index]
+        tekst = vak.group(0)
+        begin = tekst.index("<a:p>") if "<a:p>" in tekst else tekst.index("<a:p ")
+        einde = tekst.rindex("</p:txBody>")
+        nieuw = tekst[:begin] + paragraphs_xml + tekst[einde:]
+        self._write(xml[:vak.start()] + nieuw + xml[vak.end():], *path)
+
     def _ensure_jpg_registered(self):
         """.jpg wordt niet altijd standaard als content-type geregistreerd
         (vaak alleen .jpeg) -- dit voegt 'm toe als dat nog niet is gebeurd."""

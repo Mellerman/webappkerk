@@ -29,10 +29,13 @@ import time
 import traceback
 import uuid
 from datetime import datetime
-from flask import Flask, flash, jsonify, redirect, render_template, request, send_file, url_for
+import hmac
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, send_file, session, url_for
 from werkzeug.utils import secure_filename
 
 from assemble import assemble_dienst, _psalm_entry
+from profielen import bewaar_profiel, laad_profielen, verwijder_profiel
+from template_analyse import ROLLEN, analyseer, maak_profiel, slugify
 from bijbeltekst import (STANDAARD_VERTALING, splits_verwijzingen, verwijzing_ophalen,
                          verwijzing_parsen, verwijzing_titeltekst)
 from dienstverslag import schrijf_dienstverslag
@@ -54,11 +57,22 @@ OUTPUT_BEWAARDAGEN = int(os.environ.get("OUTPUT_BEWAARDAGEN", "30"))
 
 
 def _service_profiles():
-    pad = os.path.join(DATA_DIR, "service_profiles.json")
+    """Standaarddienst + de profielen van de beheerpagina (data/profiles/)."""
     try:
-        return json.load(open(pad, encoding="utf-8"))
+        profielen = laad_profielen(DATA_DIR)
     except (OSError, ValueError):
-        return {"standard": {"label": "Standaarddienst", "kind": "standard"}}
+        profielen = {}
+    profielen.setdefault("standard", {"label": "Standaarddienst", "kind": "standard"})
+    return profielen
+
+
+def _muziek_rijen(liturgie, profielen):
+    """Rijen voor de kaart 'Liederen per liedplek': de liederen uit de liturgie,
+    aangevuld met lege rijen tot het grootste aantal liedplekken van een profiel
+    (zo kun je op het controlescherm nog van dienstopbouw wisselen)."""
+    momenten = list(liturgie.get("muziekmomenten") or [])
+    meeste = max([len(p.get("liedplekken") or []) for p in profielen.values()] + [len(momenten)])
+    return momenten + [None] * (meeste - len(momenten))
 
 
 def _geheime_sleutel():
@@ -92,6 +106,14 @@ def _ruim_output_op():
         for naam in os.listdir(OUTPUT_DIR):
             pad = os.path.join(OUTPUT_DIR, naam)
             if naam.lower().endswith(".pptx") and os.path.isfile(pad) and os.path.getmtime(pad) < grens:
+                os.remove(pad)
+    except OSError:
+        pass
+    # geüploade voorbeeld-PowerPoints van /beheer die nooit zijn opgeslagen (na 1 dag)
+    try:
+        for naam in os.listdir(UPLOAD_DIR):
+            pad = os.path.join(UPLOAD_DIR, naam)
+            if naam.startswith("beheer_") and os.path.getmtime(pad) < time.time() - 86400:
                 os.remove(pad)
     except OSError:
         pass
@@ -315,7 +337,10 @@ def parse():
     upload_path = os.path.join(upload_map, (secure_filename(stam) or "liturgie") + ".docx")
     try:
         bestand.save(upload_path)
-        liturgie = parse_liturgie(upload_path)
+        profielen = _service_profiles()
+        liturgie = parse_liturgie(upload_path, profielen=profielen)
+        if liturgie.get("dienstprofiel") not in profielen:
+            liturgie["dienstprofiel"] = "standard"
     except Exception as e:
         app.logger.error("parse_liturgie failed for %s: %s", bestand.filename, traceback.format_exc())
         flash(f"Kon het document niet lezen: {e}")
@@ -331,8 +356,14 @@ def parse():
         voorzang, _ = _voorzang_uit_rooster(liturgie["datum"], liturgie["aanvangstijd"], liturgie["kerk"])
         if voorzang:
             liturgie.setdefault("secties", {})["voorzang"] = voorzang
-            if liturgie.get("dienstprofiel") in ("avondmaal", "avondmaal_voortzetting"):
+            if profielen.get(liturgie.get("dienstprofiel"), {}).get("kind") == "voorbeeld":
                 liturgie.setdefault("muziekmomenten", []).insert(0, voorzang)
+    # Heeft de gekozen dienstopbouw een voorzang-plek, maar is er geen voorzang (niet in
+    # de liturgie, niet in het rooster)? Dan die plek leeg laten in plaats van alle
+    # liederen een plek op te schuiven.
+    plekken = profielen.get(liturgie.get("dienstprofiel"), {}).get("liedplekken") or []
+    if plekken and plekken[0].get("voorzang") and "voorzang" not in (liturgie.get("secties") or {}):
+        liturgie.setdefault("muziekmomenten", []).insert(0, None)
 
     return render_template(
         "review.html",
@@ -341,8 +372,8 @@ def parse():
         weerklank_rijen=_weerklank_rijen(liturgie),
         sectie_volgorde=SECTIE_VOLGORDE,
         wk_namen=[r["naam"] for r in _weerklank_rijen(liturgie)],
-        muziek_weergave=liturgie.get("muziekmomenten") or [],
-        dienstprofielen=_service_profiles(),
+        muziek_weergave=_muziek_rijen(liturgie, profielen),
+        dienstprofielen=profielen,
         gekozen_profiel=liturgie.get("dienstprofiel", "standard"),
     )
 
@@ -364,6 +395,10 @@ def generate():
             muziek.append(parsed_lijst[0] if parsed_lijst else None)
         liturgie["muziekmomenten"] = muziek
 
+    if "dopelingen" in request.form:
+        liturgie["dopelingen"] = [n.strip() for n in re.split(r",|\ben\b|&|\n",
+                                  request.form.get("dopelingen", "")) if n.strip()]
+
     kerk = request.form.get("kerk", "GK")
     type_dienst_override = request.form.get("type_dienst")
     if type_dienst_override:
@@ -383,6 +418,11 @@ def generate():
     # het scherm na het downloaden. Wat de parser al opmerkte (te veel/weinig
     # liederen, kerntekst en thema gewisseld, ...) staat hier ook bij.
     bevindingen = list(liturgie.get("parse_bevindingen") or [])
+    if profile_cfg.get("kind") == "voorbeeld":
+        # meldingen over de vaste liedonderdelen van de standaarddienst gelden hier niet
+        bevindingen = [b for b in bevindingen if not re.search(
+            r"overgeslagen: het onderdeel|liederen gevonden, maar er zijn maar 6|"
+            r"in een liturgie zonder vaste kopjes", b)]
 
     if aanvangstijd_ruw and not aanvangstijd:
         bevindingen.append(f"Aanvangstijd '{aanvangstijd_ruw}' niet herkend als tijd (bv. 09:30): "
@@ -649,6 +689,125 @@ def download(bestandsnaam):
         flash("Dat bestand bestaat niet (meer). Maak de presentatie opnieuw.")
         return redirect(url_for("index"))
     return send_file(pad, as_attachment=True, download_name=naam)
+
+
+# ---------------------------------------------------------------------------
+# Beheer: nieuwe dienstopbouw (doop, avondmaal, ...) uit een voorbeeld-PowerPoint
+# ---------------------------------------------------------------------------
+# Alleen bereikbaar als BEHEER_WACHTWOORD gezet is (de pagina verandert bestanden
+# op de server). Stappen: voorbeeld uploaden -> rollen per dia nakijken -> opslaan
+# als data/profiles/<slug>.json (+ de pptx in data/templates/).
+
+def _beheer_ok():
+    return bool(os.environ.get("BEHEER_WACHTWOORD")) and session.get("beheer") is True
+
+
+@app.route("/beheer", methods=["GET", "POST"])
+def beheer():
+    wachtwoord = os.environ.get("BEHEER_WACHTWOORD")
+    if request.method == "POST" and wachtwoord:
+        if hmac.compare_digest(request.form.get("wachtwoord", ""), wachtwoord):
+            session["beheer"] = True
+            return redirect(url_for("beheer"))
+        flash("Onjuist wachtwoord.")
+    profielen = {k: v for k, v in _service_profiles().items() if v.get("engine") == "rollen"}
+    return render_template("beheer.html", stap="overzicht", ingelogd=_beheer_ok(),
+                           wachtwoord_gezet=bool(wachtwoord), profielen=profielen)
+
+
+@app.route("/beheer/uitloggen")
+def beheer_uitloggen():
+    session.pop("beheer", None)
+    return redirect(url_for("beheer"))
+
+
+@app.route("/beheer/upload", methods=["POST"])
+def beheer_upload():
+    if not _beheer_ok():
+        abort(403)
+    bestand = request.files.get("voorbeeld")
+    label = request.form.get("label", "").strip()
+    if not bestand or not bestand.filename.lower().endswith(".pptx") or not label:
+        flash("Kies een voorbeeld-PowerPoint (.pptx) en geef de dienst een naam.")
+        return redirect(url_for("beheer"))
+    token = uuid.uuid4().hex
+    pad = os.path.join(UPLOAD_DIR, f"beheer_{token}.pptx")
+    bestand.save(pad)
+    try:
+        dias = analyseer(pad)
+    except Exception as e:
+        os.remove(pad)
+        flash(f"Kon de PowerPoint niet lezen: {e}")
+        return redirect(url_for("beheer"))
+    return render_template("beheer.html", stap="rollen", ingelogd=True, dias=dias, rollen=ROLLEN,
+                           token=token, slug=slugify(label), label=label, bestaand=False,
+                           herken_woorden=request.form.get("herken_woorden", ""))
+
+
+@app.route("/beheer/bewerk/<slug>")
+def beheer_bewerk(slug):
+    if not _beheer_ok():
+        abort(403)
+    profiel = _service_profiles().get(slug)
+    if not profiel or profiel.get("engine") != "rollen":
+        abort(404)
+    dias = [{**d, "zeker": True} for d in profiel["dias"]]
+    return render_template("beheer.html", stap="rollen", ingelogd=True, dias=dias, rollen=ROLLEN,
+                           token="", slug=slug, label=profiel.get("label", slug), bestaand=True,
+                           herken_woorden=", ".join(profiel.get("herken_woorden") or []))
+
+
+@app.route("/beheer/opslaan", methods=["POST"])
+def beheer_opslaan():
+    if not _beheer_ok():
+        abort(403)
+    slug = slugify(request.form.get("slug", ""))
+    label = request.form.get("label", "").strip() or slug
+    if slug == "standard":
+        flash("De naam 'standard' is gereserveerd voor de standaarddienst.")
+        return redirect(url_for("beheer"))
+    woorden = [w.strip() for w in request.form.get("herken_woorden", "").split(",") if w.strip()]
+    token = request.form.get("token", "")
+    if token:
+        if not re.fullmatch(r"[0-9a-f]{32}", token):
+            abort(400)
+        bron = os.path.join(UPLOAD_DIR, f"beheer_{token}.pptx")
+        if not os.path.exists(bron):
+            flash("De geüploade PowerPoint is verlopen; upload hem opnieuw.")
+            return redirect(url_for("beheer"))
+        template_file = f"templates/{slug}_voorbeeld.pptx"
+        os.makedirs(os.path.join(DATA_DIR, "templates"), exist_ok=True)
+        shutil.move(bron, os.path.join(DATA_DIR, template_file))
+        dias = analyseer(os.path.join(DATA_DIR, template_file))
+    else:
+        oud = _service_profiles().get(slug)
+        if not oud or oud.get("engine") != "rollen":
+            abort(404)
+        template_file = oud["template_file"]
+        dias = oud["dias"]
+    for d in dias:
+        rol = request.form.get(f"rol_{d['nr']}")
+        if rol in ROLLEN:
+            d["rol"] = rol
+    profiel = maak_profiel(dias, slug=slug, label=label, template_file=template_file,
+                           herken_woorden=woorden)
+    bewaar_profiel(DATA_DIR, profiel)
+    flash(f"Dienstopbouw '{label}' opgeslagen met {len(profiel['liedplekken'])} liedplekken.")
+    return redirect(url_for("beheer"))
+
+
+@app.route("/beheer/verwijder/<slug>", methods=["POST"])
+def beheer_verwijder(slug):
+    if not _beheer_ok():
+        abort(403)
+    profiel = _service_profiles().get(slug) or {}
+    if verwijder_profiel(DATA_DIR, slug):
+        pptx = os.path.join(DATA_DIR, profiel.get("template_file", ""))
+        if profiel.get("template_file", "").startswith("templates/") and os.path.isfile(pptx):
+            os.remove(pptx)
+        flash(f"Dienstopbouw '{profiel.get('label', slug)}' verwijderd.")
+    return redirect(url_for("beheer"))
+
 
 if __name__ == "__main__":
     # Debug staat UIT (de Werkzeug-debugger op 0.0.0.0 laat iedereen op het netwerk

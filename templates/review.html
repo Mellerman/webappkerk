@@ -290,7 +290,10 @@
     .grid-2{ grid-template-columns: 1fr; }
     .row{ grid-template-columns: 1fr; gap: 4px; }
   }
-</style>
+    .muziek-rij .omhoog, .muziek-rij .omlaag{ background: transparent; color: var(--paper, #f2e2c9);
+      border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    .muziek-rij .omhoog:hover, .muziek-rij .omlaag:hover{ border-color: #c9895a; }
+  </style>
 </head>
 <body>
 
@@ -351,24 +354,43 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
         <label for="service_profile">Kies de bijbehorende dienstopbouw</label>
         <select id="service_profile" name="service_profile" form="genform">
           {% for key, profiel in dienstprofielen.items() %}
-          <option value="{{ key }}" data-kind="{{ profiel.kind }}" {% if key == gekozen_profiel %}selected{% endif %}>{{ profiel.label }}</option>
+          <option value="{{ key }}" data-kind="{{ profiel.kind }}"
+                  data-plekken='{{ (profiel.liedplekken or [])|map(attribute="naam")|list|tojson }}'
+                  data-doop="{{ '1' if (profiel.dias or [])|selectattr('rol', 'equalto', 'doop_namen')|list else '' }}"
+                  {% if key == gekozen_profiel %}selected{% endif %}>{{ profiel.label }}</option>
           {% endfor %}
         </select>
         <p class="hint">De meegeleverde liturgie en PowerPoint bepalen samen de volgorde en vaste onderdelen van deze dienst.</p>
       </div>
     </section>
 
+    <section class="card" id="doop-kaart" hidden>
+      <h2>Dopeling(en)</h2>
+      <div class="field">
+        <label for="dopelingen">Naam of namen (bv. <i>Sem en Noa</i>)</label>
+        <input type="text" id="dopelingen" name="dopelingen" form="genform" disabled
+               value="{{ (liturgie.dopelingen or [])|join(' en ') }}" placeholder="bv. Sem en Noa">
+        <p class="hint">Komt op de dia 'Bediening Heilige Doop'. Meerdere namen scheiden met een komma of 'en'.</p>
+      </div>
+    </section>
+
     <section class="card" id="muziekmomenten-kaart" {% if dienstprofielen.get(gekozen_profiel, {}).get('kind') != 'voorbeeld' %}hidden{% endif %}>
-      <h2>Liederen in de volgorde van de liturgie</h2>
+      <h2>Liederen per liedplek</h2>
       <div class="rows">
         {% for moment in muziek_weergave %}
-        <div class="row single muziek-rij">
-          <div class="row-label">Liedmoment {{ loop.index }}{% if moment.label %} — {{ moment.label }}{% endif %}</div>
-          <input type="text" name="muziekmomenten[]" form="genform" value="{{ moment.ruwe_tekst or regel_tekst(moment) }}" placeholder="bv. Psalm 65: 2">
+        <div class="row single muziek-rij" data-index="{{ loop.index0 }}">
+          <div class="row-label"><span class="plek-naam">Liedmoment {{ loop.index }}</span>{% if moment and moment.label %} — {{ moment.label }}{% endif %}</div>
+          <div class="bewerk-regel">
+            <input type="text" name="muziekmomenten[]" form="genform"
+                   value="{{ (moment.ruwe_tekst or regel_tekst(moment)) if moment else '' }}" placeholder="bv. Psalm 65: 2 (leeg = plek weglaten)">
+            <button type="button" class="omhoog" title="Lied een plek omhoog">↑</button>
+            <button type="button" class="omlaag" title="Lied een plek omlaag">↓</button>
+          </div>
         </div>
         {% endfor %}
       </div>
-      <p class="hint">De app plaatst deze liederen in dezelfde volgorde als in de voorbeeldpresentatie. Lege regels laten een liedplek vervallen.</p>
+      <p class="hint">De liederen staan in de volgorde van de liturgie op de liedplekken van de gekozen dienst.
+      Staat een lied op de verkeerde plek, schuif het dan met ↑ ↓. Een lege regel laat die liedplek weg.</p>
     </section>
 
     <section class="card" id="secties-kaart">
@@ -589,6 +611,17 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
         var option = profileSelect.options[profileSelect.selectedIndex];
         var voorbeeld = option && option.dataset.kind === 'voorbeeld';
         muziekKaart.hidden = !voorbeeld;
+        // liedplekken van dit profiel: namen tonen, overbodige lege rijen verbergen
+        var plekken = [];
+        try { plekken = JSON.parse(option.dataset.plekken || '[]'); } catch (e) {}
+        document.querySelectorAll('.muziek-rij').forEach(function (rij, i) {
+          var input = rij.querySelector('input');
+          rij.querySelector('.plek-naam').textContent = plekken[i] || ('Liedmoment ' + (i + 1));
+          rij.hidden = plekken.length > 0 && i >= plekken.length && !input.value.trim();
+        });
+        var doopKaart = document.getElementById('doop-kaart');
+        doopKaart.hidden = !(option && option.dataset.doop);
+        document.getElementById('dopelingen').disabled = doopKaart.hidden;
         sectiesKaart.hidden = voorbeeld;
         document.querySelectorAll('.wk-rij').forEach(function (r) {
           if (voorbeeld) r.hidden = true;
@@ -602,6 +635,17 @@ l6 -164 28 -24 c23 -19 32 -22 48 -14 10 6 48 68 83 138 81 160 116 208 169
         });
         toonWk();
       }
+      document.querySelectorAll('.muziek-rij').forEach(function (rij) {
+        function wissel(stap) {
+          var alle = Array.prototype.slice.call(document.querySelectorAll('input[name="muziekmomenten[]"]'));
+          var i = Number(rij.dataset.index), j = i + stap;
+          if (j < 0 || j >= alle.length) return;
+          var t = alle[i].value; alle[i].value = alle[j].value; alle[j].value = t;
+          profielWeergave();
+        }
+        rij.querySelector('.omhoog').addEventListener('click', function () { wissel(-1); });
+        rij.querySelector('.omlaag').addEventListener('click', function () { wissel(1); });
+      });
       profileSelect.addEventListener('change', profielWeergave);
       profielWeergave();
       document.querySelectorAll('input[name="muziekmomenten[]"]').forEach(function (input) {

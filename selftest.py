@@ -240,8 +240,50 @@ def test_data():
             print(f"  {naam}: loopt tot {eind}")
 
 
+def test_profielen():
+    print("\n5. Andere soorten diensten (data/profiles/)")
+    from profielen import laad_profielen
+    from template_analyse import analyseer, dia_volgorde, liedplekken
+    from liturgie_parser import parse_psalmregel, vind_dopelingen
+    profielen = {k: v for k, v in laad_profielen(DATA).items() if v.get("engine") == "rollen"}
+    for slug, p in profielen.items():
+        pptx = os.path.join(DATA, p["template_file"])
+        if not os.path.exists(pptx):
+            fout(f"profiel {slug}: {p['template_file']} ontbreekt")
+            continue
+        nrs = set(dia_volgorde(pptx))
+        for d in p["dias"]:
+            if d["nr"] not in nrs:
+                fout(f"profiel {slug}: dia {d['nr']} ({d['rol']}) staat niet meer in de PowerPoint")
+        plekken = liedplekken(p["dias"])
+        if not plekken:
+            fout(f"profiel {slug}: geen liedplekken")
+        for plek in plekken:
+            if not plek["vers_dias"]:
+                let_op(f"profiel {slug}: {plek['naam']} heeft geen versdia's (nakijken op /beheer)")
+        # is de PowerPoint veranderd sinds het profiel gemaakt is?
+        nu = {d["nr"]: d["rol"] for d in analyseer(pptx)}
+        anders = [d["nr"] for d in p["dias"] if nu.get(d["nr"]) not in (None, d["rol"])]
+        if anders:
+            let_op(f"profiel {slug}: rol van dia {anders[:8]} wijkt af van een nieuwe analyse "
+                   "(handmatig aangepast op /beheer? dan is dit goed)")
+        print(f"  {p.get('label', slug)}: {len(plekken)} liedplekken, {len(p['dias'])} dia's")
+    if "doop" in profielen:
+        rollen = [d["rol"] for d in profielen["doop"]["dias"]]
+        verwacht = {"lied_titel": 8, "doop_namen": 1, "mededeling": 4, "schriftlezing_titel": 1,
+                    "kerntekst": 1, "collecte": 6}
+        for rol, aantal in verwacht.items():
+            if rollen.count(rol) != aantal:
+                fout(f"doopvoorbeeld: {rollen.count(rol)}x '{rol}', verwacht {aantal}")
+    for tekst, verwacht in [("Bediening van de Heilige Doop aan Viennaly", ["Viennaly"]),
+                            ("Dopelingen: Anna, Bram en Cas", ["Anna", "Bram", "Cas"]),
+                            ("Psalm 134: 3 (toezingen dopeling)", [])]:
+        if vind_dopelingen(tekst) != verwacht:
+            fout(f"dopelingen in '{tekst}': {vind_dopelingen(tekst)}, verwacht {verwacht}")
+
+
 if __name__ == "__main__":
-    for test in (test_rooster, test_herkenning, test_sjabloon, test_data):
+    for test in (test_rooster, test_herkenning, test_sjabloon, test_data, test_profielen):
         try:
             test()
         except Exception as e:  # een crash in een test is zelf ook een fout

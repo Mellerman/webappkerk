@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beheer — dienstopbouw</title>
+  <style>
+    :root{ --bg:#17110c; --card:#241a12; --line:rgba(255,255,255,.12); --paper:#f2e2c9;
+           --muted:#a99783; --terracotta:#c9895a; --amber:#e0a458; }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:"Inter",system-ui,sans-serif; color:var(--paper);
+          background:linear-gradient(180deg,var(--bg) 0%,#1c140d 100%); min-height:100vh; }
+    .wrap{ max-width:980px; margin:0 auto; padding:40px 20px 70px; }
+    h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; margin:0 0 6px; color:#fff; }
+    h2{ font-size:1.05rem; margin:0 0 14px; }
+    .lede{ color:var(--muted); margin:0 0 26px; }
+    .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:20px; }
+    label{ display:block; font-size:.85rem; color:var(--muted); margin:12px 0 6px; }
+    input[type=text], input[type=password], select{ width:100%; padding:10px 12px; border-radius:10px;
+          border:1px solid var(--line); background:rgba(0,0,0,.25); color:var(--paper); font:inherit; }
+    input[type=file]{ color:var(--paper); }
+    button, .knop{ display:inline-block; margin-top:16px; padding:10px 18px; border-radius:999px; border:0;
+          background:var(--terracotta); color:#1b120b; font-weight:600; cursor:pointer; text-decoration:none; font:inherit; }
+    .klein{ margin-top:0; padding:6px 12px; font-size:.85rem; }
+    .grijs{ background:transparent; color:var(--paper); border:1px solid var(--line); }
+    .flash{ background:rgba(224,164,88,.15); border:1px solid var(--amber); padding:10px 14px; border-radius:10px; margin-bottom:16px; }
+    table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th{ color:var(--muted); font-weight:500; }
+    tr.twijfel td{ background:rgba(224,164,88,.10); }
+    td.tekst{ color:#d8c6ad; max-width:520px; }
+    td select{ min-width:230px; }
+    .hint{ color:var(--muted); font-size:.85rem; margin:8px 0 0; }
+    .rij{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    a{ color:var(--terracotta); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Beheer: soorten diensten</h1>
+  <p class="lede">Maak een nieuwe dienstopbouw (bijvoorbeeld doop of avondmaal) uit een ingevulde voorbeeld-PowerPoint.
+    <a href="{{ url_for('index') }}">← terug naar de app</a>{% if ingelogd %} · <a href="{{ url_for('beheer_uitloggen') }}">uitloggen</a>{% endif %}</p>
+
+  {% with berichten = get_flashed_messages() %}
+    {% for b in berichten %}<div class="flash">{{ b }}</div>{% endfor %}
+  {% endwith %}
+
+  {% if not wachtwoord_gezet and stap == 'overzicht' %}
+    <div class="card">
+      <h2>Beheer staat uit</h2>
+      <p>Zet op de server de omgevingsvariabele <code>BEHEER_WACHTWOORD</code> en herstart de app.
+      Daarna kun je hier inloggen.</p>
+    </div>
+  {% elif not ingelogd %}
+    <div class="card">
+      <h2>Inloggen</h2>
+      <form method="post" action="{{ url_for('beheer') }}">
+        <label for="wachtwoord">Wachtwoord</label>
+        <input type="password" id="wachtwoord" name="wachtwoord" autofocus>
+        <button type="submit">Inloggen</button>
+      </form>
+    </div>
+  {% elif stap == 'overzicht' %}
+    <div class="card">
+      <h2>Bestaande soorten diensten</h2>
+      {% if profielen %}
+      <table>
+        <tr><th>Naam</th><th>Liedplekken</th><th>Herkenningswoorden</th><th></th></tr>
+        {% for slug, p in profielen.items() %}
+        <tr>
+          <td>{{ p.label }}<br><span class="hint">{{ p.template_file }}</span></td>
+          <td>{{ (p.liedplekken or [])|length }}</td>
+          <td>{{ (p.herken_woorden or [])|join(', ') }}</td>
+          <td class="rij">
+            <a class="knop klein grijs" href="{{ url_for('beheer_bewerk', slug=slug) }}">Rollen nakijken</a>
+            <form method="post" action="{{ url_for('beheer_verwijder', slug=slug) }}"
+                  onsubmit="return confirm('{{ p.label }} verwijderen? De voorbeeld-PowerPoint wordt ook verwijderd.');">
+              <button class="klein grijs" type="submit">Verwijderen</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p class="hint">Nog geen. De standaarddienst staat altijd klaar en wordt hier niet getoond.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Nieuwe soort dienst</h2>
+      <form method="post" action="{{ url_for('beheer_upload') }}" enctype="multipart/form-data">
+        <label for="label">Naam (zoals in de keuzelijst op het controlescherm)</label>
+        <input type="text" id="label" name="label" placeholder="bv. Avondmaalsdienst ochtend" required>
+        <label for="herken_woorden">Herkenningswoorden in de liturgie (met komma's)</label>
+        <input type="text" id="herken_woorden" name="herken_woorden" placeholder="bv. heilig avondmaal, voorbereiding tafel">
+        <label for="voorbeeld">Ingevulde voorbeeld-PowerPoint van zo'n dienst (.pptx)</label>
+        <input type="file" id="voorbeeld" name="voorbeeld" accept=".pptx" required>
+        <p class="hint">Gebruik een echte, complete PowerPoint van een eerdere dienst. De app zoekt zelf de liedtitels,
+        versdia's, schriftlezing, kerntekst, collecte, enz.; daarna kijk je dat na.</p>
+        <button type="submit">Analyseren</button>
+      </form>
+    </div>
+  {% elif stap == 'rollen' %}
+    <form method="post" action="{{ url_for('beheer_opslaan') }}">
+      <input type="hidden" name="token" value="{{ token }}">
+      <div class="card">
+        <h2>{{ 'Rollen nakijken' if bestaand else 'Gevonden in de voorbeeld-PowerPoint' }}</h2>
+        <label for="label">Naam</label>
+        <input type="text" id="label" name="label" value="{{ label }}">
+        <input type="hidden" name="slug" value="{{ slug }}">
+        <label for="herken_woorden">Herkenningswoorden (met komma's)</label>
+        <input type="text" id="herken_woorden" name="herken_woorden" value="{{ herken_woorden }}">
+        <p class="hint">Oranje rijen zijn onzeker: kijk die in elk geval na. Liedplekken worden gevormd door een
+        'Liedtitel' met de 'Versdia's' eronder; de liederen uit de liturgie komen daar op volgorde in.
+        'Mededeling'-dia's worden bij elke nieuwe dienst weggehaald.</p>
+      </div>
+      <div class="card">
+        <table>
+          <tr><th>Dia</th><th>Rol</th><th>Tekst op de dia</th></tr>
+          {% for d in dias %}
+          <tr class="{{ '' if d.zeker else 'twijfel' }}">
+            <td>{{ loop.index }}</td>
+            <td><select name="rol_{{ d.nr }}">
+              {% for rol, uitleg in rollen.items() %}
+              <option value="{{ rol }}" {% if rol == d.rol %}selected{% endif %}>{{ uitleg }}</option>
+              {% endfor %}
+            </select></td>
+            <td class="tekst">{{ d.tekst or ('(alleen afbeelding)' if d.plaatjes else '(leeg)') }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        <div class="rij">
+          <button type="submit">Opslaan</button>
+          <a class="knop grijs" href="{{ url_for('beheer') }}">Annuleren</a>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+</div>
+</body>
+</html>

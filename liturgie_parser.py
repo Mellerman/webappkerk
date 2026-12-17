@@ -1041,9 +1041,32 @@ def _platte_regels(pad_of_tekst, is_bestandspad):
     return [l.strip() for l in pad_of_tekst.splitlines() if l.strip()]
 
 
-def parse_liturgie(pad_of_tekst, is_bestandspad=True):
+_DOOP_NAMEN = re.compile(
+    r"(?:dopeling(?:en)?|doopkind(?:eren)?|(?:bediening\s+(?:van\s+)?(?:de\s+)?heilige\s+)?doop\s+(?:aan|van))"
+    r"\s*[:\-\u2013]?\s*(.+)", re.IGNORECASE)
+
+
+def vind_dopelingen(tekst):
+    """Namen van de dopeling(en): 'Doop van Viennaly' / 'Dopelingen: Sem en Noa'
+    -> ['Viennaly'] / ['Sem', 'Noa']. Niets gevonden -> []."""
+    for regel in (tekst or "").splitlines():
+        m = _DOOP_NAMEN.search(regel)
+        if not m:
+            continue
+        rest = re.split(r"\(|\b(?:zoon|dochter|kind)\b|\s[-\u2013]\s|\bpsalm\b|\bps\.", m.group(1),
+                        flags=re.IGNORECASE)[0]
+        namen = [n.strip(" .,;:'\"") for n in re.split(r",|\ben\b|&|/", rest)]
+        namen = [n for n in namen if n and re.match(r"^[A-Z\u00c0-\u017f]", n) and len(n.split()) <= 4]
+        if namen:
+            return namen
+    return []
+
+
+def parse_liturgie(pad_of_tekst, is_bestandspad=True, profielen=None):
     """pad_of_tekst: pad naar een .docx-bestand, OF platte tekst (zet dan
-    is_bestandspad=False, bv. voor een geplakt e-mailtje)."""
+    is_bestandspad=False, bv. voor een geplakt e-mailtje).
+    profielen: de dienstprofielen (zie profielen.laad_profielen); hun
+    'herken_woorden' bepalen welke dienstopbouw wordt voorgesteld."""
 
     if is_bestandspad and pad_of_tekst.lower().endswith('.docx') and _docx_has_table(pad_of_tekst):
         result = parse_tabelvorm_docx(pad_of_tekst)
@@ -1095,6 +1118,12 @@ def parse_liturgie(pad_of_tekst, is_bestandspad=True):
         result['dienstprofiel'] = 'avondmaal'
     else:
         result['dienstprofiel'] = 'standard'
+    if profielen:
+        from profielen import herken_profiel
+        gekozen = herken_profiel(tekst_voor_extra_velden, profielen)
+        if gekozen:
+            result['dienstprofiel'] = gekozen
+    result['dopelingen'] = vind_dopelingen(tekst_voor_extra_velden)
 
     # thema en kerntekst verwisseld? Vangnet na het parsen (zie herstel_kern_thema)
     result.setdefault('parse_bevindingen', []).extend(herstel_kern_thema(result))

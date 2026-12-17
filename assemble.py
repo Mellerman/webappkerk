@@ -55,6 +55,7 @@ import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from pptx_surgery import PptxWorkspace
+from profielen import laad_profielen
 from bijbeltekst import (STANDAARD_VERTALING,
                          verwijzing_parsen, verwijzing_ophalen,
                          verwijzing_titeltekst, tekst_paginas, regels_naar_xml)
@@ -234,7 +235,7 @@ def _vul_muziekmoment(ws, slot_config, parsed_regel, psalm_index,
         if not plaatjes:
             return
         layout = (ws.get_slide_layout(oude_versdias[0]) if oude_versdias else None) or "slideLayout4.xml"
-        anchor = ws.get_rid_for_slide(titel_dias[-1])
+        anchor = ws.get_rid_for_slide(slot_config.get("anker_dia") or titel_dias[-1])
         vorige_breedte = 0
         for info in plaatjes:
             links, boven, breedte, hoogte, vorige_breedte = plaatsing(
@@ -260,7 +261,7 @@ def _vul_muziekmoment(ws, slot_config, parsed_regel, psalm_index,
                                             parsed_regel["nummer"], [vers], soort=soort)
         except (ValueError, FileNotFoundError) as e:
             _meld(bevindingen, f"{titel}: {e}; vers overgeslagen.")
-    anchor = ws.get_rid_for_slide(titel_dias[-1])
+    anchor = ws.get_rid_for_slide(slot_config.get("anker_dia") or titel_dias[-1])
     for img in dia_paden:
         anchor = ws.add_picture_slide_after(anchor, img)
 
@@ -405,9 +406,17 @@ def assemble_dienst(liturgie, kerk, output_path,
                      bevindingen=None,
                      service_profile="standard"):
     data_dir = data_dir or os.path.join(os.path.dirname(__file__), "data")
-    profiles_path = os.path.join(data_dir, "service_profiles.json")
-    profiles = _load_json(profiles_path) if os.path.exists(profiles_path) else {}
+    profiles = laad_profielen(data_dir)
     profile = profiles.get(service_profile) or profiles.get("standard") or {}
+    if profile.get("engine") == "rollen":
+        # dienst uit een geanalyseerde voorbeeldpresentatie (doop, ...): zie profiel_assemble.py
+        from profiel_assemble import assemble_uit_rollen
+        return assemble_uit_rollen(
+            profile, liturgie, kerk, output_path, organist=organist,
+            voorganger_override=voorganger_override, aanvangstijd=aanvangstijd,
+            collectedoelen=collectedoelen, data_dir=data_dir, work_dir=work_dir,
+            bijbel_vertaling=bijbel_vertaling, weerklank_afbeeldingen=weerklank_afbeeldingen,
+            bevindingen=bevindingen)
     # Eén zichtbare categorie Avondmaalsdienst; kies intern het juiste
     # voorbeeld voor de tweede ochtenddienst op basis van de ingevulde tijd.
     if profile.get("variants"):
