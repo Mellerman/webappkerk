@@ -57,11 +57,8 @@ Dit staat NIET in deze zip (te groot / persoonlijk), dat moet je zelf toevoegen:
 
 ```
 data/
-  service_profiles.json          <- keuze voor standaarddienst en de meegeleverde avondmaalsvormen
-  templates/                     <- ingevulde PowerPoints die als profielbasis dienen
-    avondmaal_ochtend_voorbeeld.pptx
-    avondmaal_ochtend_tweede_voorbeeld.pptx
-    avondmaal_avond_voorbeeld.pptx
+  service_profiles.json          <- de standaarddienst (andere diensten: data/profiles/*.json)
+  templates/                     <- voorbeeld-PowerPoints van de andere soorten diensten (zitten in de repo)
   psalm_index.json              <- output van psalm_indexer.py
   gezang_index.json             <- output van gezang_indexer.py (Gezang 1-12)
   gezang_correcties.json        <- handmatig gecontroleerde indelingen (optioneel)
@@ -114,8 +111,17 @@ gecontroleerde indeling zet je in `data/gezang_correcties.json`).
 ## Andere soorten diensten (doop, avondmaal, ...)
 
 Naast de standaarddienst kan de app diensten maken uit een **ingevulde voorbeeld-PowerPoint**
-van zo'n dienst. De doopdienst (`data/templates/doop_voorbeeld.pptx`, profiel
-`data/profiles/doop.json`) zit er al in.
+van zo'n dienst. Deze zitten er al in (PowerPoint in `data/templates/<naam>_voorbeeld.pptx`,
+profiel in `data/profiles/<naam>.json`):
+
+| profiel | dienst | liedplekken |
+|---|---|---|
+| `doop` | Doopdienst | 8 |
+| `avondmaal` | Heilig Avondmaal (viering) | 8 |
+| `avondmaal_voorbereiding` | Voorbereiding Heilig Avondmaal | 6 |
+| `avondmaal_voortzetting` | Voortzetting / nabetrachting Heilig Avondmaal | 7 |
+| `belijdenis` | Openbare geloofsbelijdenis | 8 |
+| `bevestiging` | Bevestiging ambtsdragers | 8 |
 
 - **Hoe het werkt** (`template_analyse.py`): de app bekijkt elke dia van het voorbeeld en geeft
   hem een rol: liedtitel + versdia's (= een *liedplek*), schriftlezing, kerntekst, verkondiging,
@@ -129,7 +135,13 @@ van zo'n dienst. De doopdienst (`data/templates/doop_voorbeeld.pptx`, profiel
 - **Collecte**: staan er op de collectedia's van het voorbeeld nog doelen van een vorige dienst, dan
   worden die vervangen door de doelen uit het collecterooster. Zonder zo'n lijstje komt de
   Rondgang-dia uit het standaardsjabloon ervoor.
-- **Mededelingen** uit het voorbeeld (data, aanmelden, ...) worden weggehaald.
+- **Mededelingen** uit het voorbeeld (data, aanmelden, collecteopbrengsten, posters, een losse
+  preekfoto) worden weggehaald.
+- **Avondmaal**: tussen de verzen van de liederen 'Bij voorbereiding tafel' en 'Bij de bediening'
+  staan lege dia's (zoals in het voorbeeld); die worden per vers mee gemaakt.
+- **Catechismus** (voortzetting): de Zondag uit de liturgie komt op de catechismusdia. Is het een
+  andere Zondag dan in het voorbeeld, dan worden de vragen en antwoorden van het voorbeeld
+  weggehaald en meldt de app dat je de tekst zelf moet plakken.
 - **Herkennen**: staan de *herkenningswoorden* van een profiel in de liturgie (bij doop o.a.
   "heilige doop", "dopeling"), dan is dat profiel op het controlescherm al gekozen.
 
@@ -138,8 +150,8 @@ van zo'n dienst. De doopdienst (`data/templates/doop_voorbeeld.pptx`, profiel
 geef hem een naam en herkenningswoorden, kijk de rollen na (onzekere dia's zijn oranje) en sla op.
 `python selftest.py` controleert daarna of elk profiel nog bij zijn PowerPoint past.
 
-De oude avondmaalsprofielen (handmatig uitgezochte dia-nummers) staan niet meer in de keuzelijst;
-maak avondmaal opnieuw aan via `/beheer` met nieuwe voorbeeld-PowerPoints.
+Met Claude Code kan het ook: de skill `.claude/skills/nieuwe-dienst/SKILL.md` beschrijft de stappen,
+de valkuilen en hoe je een nieuw profiel test.
 
 ## Deployen op je homeserver
 
@@ -158,16 +170,10 @@ De simpelste, degelijke manier voor een homeserver:
 
 ## Belangrijke beperkingen (bewust, geen bugs)
 
-- **Dienstprofielen**: op het controlescherm kies je de standaarddienst,
-  de Avondmaalsdienst of de Avondmaalsvoortzetting. Voor de Avondmaalsdienst
-  kiest de app intern het passende ochtendvoorbeeld op basis van de aanvangstijd.
-  De meegeleverde PowerPoints zijn de basis; liederen, dienstgegevens,
-  lezingen, kerntekst, thema en collectedoelen. De zichtbaarheid van vaste dia's
-  blijft zoals in het bijbehorende voorbeeld. Nieuwe dienstvormen vragen om een
-  voorbeeldpresentatie en een bijpassende profielindeling.
-- **Meer liedmomenten**: de avondmaalsprofielen verwerken de liederen in
-  documentvolgorde, tot acht plekken per profiel. De eerste en tweede
-  morgendienst en de voortzettingsdienst hebben elk hun eigen dia-indeling.
+- **Andere soorten diensten**: de vaste dia's (formulieren, gebeden, avondmaalsdia's) blijven
+  zoals in het voorbeeld. Liederen gaan in documentvolgorde op de liedplekken; heeft de liturgie
+  meer liederen dan plekken, dan meldt de app dat. Een lied dat in het voorbeeld over twee
+  groepen verdeeld is (bv. "Belijdende leden" / "Gemeente") wordt één liedplek.
 
 - **Gezangen 1 t/m 12** (Tien geboden, Lofzang van Maria/Zacharias/Simeon,
   Gebed des Heeren, Twaalf artikelen 1 en 2, Bedezang voor de predicatie,

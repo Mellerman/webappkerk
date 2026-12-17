@@ -1,0 +1,897 @@
+{
+ "slug": "belijdenis",
+ "label": "Openbare geloofsbelijdenis",
+ "kind": "voorbeeld",
+ "engine": "rollen",
+ "template_file": "templates/belijdenis_voorbeeld.pptx",
+ "herken_woorden": [
+  "openbare belijdenis",
+  "openbare geloofsbelijdenis",
+  "afleggen geloofsbelijdenis",
+  "afleggen van de geloofsbelijdenis",
+  "belijdenis van het geloof"
+ ],
+ "dias": [
+  {
+   "nr": 1,
+   "rol": "titel",
+   "tekst": "Welkom in deze dienst vanuit de Grote Kerk Aanvang: 10:45 uur Ds. S.J. Verheij Thema: een krachtige aansporing",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 2,
+   "rol": "orde_van_dienst",
+   "tekst": "Orde van dienst Gz 5: 1 WLd 151: 1, 2, 3 Ps 84: 1, 2 WLd 419: 1, 2 Ps 51: 5 Ps 84: 6 Ps 40: 3, 4 WLd 242: 1, 2, 3 Hebreeën 10: 19-39",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 3,
+   "rol": "mededeling",
+   "tekst": "We willen donderdag 10 april ons maandelijks gebedsmoment houden voor de instandhouding en toekomst van onze Hervormde Gemeente Sliedrecht. Het is belangrijk om",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 4,
+   "rol": "mededeling",
+   "tekst": "BLOEMEN DELEN Zaterdag 19 APRIL delen we 450 bloemen uit, Mét de hoopvolle boodschap van Pasen! Dit kan niet zonder hulp! Ga je mee? Laat het weten via 06-54247",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 5,
+   "rol": "mededeling",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 6,
+   "rol": "mededeling",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 7,
+   "rol": "collecte",
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 8,
+   "rol": "collecte",
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Diaconie Kerkrentmeesterlijk B",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 9,
+   "rol": "orde_van_dienst",
+   "tekst": "Orde van dienst Gz 5: 1 WLd 151: 1, 2, 3 Ps 84: 1, 2 WLd 419: 1, 2 Ps 51: 5 Ps 84: 6 Ps 40: 3, 4 WLd 242: 1, 2, 3 Hebreeën 10: 19-39",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 10,
+   "rol": "welkom",
+   "tekst": "Welkom in deze dienst Voorganger: Ds. S.J. Verheij Organist: René van den Bos",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 11,
+   "rol": "vast",
+   "tekst": "Welkom en mededelingen",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 12,
+   "rol": "lied_titel",
+   "tekst": "Gezang 5: 1 (Weerklank lied 297: 1)",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 13,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 14,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 15,
+   "rol": "vast",
+   "tekst": "Stil gebed, votum en groet",
+   "leeg": false,
+   "plaatjes": 2
+  },
+  {
+   "nr": 16,
+   "rol": "lied_titel",
+   "tekst": "Psalm 84: 1, 2",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 17,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 18,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 19,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 20,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 21,
+   "rol": "wet",
+   "tekst": "De Wet van God",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 22,
+   "rol": "geloofsbelijdenis",
+   "tekst": "Geloofsbelijdenis",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 23,
+   "rol": "lied_titel",
+   "tekst": "Psalm 51: 5",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 24,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 25,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 26,
+   "rol": "vast",
+   "tekst": "G ebed",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 27,
+   "rol": "schriftlezing_titel",
+   "tekst": "Schriftlezing Hebreeën 10: 19-39",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 28,
+   "rol": "bijbeltekst",
+   "tekst": "Hebreeën 10 : 19 - 39",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 29,
+   "rol": "bijbeltekst",
+   "tekst": "19 Omdat wij nu, broeders, vrijmoedigheid hebben om in te gaan in het heiligdom door het bloed van Jezus, 20 langs een nieuwe en levende weg, die Hij voor ons h",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 30,
+   "rol": "bijbeltekst",
+   "tekst": "hebben over het huis van God, 22 laten wij tot Hem naderen met een waarachtig hart, in volle zekerheid van het geloof , nu ons hart gereinigd is van een slecht ",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 31,
+   "rol": "bijbeltekst",
+   "tekst": "vasthouden , want Hij Die het beloofd heeft , is getrouw . 24 En laten wij op elkaar letten door elkaar aan te vuren tot liefde en goede werken . 25 Laten wij d",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 32,
+   "rol": "bijbeltekst",
+   "tekst": "meer als u de grote dag ziet naderen. 26 Want als wij willens en wetens zondigen, nadat wij de kennis van de waarheid ontvangen hebben, blijft er geen slachtoff",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 33,
+   "rol": "bijbeltekst",
+   "tekst": "verzengend vuur, dat de tegenstanders zal verslinden. 28 Als iemand de wet van Mozes tenietgedaan heeft, moet hij sterven zonder barmhartigheid, op het woord va",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 34,
+   "rol": "bijbeltekst",
+   "tekst": "de Zoon van God vertrapt heeft en het bloed van het verbond, waardoor hij geheiligd was, onrein geacht heeft en de Geest van de genade gesmaad heeft? 30 Wij ken",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 35,
+   "rol": "bijbeltekst",
+   "tekst": "En verder: De Heere zal Zijn volk oordelen. 31 Vreselijk is het te vallen in de handen van de levende God. 32 Maar herinner u de dagen van weleer, waarin u, nad",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 36,
+   "rol": "bijbeltekst",
+   "tekst": "een schouwspel gemaakt, dan weer deelde u het lot van hen die zo behandeld werden. 34 Want u hebt ook medelijden gehad met mij, in mijn boeien, en de beroving v",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 37,
+   "rol": "bijbeltekst",
+   "tekst": "beter en blijvend bezit in de hemelen hebt. 35 Werp dan uw vrijmoedigheid niet weg, die een grote beloning met zich meebrengt. 36 Want u hebt volharding nodig, ",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 38,
+   "rol": "bijbeltekst",
+   "tekst": "een heel korte tijd en Hij Die komt, zal komen en niet uitblijven. 38 Maar de rechtvaardige zal uit het geloof leven, en als iemand zich onttrekt, Mijn ziel hee",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 39,
+   "rol": "bijbeltekst",
+   "tekst": "maar mensen die geloven, tot behoud van hun ziel.",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 40,
+   "rol": "kerntekst",
+   "tekst": "Kerntekst 22 laten wij tot Hem naderen met een waarachtig hart, in volle zekerheid van het geloof, nu ons hart gereinigd is van een slecht geweten en ons lichaa",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 41,
+   "rol": "thema",
+   "tekst": "Thema: een krachtige aansporing",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 42,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 43,
+   "rol": "lied_titel",
+   "tekst": "Psalm 40: 3, 4",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 44,
+   "rol": "collecte",
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 45,
+   "rol": "collecte",
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Diaconie Kerkrentmeesterlijk B",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 46,
+   "rol": "lied_titel",
+   "tekst": "Psalm 40: 3, 4",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 47,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 48,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 49,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 50,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 51,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 52,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 53,
+   "rol": "verkondiging",
+   "tekst": "Verkondiging Hebreeën 10: 19-39",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 54,
+   "rol": "kerntekst",
+   "tekst": "Kerntekst 22 laten wij tot Hem naderen met een waarachtig hart, in volle zekerheid van het geloof, nu ons hart gereinigd is van een slecht geweten en ons lichaa",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 55,
+   "rol": "thema",
+   "tekst": "Thema: een krachtige aansporing",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 56,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 57,
+   "rol": "lied_titel",
+   "tekst": "Weerklank Lied 151: 1, 2, 3 Kom, knielen wij voor Jezus samen",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 58,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 59,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 60,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 61,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 62,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 63,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 64,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 65,
+   "rol": "vast",
+   "tekst": "Formulier Openbare geloofsbelijdenis",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 66,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 67,
+   "rol": "vast",
+   "tekst": "Afleggen geloofsbelijdenis",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 68,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 69,
+   "rol": "lied_titel",
+   "tekst": "Weerklank Lied 419: 1, 2 Abba , Vader, U alleen",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 70,
+   "rol": "lied_titel",
+   "tekst": "Weerklank lied 419: 1 (Belijdende leden)",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 71,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 72,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 73,
+   "rol": "lied_titel",
+   "tekst": "Weerklank lied 419: 2 (Gemeente)",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 74,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 75,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 76,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 77,
+   "rol": "vast",
+   "tekst": "Persoonlijk woord",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 78,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 79,
+   "rol": "vast",
+   "tekst": "Slot van het formulier",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 80,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 81,
+   "rol": "vast",
+   "tekst": "Geloofsbelijdenis",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 82,
+   "rol": "lied_titel",
+   "tekst": "Psalm 84: 6",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 83,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 84,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 85,
+   "rol": "vast",
+   "tekst": "Dankgebed",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 86,
+   "rol": "lied_titel",
+   "tekst": "Weerklank Lied 242: 1, 2, 3 Samen in de naam van Jezus",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 87,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 88,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 89,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 90,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 91,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 92,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 93,
+   "rol": "vast",
+   "tekst": "Zegen",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 94,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 95,
+   "rol": "collecte",
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 96,
+   "rol": "collecte",
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Diaconie Kerkrentmeesterlijk B",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 97,
+   "rol": "mededeling",
+   "tekst": "We willen donderdag 10 april ons maandelijks gebedsmoment houden voor de instandhouding en toekomst van onze Hervormde Gemeente Sliedrecht. Het is belangrijk om",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 98,
+   "rol": "mededeling",
+   "tekst": "BLOEMEN DELEN Zaterdag 19 APRIL delen we 450 bloemen uit, Mét de hoopvolle boodschap van Pasen! Dit kan niet zonder hulp! Ga je mee? Laat het weten via 06-54247",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 99,
+   "rol": "mededeling",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 100,
+   "rol": "mededeling",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 101,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 102,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  }
+ ],
+ "liedplekken": [
+  {
+   "naam": "Voorzang",
+   "titel_dia": 12,
+   "titel_dias": [
+    12
+   ],
+   "vers_dias": [
+    13,
+    14
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Gezang 5: 1 (Weerklank lied 297: 1)",
+   "voorzang": true,
+   "nummer": 5
+  },
+  {
+   "naam": "Lied 2 (na Stil gebed, votum en groet)",
+   "titel_dia": 16,
+   "titel_dias": [
+    16
+   ],
+   "vers_dias": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 84: 1, 2",
+   "voorzang": false,
+   "nummer": 84
+  },
+  {
+   "naam": "Lied 3 (na Geloofsbelijdenis)",
+   "titel_dia": 23,
+   "titel_dias": [
+    23
+   ],
+   "vers_dias": [
+    24,
+    25
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 51: 5",
+   "voorzang": false,
+   "nummer": 51
+  },
+  {
+   "naam": "Lied 4 (na Preek)",
+   "titel_dia": 43,
+   "titel_dias": [
+    43,
+    46
+   ],
+   "vers_dias": [
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 40: 3, 4",
+   "voorzang": false,
+   "nummer": 40
+  },
+  {
+   "naam": "Lied 5 (na Preek)",
+   "titel_dia": 57,
+   "titel_dias": [
+    57
+   ],
+   "vers_dias": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Weerklank Lied 151: 1, 2, 3 Kom, knielen wij voor Jezus samen",
+   "voorzang": false,
+   "nummer": 151
+  },
+  {
+   "naam": "Lied 6 (na Afleggen geloofsbelijdenis)",
+   "titel_dia": 69,
+   "titel_dias": [
+    69,
+    70,
+    73
+   ],
+   "vers_dias": [
+    71,
+    72,
+    74,
+    75
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [
+    73
+   ],
+   "voorbeeld": "Weerklank Lied 419: 1, 2 Abba , Vader, U alleen",
+   "voorzang": false,
+   "nummer": 419
+  },
+  {
+   "naam": "Lied 7 (na Geloofsbelijdenis)",
+   "titel_dia": 82,
+   "titel_dias": [
+    82
+   ],
+   "vers_dias": [
+    83,
+    84
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 84: 6",
+   "voorzang": false,
+   "nummer": 84
+  },
+  {
+   "naam": "Lied 8 (na Dankgebed)",
+   "titel_dia": 86,
+   "titel_dias": [
+    86
+   ],
+   "vers_dias": [
+    87,
+    88,
+    89,
+    90,
+    91,
+    92
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Weerklank Lied 242: 1, 2, 3 Samen in de naam van Jezus",
+   "voorzang": false,
+   "nummer": 242
+  }
+ ]
+}

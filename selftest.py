@@ -268,13 +268,38 @@ def test_profielen():
             let_op(f"profiel {slug}: rol van dia {anders[:8]} wijkt af van een nieuwe analyse "
                    "(handmatig aangepast op /beheer? dan is dit goed)")
         print(f"  {p.get('label', slug)}: {len(plekken)} liedplekken, {len(p['dias'])} dia's")
-    if "doop" in profielen:
-        rollen = [d["rol"] for d in profielen["doop"]["dias"]]
-        verwacht = {"lied_titel": 8, "doop_namen": 1, "mededeling": 4, "schriftlezing_titel": 1,
-                    "kerntekst": 1, "collecte": 6}
+    # meegeleverde voorbeelden: aantallen die we bij het toevoegen hebben nagekeken
+    meegeleverd = {
+        "doop": (8, {"lied_titel": 8, "doop_namen": 1, "mededeling": 4, "schriftlezing_titel": 1,
+                     "kerntekst": 1, "collecte": 6}),
+        "avondmaal": (8, {"lied_titel": 9, "mededeling": 3, "kerntekst": 2, "collecte": 6}),
+        "avondmaal_voorbereiding": (6, {"lied_titel": 9, "mededeling": 1, "kerntekst": 2, "collecte": 6}),
+        "avondmaal_voortzetting": (7, {"lied_titel": 8, "mededeling": 3, "catechismus": 1, "collecte": 6}),
+        "belijdenis": (8, {"lied_titel": 11, "mededeling": 8, "kerntekst": 2, "collecte": 6}),
+        "bevestiging": (8, {"lied_titel": 9, "mededeling": 3, "kerntekst": 2, "collecte": 6}),
+    }
+    for slug, (n_plekken, verwacht) in meegeleverd.items():
+        if slug not in profielen:
+            continue
+        p = profielen[slug]
+        rollen = [d["rol"] for d in p["dias"]]
+        if len(p["liedplekken"]) != n_plekken:
+            fout(f"{slug}: {len(p['liedplekken'])} liedplekken, verwacht {n_plekken}")
         for rol, aantal in verwacht.items():
             if rollen.count(rol) != aantal:
-                fout(f"doopvoorbeeld: {rollen.count(rol)}x '{rol}', verwacht {aantal}")
+                fout(f"{slug}: {rollen.count(rol)}x '{rol}', verwacht {aantal}")
+    # herkenning van de dienstopbouw aan woorden in de liturgie
+    from profielen import herken_profiel
+    for tekst, verwacht in [
+            ("Viering Heilig Avondmaal. Bij de bediening Psalm 116", "avondmaal"),
+            ("Voorbereiding op het Heilig Avondmaal", "avondmaal_voorbereiding"),
+            ("Voortzetting van de viering van het Heilig Avondmaal en dankzegging", "avondmaal_voortzetting"),
+            ("Afleggen van de openbare geloofsbelijdenis", "belijdenis"),
+            ("Bevestiging van ambtsdragers", "bevestiging"),
+            ("Bediening van de Heilige Doop", "doop"),
+            ("Votum en groet. Schriftlezing. Preek. Dankgebed", None)]:
+        if all(s in profielen for s in ("avondmaal", "doop")) and herken_profiel(tekst, profielen) != verwacht:
+            fout(f"herkenning '{tekst}': {herken_profiel(tekst, profielen)}, verwacht {verwacht}")
     for tekst, verwacht in [("Bediening van de Heilige Doop aan Viennaly", ["Viennaly"]),
                             ("Dopelingen: Anna, Bram en Cas", ["Anna", "Bram", "Cas"]),
                             ("Psalm 134: 3 (toezingen dopeling)", [])]:

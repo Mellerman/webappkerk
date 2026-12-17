@@ -1111,13 +1111,8 @@ def parse_liturgie(pad_of_tekst, is_bestandspad=True, profielen=None):
     # de vaste secties gebruiken; andere dienstprofielen hebben soms meer
     # plekken en eigen momenten rond de avondmaalsviering.
     result['muziekmomenten'] = parse_muziekmomenten(tekst_voor_extra_velden)
-    tekst_laag = tekst_voor_extra_velden.lower()
-    if 'voortzetting' in tekst_laag and 'dankzegging' in tekst_laag:
-        result['dienstprofiel'] = 'avondmaal_voortzetting'
-    elif any(x in tekst_laag for x in ('heilig avondmaal', 'voorbereiden tafel', 'voorbereiding tafel')):
-        result['dienstprofiel'] = 'avondmaal'
-    else:
-        result['dienstprofiel'] = 'standard'
+    # welke dienstopbouw? (herkenningswoorden per profiel, zie profielen.py)
+    result['dienstprofiel'] = 'standard'
     if profielen:
         from profielen import herken_profiel
         gekozen = herken_profiel(tekst_voor_extra_velden, profielen)

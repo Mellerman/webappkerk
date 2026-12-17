@@ -417,18 +417,9 @@ def assemble_dienst(liturgie, kerk, output_path,
             collectedoelen=collectedoelen, data_dir=data_dir, work_dir=work_dir,
             bijbel_vertaling=bijbel_vertaling, weerklank_afbeeldingen=weerklank_afbeeldingen,
             bevindingen=bevindingen)
-    # Eén zichtbare categorie Avondmaalsdienst; kies intern het juiste
-    # voorbeeld voor de tweede ochtenddienst op basis van de ingevulde tijd.
-    if profile.get("variants"):
-        variant = "tweede_ochtend" if aanvangstijd == "11:00" else "ochtend"
-        profile = {**profile, **profile["variants"][variant]}
-    if profile.get("kind") == "voorbeeld":
-        tmap = profile["template_map"]
-        template_file = profile["template_file"]
-    else:
-        map_file = profile.get("template_map", "template_map.json")
-        tmap = _load_json(os.path.join(data_dir, map_file))
-        template_file = tmap["template_file"]
+    map_file = profile.get("template_map", "template_map.json")
+    tmap = _load_json(os.path.join(data_dir, map_file))
+    template_file = tmap["template_file"]
     psalm_index = _load_json(os.path.join(data_dir, "psalm_index.json"))
     gezang_pad = os.path.join(data_dir, "gezang_index.json")
     gezang_index = _load_json(gezang_pad) if os.path.exists(gezang_pad) else None
@@ -438,37 +429,21 @@ def assemble_dienst(liturgie, kerk, output_path,
     ws = PptxWorkspace.unpack(template_pptx, work_dir)
 
     # -- liederen -------------------------------------------------------
-    if "muziekmomenten" in tmap:
-        momenten = liturgie.get("muziekmomenten", [])
-        slots = tmap["muziekmomenten"]
-        if len(momenten) > len(slots):
-            raise ValueError(f"Deze dienstindeling heeft {len(slots)} liedplekken, maar de liturgie bevat "
-                             f"{len(momenten)} liedmomenten. Er is niets stil overgeslagen.")
-        for i, slot in enumerate(slots):
-            parsed = momenten[i] if i < len(momenten) else None
-            _vul_muziekmoment(
-                ws, slot, parsed, psalm_index, render_cache_dir,
-                gezang_index=gezang_index,
-                wk_plaatjes=(weerklank_afbeeldingen or {}).get(str(i)),
-                bevindingen=bevindingen,
-                label=(parsed or {}).get("label"),
-            )
-    else:
-        for sectie_naam, sectie_config in tmap["secties"].items():
-            if sectie_naam.startswith("_"):
-                continue
-            parsed_regel = liturgie.get("secties", {}).get(sectie_naam)
-            if parsed_regel:
-                _vul_sectie(ws, sectie_config, parsed_regel, psalm_index, render_cache_dir,
-                            bevindingen=bevindingen, gezang_index=gezang_index)
-            else:
-                _verwijder_sectie(ws, sectie_config)
+    for sectie_naam, sectie_config in tmap["secties"].items():
+        if sectie_naam.startswith("_"):
+            continue
+        parsed_regel = liturgie.get("secties", {}).get(sectie_naam)
+        if parsed_regel:
+            _vul_sectie(ws, sectie_config, parsed_regel, psalm_index, render_cache_dir,
+                        bevindingen=bevindingen, gezang_index=gezang_index)
+        else:
+            _verwijder_sectie(ws, sectie_config)
 
     # -- Weerklank-liedbundel-dia's (geüploade zipjes) -------------------
     # gebeurt ná de psalmsecties: de titel-dia's van Weerklank-plekken
     # staan dan al klaar (zie _vul_sectie) en de png's komen er direct
     # achter te liggen, precies zoals bij de psalmvers-dia's.
-    if weerklank_afbeeldingen and "muziekmomenten" not in tmap:
+    if weerklank_afbeeldingen:
         _vul_weerklank_afbeeldingen(ws, liturgie, tmap, weerklank_afbeeldingen,
                                     bevindingen=bevindingen)
 
@@ -547,11 +522,6 @@ def assemble_dienst(liturgie, kerk, output_path,
     alle_lezingen = liturgie.get("schriftlezingen", [])
     for slide_num in tmap["orde_van_dienst_dias"]:
         try:
-            if tmap.get("orde_van_dienst_mode") == "lezingen":
-                refs = alle_lezingen
-                ws.replace_reference_textbox(
-                    slide_num, _pas_lezingen_in(refs, 2))
-                continue
             plekken = ws.count_text_runs(slide_num) - len(orde_regels)
             ws.replace_all_text(slide_num, orde_regels + _pas_lezingen_in(alle_lezingen, plekken))
         except Exception as e:

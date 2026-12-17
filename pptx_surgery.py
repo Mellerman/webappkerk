@@ -153,41 +153,6 @@ class PptxWorkspace:
         xml = re.sub(r"<a:t>[^<]*</a:t>", repl, xml)
         self._write(xml, *path)
 
-    def replace_reference_textbox(self, slide_num, new_texts, heading="Orde van dienst"):
-        """Vervangt regels in het verwijzingstekstvak zonder tekstvakken of
-        paragrafen te laten verschuiven. De meegeleverde dienstsjablonen hebben
-        een aparte titel en een apart tekstvak met één lezing per regel."""
-        from html import unescape
-        path = ("ppt/slides", f"slide{slide_num}.xml")
-        xml = self._read(*path)
-        shapes = list(re.finditer(r"<p:sp(?:\s[^>]*)?>.*?</p:sp>", xml, re.S))
-        target = None
-        for shape in shapes:
-            text = " ".join(unescape(t) for t in re.findall(r"<a:t>([^<]*)</a:t>", shape.group(0)))
-            if text.strip() and heading.casefold() not in text.casefold():
-                target = shape
-                break
-        if target is None:
-            raise ValueError(f"Geen verwijzingstekstvak gevonden op dia {slide_num}")
-        body = target.group(0)
-        paragraphs = list(re.finditer(r"<a:p(?:\s[^>]*)?>.*?</a:p>", body, re.S))
-        if not paragraphs:
-            raise ValueError(f"Geen tekstregels gevonden op dia {slide_num}")
-        values = list(new_texts)
-        updated = body
-        for pi, paragraph in reversed(list(enumerate(paragraphs))):
-            value = values[pi] if pi < len(values) else ""
-            para = paragraph.group(0)
-            runs = list(re.finditer(r"<a:t>([^<]*)</a:t>", para))
-            if not runs:
-                continue
-            for ri, run in reversed(list(enumerate(runs))):
-                replacement = _esc(value) if ri == 0 else ""
-                para = para[:run.start(1)] + replacement + para[run.end(1):]
-            updated = updated[:paragraph.start()] + para + updated[paragraph.end():]
-        xml = xml[:target.start()] + updated + xml[target.end():]
-        self._write(xml, *path)
-
     def replace_text_pattern(self, slide_num, pattern, new_text, count=1):
         """Vervangt tekst in één PowerPoint-paragraaf, ook als de oude tekst
         over meerdere opgemaakte a:t-runs verdeeld is. Andere tekst op dezelfde
@@ -368,7 +333,76 @@ class PptxWorkspace:
             xml = xml.replace("</Types>", f'<Default Extension="{ext}" ContentType="{soorten[ext]}"/></Types>')
             self._write(xml, "[Content_Types].xml")
 
-    def replace_shape_paragraphs(self, slide_num, shape_index, paragraphs_xml):
+    _SP = re.compile(r"<p:sp\b.*?</p:sp>", re.S)
+    _ALINEA = re.compile(r"<a:p(?:\s[^>]*)?>.*?</a:p>|<a:p\s*/>", re.S)
+    _RUNTEKST = re.compile(r"<a:t>([^<]*)</a:t>")
+
+    def alineas(self, slide_num):
+        """[(tekstvak-nr, alinea-nr, tekst), ...] van alle tekstvakken op een dia."""
+        from html import unescape
+        xml = self._read("ppt/slides", f"slide{slide_num}.xml")
+        uit = []
+        vakken = [m.group(0) for m in self._SP.finditer(xml) if "<p:txBody>" in m.group(0)]
+        for v, vak in enumerate(vakken):
+            for a, alinea in enumerate(self._ALINEA.findall(vak)):
+                uit.append((v, a, unescape("".join(self._RUNTEKST.findall(alinea)))))
+        return uit
+
+    def herschrijf_alineas(self, slide_num, fn):
+        """Roept fn(tekstvak, alinea, tekst) aan voor elke alinea; geeft fn een
+        andere tekst terug, dan komt die in de eerste tekst-run van de alinea en
+        worden de andere runs leeg (opmaak van de eerste run blijft)."""
+        from html import unescape
+        path = ("ppt/slides", f"slide{slide_num}.xml")
+        xml = self._read(*path)
+        delen, pos, v = [], 0, -1
+        for vak in self._SP.finditer(xml):
+            if "<p:txBody>" not in vak.group(0):
+                continue
+            v += 1
+            vak_xml, nieuw_vak, vpos = vak.group(0), [], 0
+            for a, alinea in enumerate(self._ALINEA.finditer(vak_xml)):
+                tekst = unescape("".join(self._RUNTEKST.findall(alinea.group(0))))
+                nieuw = fn(v, a, tekst)
+                if nieuw is None or nieuw == tekst or not self._RUNTEKST.search(alinea.group(0)):
+                    continue
+                teller = iter(range(10 ** 6))
+                vervangen = self._RUNTEKST.sub(
+                    lambda m: f"<a:t>{_esc(nieuw) if next(teller) == 0 else ''}</a:t>", alinea.group(0))
+                nieuw_vak.append(vak_xml[vpos:alinea.start()])
+                nieuw_vak.append(vervangen)
+                vpos = alinea.end()
+            if nieuw_vak:
+                nieuw_vak.append(vak_xml[vpos:])
+                delen.append(xml[pos:vak.start()])
+                delen.append("".join(nieuw_vak))
+                pos = vak.end()
+        if delen:
+            delen.append(xml[pos:])
+            self._write("".join(delen), *path)
+
+    def replace_paragraphs_from(self, slide_num, shape_index, from_para, teksten, sjabloon_para):
+        """Vervangt in tekstvak `shape_index` alle alinea's vanaf `from_para`
+        door één alinea per tekst, elk een kopie van alinea `sjabloon_para`
+        (dus met dezelfde opmaak, bv. een opsommingsteken)."""
+        path = ("ppt/slides", f"slide{slide_num}.xml")
+        xml = self._read(*path)
+        vakken = [m for m in self._SP.finditer(xml) if "<p:txBody>" in m.group(0)]
+        vak = vakken[shape_index]
+        vak_xml = vak.group(0)
+        alineas = list(self._ALINEA.finditer(vak_xml))
+        sjabloon = alineas[sjabloon_para].group(0)
+
+        def kopie(tekst):
+            teller = iter(range(10 ** 6))
+            return self._RUNTEKST.sub(
+                lambda m: f"<a:t>{_esc(tekst) if next(teller) == 0 else ''}</a:t>", sjabloon)
+        begin = alineas[from_para].start()
+        einde = alineas[-1].end()
+        nieuw_vak = vak_xml[:begin] + "".join(kopie(t) for t in teksten) + vak_xml[einde:]
+        self._write(xml[:vak.start()] + nieuw_vak + xml[vak.end():], *path)
+
+    def replace_shape_paragraphs(self, slide_num, shape_index, paragraphs_xml, keep_first=False):
         """Vervangt alle <a:p>-alinea's in het N-de tekstvak (p:sp met
         tekst) van een dia door de gegeven XML. Opmaak van het tekstvak zelf
         (positie, autofit) blijft staan."""
@@ -379,7 +413,11 @@ class PptxWorkspace:
             raise IndexError(f"dia {slide_num} heeft geen tekstvak {shape_index + 1}")
         vak = vakken[shape_index]
         tekst = vak.group(0)
-        begin = tekst.index("<a:p>") if "<a:p>" in tekst else tekst.index("<a:p ")
+        alineas = list(self._ALINEA.finditer(tekst))
+        if keep_first and alineas:
+            begin = alineas[0].end()
+        else:
+            begin = alineas[0].start() if alineas else tekst.rindex("</p:txBody>")
         einde = tekst.rindex("</p:txBody>")
         nieuw = tekst[:begin] + paragraphs_xml + tekst[einde:]
         self._write(xml[:vak.start()] + nieuw + xml[vak.end():], *path)

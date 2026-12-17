@@ -40,6 +40,8 @@ ROLLEN = {
     "geloofsbelijdenis": "Geloofsbelijdenis (avonddienst)",
     "collecte": "Collecte (hier komen de collectedoelen bij)",
     "doop_namen": "Dopeling(en): naam/namen invullen",
+    "catechismus": "Heidelbergse Catechismus: titeldia (zondag)",
+    "catechismus_tekst": "Heidelbergse Catechismus: vraag en antwoord",
     "mededeling": "Mededeling (wordt weggehaald)",
     "vast": "Vaste dia (blijft zoals hij is)",
 }
@@ -84,31 +86,50 @@ def _dia_info(z, nr):
     }
 
 
-_LIEDTITEL = re.compile(r"^(?:weerklank\s+|wk\s+)?(?:psalm|ps\.?|gezang|gz\.?|lied|ld)\s+\d{1,3}",
+_LIEDTITEL = re.compile(r"(?<![\w])(?:weerklank\s+|wk\s+)?(?:psalm|ps\.?|gezang|gz\.?|lied|ld)\s+\d{1,3}\b",
                         re.IGNORECASE)
 _DATUM = re.compile(r"\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag)\b|"
                     r"\b\d{1,2}\s+(?:januari|februari|maart|april|mei|juni|juli|augustus|"
-                    r"september|oktober|november|december)\b|\b20\d\d\b|aanmelden|programma",
+                    r"september|oktober|november|december)\b|\b20\d\d\b|aanmelden|programma|"
+                    r"collecteopbrengst|is bestemd voor",
                     re.IGNORECASE)
 
 
-def _rol_op_tekst(info, thema_tekst):
+def _norm(tekst):
+    return re.sub(r"[^a-z0-9]", "", (tekst or "").lower())
+
+
+def liedverwijzing(tekst):
+    """De liedverwijzing in een (korte) diatekst, ook met tekst ervoor
+    ('Bij de bediening Psalm 43: 1, 2', 'Kerkenraad zingt Psalm 143: 10')
+    of erna (de naam van een Weerklank-lied). Geeft (begin, parsed) of None."""
+    for m in _LIEDTITEL.finditer(tekst or ""):
+        parsed = parse_psalmregel(tekst[m.start():])
+        if parsed:
+            return m.start(), parsed
+    return None
+
+
+def _rol_op_tekst(info, titel_tekst):
     t = info["tekst"].lower()
-    s = info["samen"]
-    if "welkom in deze dienst vanuit" in t:
+    if "welkom in deze dienst" in t and "vanuit" in t:
         return "titel"
     if t.startswith("orde van dienst"):
         return "orde_van_dienst"
     if "voorganger" in t and "organist" in t:
         return "welkom"
-    if _LIEDTITEL.match(s) and parse_psalmregel(s):
-        return "lied_titel"
-    if t.startswith("schriftlezing") or t.startswith("schriftlezingen"):
+    if t.startswith("schriftlezing"):
         return "schriftlezing_titel"
     if t.startswith("kerntekst"):
         return "kerntekst"
-    if t.startswith("verkondiging"):
+    if t.startswith("verkondiging") or re.match(r"preek\b", t):
         return "verkondiging"
+    if t.startswith("heidelbergse catechismus"):
+        return "catechismus"
+    # een liedtitel is kort (titel + eventueel 'Bij de bediening' of de liednaam);
+    # een lange tekst met 'Psalm 23: 1' erin is een bijbeltekst of formulier
+    if len(info["tekst"]) <= 90 and liedverwijzing(info["tekst"]):
+        return "lied_titel"
     if t.startswith("de wet van god") or t == "wet van god" or t.startswith("wetslezing"):
         return "wet"
     if t.startswith("geloofsbelijdenis"):
@@ -118,9 +139,11 @@ def _rol_op_tekst(info, thema_tekst):
     if (t.startswith("bediening heilige doop") or t.startswith("bediening van de heilige doop")) \
             and len([r for r in info["runs"] if r.strip()]) >= 2:
         return "doop_namen"
-    if thema_tekst and t and t.replace(" ", "") == thema_tekst.lower().replace(" ", ""):
-        return "thema"
     if t.startswith("thema"):
+        return "thema"
+    # thema zonder het woord 'Thema' ('Serie Hebreeën (3): Meer dan Mozes'):
+    # dezelfde tekst staat ook op de titeldia
+    if titel_tekst and len(_norm(t)) >= 8 and _norm(t) in _norm(titel_tekst):
         return "thema"
     return None
 
@@ -131,20 +154,13 @@ def analyseer(pptx_pad):
     z = zipfile.ZipFile(pptx_pad)
     volgorde = dia_volgorde(z)
     infos = [_dia_info(z, nr) for nr in volgorde]
-
-    # thema = de laatste tekstrun op de titeldia (zo staat hij er in de sjablonen)
-    thema_tekst = None
-    for info in infos:
-        if "welkom in deze dienst vanuit" in info["tekst"].lower():
-            laatste = [r for r in info["runs"] if r.strip()]
-            if len(laatste) >= 2:
-                thema_tekst = re.sub(r"\s+", " ", laatste[-1]).strip()
-            break
+    titel_tekst = next((i["tekst"] for i in infos
+                        if "welkom in deze dienst" in i["tekst"].lower() and "vanuit" in i["tekst"].lower()), "")
 
     dias = []
     vorige_rol = None
     for info in infos:
-        rol = _rol_op_tekst(info, thema_tekst)
+        rol = _rol_op_tekst(info, titel_tekst)
         zeker = rol is not None
         if rol is None:
             alleen_plaatje = not info["tekst"] and info["plaatjes"] > 0
@@ -155,21 +171,65 @@ def analyseer(pptx_pad):
                 rol, zeker = "lied_vers", True
             elif alleen_plaatje and vorige_rol in _TUSSEN_LIED_EN_VERZEN and _laatste_lied_open(dias):
                 rol, zeker = "lied_vers", False   # collecte tussen titel en verzen: nakijken
+            elif alleen_plaatje and vorige_rol == "mededeling":
+                rol, zeker = "mededeling", False  # poster na een mededeling
             elif alleen_tekst and vorige_rol in ("schriftlezing_titel", "bijbeltekst") \
                     and not re.match(r"^(formulier|gebed|zegen|dankgebed)\b", info["tekst"], re.I):
                 rol, zeker = "bijbeltekst", True
-            elif info["tekst"] and _DATUM.search(info["tekst"]):
+            elif alleen_tekst and vorige_rol in ("catechismus", "catechismus_tekst"):
+                rol, zeker = "catechismus_tekst", True
+            elif info["tekst"] and _DATUM.search(info["tekst"]) and len(info["tekst"]) < 600:
                 rol, zeker = "mededeling", False
             else:
                 rol, zeker = "vast", True
         dias.append({"nr": info["nr"], "rol": rol, "zeker": zeker,
-                     "tekst": info["tekst"][:160], "kop": info["samen"][:40].strip(), "plaatjes": info["plaatjes"],
-                     "verborgen": info["verborgen"]})
+                     "tekst": info["tekst"][:160], "kop": info["samen"][:40].strip(),
+                     "plaatjes": info["plaatjes"], "verborgen": info["verborgen"],
+                     "leeg": not info["tekst"] and not info["plaatjes"]})
         # lege dia's (zonder tekst en plaatjes) breken een lied niet af en ook
         # geen collectereeks: ze tellen niet als 'vorige'
         if info["tekst"] or info["plaatjes"]:
             vorige_rol = rol
+    _nabewerking(dias)
     return dias
+
+
+def _buren(dias, i):
+    """De dichtstbijzijnde niet-lege dia vóór en na dia i."""
+    voor = next((dias[j] for j in range(i - 1, -1, -1) if not dias[j]["leeg"]), None)
+    na = next((dias[j] for j in range(i + 1, len(dias)) if not dias[j]["leeg"]), None)
+    return voor, na
+
+
+def _nabewerking(dias):
+    for i, d in enumerate(dias):
+        voor, na = _buren(dias, i)
+        # een plaatje (poster) tussen twee collectedia's hoort bij die collecte
+        # van toen (bv. de avondmaalscollecte): weghalen
+        if d["plaatjes"] and not d["tekst"] and voor and na \
+                and voor["rol"] == "collecte" and na["rol"] == "collecte":
+            d["rol"], d["zeker"] = "mededeling", False
+        # een losse foto zonder tekst tussen lege dia's (preekillustratie van
+        # die ene dienst): weghalen
+        elif d["rol"] == "vast" and d["plaatjes"] and not d["tekst"] \
+                and 0 < i < len(dias) - 1 and dias[i - 1]["leeg"] and dias[i + 1]["leeg"]:
+            d["rol"], d["zeker"] = "mededeling", False
+        # Wet en Geloofsbelijdenis wisselen elkaar af (ochtend/avond) en staan
+        # naast elkaar; een losse 'Geloofsbelijdenis' (bv. in het formulier van
+        # openbare belijdenis) is een vaste dia
+        if d["rol"] in ("wet", "geloofsbelijdenis"):
+            ander = "geloofsbelijdenis" if d["rol"] == "wet" else "wet"
+            if not ((voor and voor["rol"] == ander) or (na and na["rol"] == ander)):
+                d["rol"] = "vast"
+    # versdia's die (door de poster-regel) geen titel/vers meer vóór zich hebben
+    vorige = None
+    for d in dias:
+        if d["leeg"]:
+            continue
+        if d["rol"] == "lied_vers" and (vorige is None or vorige["rol"] not in
+                                         ("lied_titel", "lied_vers", "collecte")):
+            d["rol"], d["zeker"] = "vast", False
+        vorige = d
 
 
 def _laatste_lied_open(dias):
@@ -185,34 +245,101 @@ def _laatste_lied_open(dias):
     return False
 
 
+def _liednummer(tekst):
+    gevonden = liedverwijzing(tekst or "")
+    return int(gevonden[1]["nummer"]) if gevonden else None
+
+
 def liedplekken(dias):
     """Bundelt lied_titel + bijbehorende lied_vers-dia's tot liedplekken, met
-    een naam die zegt waar ze in de dienst staan ('na Gebed', ...)."""
+    een naam die zegt waar ze in de dienst staan ('na Gebed', ...).
+
+    - Een titel zonder eigen versdia's, met daarna alleen collecte/mededeling/
+      lege dia's en dan weer een titel, is hetzelfde lied (de titel staat er
+      twee keer, met de collecte ertussen): één plek met twee titeldia's.
+    - Een titel met hetzelfde liednummer direct na de verzen van de vorige plek
+      (bv. 'lied 419: 1 (Belijdende leden)' en 'lied 419: 2 (Gemeente)') is het
+      vervolg van dat lied: één plek; die extra titel gaat weg.
+    - Lege dia's tussen titel en verzen of tussen de verzen (zoals tijdens de
+      avondmaalsviering) blijven bij het nieuwe lied op dezelfde manier staan.
+    """
     plekken = []
     laatste_kop = None
     votum_gezien = False
+    open_titel = None          # plek met alleen titel(s) en nog geen verzen
+    leeg_sinds = []            # lege dia's sinds de laatste titel/vers van de huidige plek
     for d in dias:
         if "votum" in (d.get("tekst") or "").lower():
             votum_gezien = True
-        if d["rol"] == "lied_titel":
+        rol = d["rol"]
+        if d.get("leeg"):
+            if plekken and rol == "vast":
+                leeg_sinds.append(d["nr"])
+            continue
+        if rol == "lied_titel":
+            nummer = _liednummer(d["tekst"])
+            vorige = plekken[-1] if plekken else None
+            if open_titel is not None:
+                open_titel["titel_dias"].append(d["nr"])
+                leeg_sinds = []
+                continue
+            if vorige and vorige["vers_dias"] and nummer is not None and nummer == vorige.get("nummer") \
+                    and vorige.get("_laatst_vers"):
+                vorige["weg_titels"].append(d["nr"])
+                vorige["titel_dias"].append(d["nr"])
+                leeg_sinds = []
+                continue
             # het lied vóór votum en groet is de voorzang (uit het psalmrooster)
             voorzang = not plekken and not votum_gezien
             naam = "Voorzang" if voorzang else f"Lied {len(plekken) + 1}"
             if laatste_kop and not voorzang:
                 naam += f" (na {laatste_kop})"
-            plekken.append({"naam": naam, "titel_dia": d["nr"], "vers_dias": [],
-                            "voorbeeld": d["tekst"], "voorzang": voorzang})
-        elif d["rol"] == "lied_vers" and plekken:
-            plekken[-1]["vers_dias"].append(d["nr"])
-        elif d["tekst"] and d["rol"] not in ("lied_vers", "bijbeltekst", "mededeling", "collecte"):
+            plek = {"naam": naam, "titel_dia": d["nr"], "titel_dias": [d["nr"]], "vers_dias": [],
+                    "leeg_dias": [], "leeg_voor_eerste": False, "leeg_tussen": False,
+                    "weg_titels": [], "voorbeeld": d["tekst"], "voorzang": voorzang,
+                    "nummer": nummer, "_laatst_vers": False}
+            plekken.append(plek)
+            open_titel = plek
+            leeg_sinds = []
+            continue
+        if rol == "lied_vers" and plekken:
+            plek = plekken[-1]
+            if leeg_sinds:
+                plek["leeg_dias"] += leeg_sinds
+                if plek["vers_dias"]:
+                    plek["leeg_tussen"] = True
+                else:
+                    plek["leeg_voor_eerste"] = True
+            leeg_sinds = []
+            plek["vers_dias"].append(d["nr"])
+            plek["_laatst_vers"] = True
+            open_titel = None
+            continue
+        if rol in ("collecte", "mededeling") and open_titel is not None:
+            continue          # titel - collecte - titel: zelfde lied
+        # iets anders: de huidige plek is af
+        if plekken:
+            plekken[-1]["_laatst_vers"] = False
+        if open_titel is not None and rol not in ("collecte", "mededeling"):
+            open_titel = None
+        leeg_sinds = []
+        if d["tekst"] and rol not in ("lied_vers", "bijbeltekst", "mededeling", "collecte",
+                                      "catechismus_tekst"):
             laatste_kop = _korte_kop(d)
+    for plek in plekken:
+        plek.pop("_laatst_vers", None)
+        # na samenvoegen van titels: hernummeren
+    for i, plek in enumerate(plekken):
+        if not plek["voorzang"]:
+            plek["naam"] = re.sub(r"^Lied \d+", f"Lied {i + 1}", plek["naam"])
     return plekken
 
 
 def _korte_kop(d):
     kop = {"titel": "begin", "welkom": "welkom", "schriftlezing_titel": "Schriftlezing",
            "kerntekst": "Kerntekst", "verkondiging": "Verkondiging", "doop_namen": "Bediening Heilige Doop",
-           "wet": "Wet van God", "geloofsbelijdenis": "Geloofsbelijdenis", "thema": "Preek"}.get(d["rol"])
+           "wet": "Wet van God", "geloofsbelijdenis": "Geloofsbelijdenis", "thema": "Preek",
+           "catechismus": "Catechismus"}.get(d["rol"])
     if kop:
         return kop
     return re.sub(r"\s+", " ", d.get("kop") or d["tekst"])[:40].strip()
@@ -227,7 +354,8 @@ def maak_profiel(dias, *, slug, label, template_file, herken_woorden=None):
         "engine": "rollen",
         "template_file": template_file,
         "herken_woorden": herken_woorden or [],
-        "dias": [{"nr": d["nr"], "rol": d["rol"], "tekst": d["tekst"]} for d in dias],
+        "dias": [{"nr": d["nr"], "rol": d["rol"], "tekst": d["tekst"],
+                  "leeg": bool(d.get("leeg")), "plaatjes": d.get("plaatjes", 0)} for d in dias],
         "liedplekken": liedplekken(dias),
     }
 

@@ -16,536 +16,769 @@
   {
    "nr": 1,
    "rol": "titel",
-   "tekst": "Welkom in deze dienst vanuit de Grote Kerk Aanvang: 09:00 uur Ds. P.D. Teeuw Serie ‘Hebreeën’ (4): Zullen we ooit rust hebben?"
+   "tekst": "Welkom in deze dienst vanuit de Grote Kerk Aanvang: 09:00 uur Ds. P.D. Teeuw Serie ‘Hebreeën’ (4): Zullen we ooit rust hebben?",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 2,
    "rol": "orde_van_dienst",
-   "tekst": "Orde van dienst Ps 111: 2 Ps 134: 3 Ps 95: 1, 2 Ps 95: 5, 6, 7 Ps 95: 3, 4 Ps 116: 4 Ps 105: 5 Ps 36: 2 Hebreeën 3: 7 – 4: 13"
+   "tekst": "Orde van dienst Ps 111: 2 Ps 134: 3 Ps 95: 1, 2 Ps 95: 5, 6, 7 Ps 95: 3, 4 Ps 116: 4 Ps 105: 5 Ps 36: 2 Hebreeën 3: 7 – 4: 13",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 3,
    "rol": "mededeling",
-   "tekst": "Donderdag 27 februari programma | 09.30 – 11.30 Wie neem jij mee? We zoeken nog medewerkers om deze dag mogelijk te maken! Meld jij/u je aan? via echtbelangrijk"
+   "tekst": "Donderdag 27 februari programma | 09.30 – 11.30 Wie neem jij mee? We zoeken nog medewerkers om deze dag mogelijk te maken! Meld jij/u je aan? via echtbelangrijk",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 4,
    "rol": "mededeling",
-   "tekst": "Aanmelden: vanaf 1 maart, zie voor meer info de KerkKlets -app en het kerkblad Verbindingsdag 2025 Wanneer: alleen zaterdag 5 juli We starten om 13:00 uur tot o"
+   "tekst": "Aanmelden: vanaf 1 maart, zie voor meer info de KerkKlets -app en het kerkblad Verbindingsdag 2025 Wanneer: alleen zaterdag 5 juli We starten om 13:00 uur tot o",
+   "leeg": false,
+   "plaatjes": 2
   },
   {
    "nr": 5,
    "rol": "collecte",
-   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm"
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 6,
    "rol": "collecte",
-   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees"
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 7,
    "rol": "orde_van_dienst",
-   "tekst": "Orde van dienst Ps 111: 2 Ps 134: 3 Ps 95: 1, 2 Ps 95: 5, 6, 7 Ps 95: 3, 4 Ps 116: 4 Ps 105: 5 Ps 36: 2 Hebreeën 3 : 7 t/m 4 : 13"
+   "tekst": "Orde van dienst Ps 111: 2 Ps 134: 3 Ps 95: 1, 2 Ps 95: 5, 6, 7 Ps 95: 3, 4 Ps 116: 4 Ps 105: 5 Ps 36: 2 Hebreeën 3 : 7 t/m 4 : 13",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 8,
    "rol": "welkom",
-   "tekst": "Welkom in deze dienst Voorganger: Ds. P.D. Teeuw Organist: Jan Dekker"
+   "tekst": "Welkom in deze dienst Voorganger: Ds. P.D. Teeuw Organist: Jan Dekker",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 9,
    "rol": "vast",
-   "tekst": "Welkom en mededelingen"
+   "tekst": "Welkom en mededelingen",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 10,
    "rol": "lied_titel",
-   "tekst": "Psalm 111: 2"
+   "tekst": "Psalm 111: 2",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 11,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 12,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 13,
    "rol": "vast",
-   "tekst": "Stil gebed, votum en groet"
+   "tekst": "Stil gebed, votum en groet",
+   "leeg": false,
+   "plaatjes": 2
   },
   {
    "nr": 14,
    "rol": "lied_titel",
-   "tekst": "Psalm 95: 1, 2"
+   "tekst": "Psalm 95: 1, 2",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 15,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 16,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 17,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 18,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 19,
    "rol": "wet",
-   "tekst": "De Wet van God"
+   "tekst": "De Wet van God",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 20,
    "rol": "geloofsbelijdenis",
-   "tekst": "Geloofsbelijdenis"
+   "tekst": "Geloofsbelijdenis",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 21,
    "rol": "lied_titel",
-   "tekst": "Psalm 95 : 3, 4"
+   "tekst": "Psalm 95 : 3, 4",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 22,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 23,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 24,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 25,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 26,
    "rol": "vast",
-   "tekst": "G ebed"
+   "tekst": "G ebed",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 27,
    "rol": "schriftlezing_titel",
-   "tekst": "Schriftlezing Hebreeën 3 : 7 t/m 4 : 13"
+   "tekst": "Schriftlezing Hebreeën 3 : 7 t/m 4 : 13",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 28,
    "rol": "bijbeltekst",
-   "tekst": "7 Daarom, zoals de Heilige Geest zegt: Heden, indien u Zijn stem hoort, 8 verhard dan uw hart niet, zoals bij de verbittering, op de dag van de verzoeking in de"
+   "tekst": "7 Daarom, zoals de Heilige Geest zegt: Heden, indien u Zijn stem hoort, 8 verhard dan uw hart niet, zoals bij de verbittering, op de dag van de verzoeking in de",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 29,
    "rol": "bijbeltekst",
-   "tekst": "veertig jaar lang. 10 Daarom ben Ik toornig geworden op dat geslacht en heb gesproken: Altijd dwalen zij met hun hart, en zij hebben Mijn wegen niet gekend. 11 "
+   "tekst": "veertig jaar lang. 10 Daarom ben Ik toornig geworden op dat geslacht en heb gesproken: Altijd dwalen zij met hun hart, en zij hebben Mijn wegen niet gekend. 11 ",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 30,
    "rol": "bijbeltekst",
-   "tekst": "iemand van u een verdorven hart zal zijn, vol ongeloof, om daardoor afvallig te worden van de levende God; 13 maar vermaan elkaar elke dag, zolang men van een h"
+   "tekst": "iemand van u een verdorven hart zal zijn, vol ongeloof, om daardoor afvallig te worden van de levende God; 13 maar vermaan elkaar elke dag, zolang men van een h",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 31,
    "rol": "bijbeltekst",
-   "tekst": "hebben deel aan Christus gekregen, als wij tenminste het beginsel van de vaste grond van het geloof tot het einde toe onwrikbaar vasthouden, 15 terwijl er wordt"
+   "tekst": "hebben deel aan Christus gekregen, als wij tenminste het beginsel van de vaste grond van het geloof tot het einde toe onwrikbaar vasthouden, 15 terwijl er wordt",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 32,
    "rol": "bijbeltekst",
-   "tekst": "16 Want hoewel sommigen die stem gehoord hadden, hebben zij Hem verbitterd, maar niet allen die onder leiding van Mozes uit Egypte waren getrokken. 17 Op wie is"
+   "tekst": "16 Want hoewel sommigen die stem gehoord hadden, hebben zij Hem verbitterd, maar niet allen die onder leiding van Mozes uit Egypte waren getrokken. 17 Op wie is",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 33,
    "rol": "bijbeltekst",
-   "tekst": "lichamen zijn gevallen in de woestijn? 18 En aan wie heeft Hij gezworen dat zij Zijn rust niet zouden binnengaan, dan aan hen die ongehoorzaam geweest waren? 19"
+   "tekst": "lichamen zijn gevallen in de woestijn? 18 En aan wie heeft Hij gezworen dat zij Zijn rust niet zouden binnengaan, dan aan hen die ongehoorzaam geweest waren? 19",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 34,
    "rol": "bijbeltekst",
-   "tekst": "dat iemand van u ooit schijnt achter te blijven, terwijl de belofte om in Zijn rust binnen te gaan nog van kracht is. 2 Want ook aan ons is het Evangelie verkon"
+   "tekst": "dat iemand van u ooit schijnt achter te blijven, terwijl de belofte om in Zijn rust binnen te gaan nog van kracht is. 2 Want ook aan ons is het Evangelie verkon",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 35,
    "rol": "bijbeltekst",
-   "tekst": "hen die het hoorden. 3 Wij die tot geloof gekomen zijn, gaan immers de rust binnen, zoals Hij gezegd heeft: Daarom heb Ik in Mijn toorn gezworen: Mijn rust zull"
+   "tekst": "hen die het hoorden. 3 Wij die tot geloof gekomen zijn, gaan immers de rust binnen, zoals Hij gezegd heeft: Daarom heb Ik in Mijn toorn gezworen: Mijn rust zull",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 36,
    "rol": "bijbeltekst",
-   "tekst": "4 Want Hij heeft ergens over de zevende dag als volgt gesproken: En God heeft op de zevende dag van al Zijn werken gerust. 5 En op deze plaats opnieuw: Zij zull"
+   "tekst": "4 Want Hij heeft ergens over de zevende dag als volgt gesproken: En God heeft op de zevende dag van al Zijn werken gerust. 5 En op deze plaats opnieuw: Zij zull",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 37,
    "rol": "bijbeltekst",
-   "tekst": "Evangelie eerst verkondigd was, niet binnengegaan zijn vanwege hun ongehoorzaamheid, 7 bepaalt Hij opnieuw een zekere dag, namelijk heden, wanneer Hij zo lange "
+   "tekst": "Evangelie eerst verkondigd was, niet binnengegaan zijn vanwege hun ongehoorzaamheid, 7 bepaalt Hij opnieuw een zekere dag, namelijk heden, wanneer Hij zo lange ",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 38,
    "rol": "bijbeltekst",
-   "tekst": "hart niet. 8 Want als Jozua hen al in de rust gebracht had, zou God daarna niet gesproken hebben over een andere dag. 9 Er blijft dus nog een sabbatsrust over v"
+   "tekst": "hart niet. 8 Want als Jozua hen al in de rust gebracht had, zou God daarna niet gesproken hebben over een andere dag. 9 Er blijft dus nog een sabbatsrust over v",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 39,
    "rol": "bijbeltekst",
-   "tekst": "van de Zijne. 11 Laten wij ons dan beijveren om die rust binnen te gaan, opdat niemand door het volgen van dit voorbeeld van ongehoorzaamheid ten val zal komen."
+   "tekst": "van de Zijne. 11 Laten wij ons dan beijveren om die rust binnen te gaan, opdat niemand door het volgen van dit voorbeeld van ongehoorzaamheid ten val zal komen.",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 40,
    "rol": "bijbeltekst",
-   "tekst": "en het dringt door tot op de scheiding van ziel en geest, van gewrichten en merg, en het oordeelt de overleggingen en gedachten van het hart. 13 En er is geen s"
+   "tekst": "en het dringt door tot op de scheiding van ziel en geest, van gewrichten en merg, en het oordeelt de overleggingen en gedachten van het hart. 13 En er is geen s",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 41,
    "rol": "bijbeltekst",
-   "tekst": "Wie wij rekenschap hebben af te leggen."
+   "tekst": "Wie wij rekenschap hebben af te leggen.",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 42,
    "rol": "vast",
-   "tekst": ""
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
   },
   {
    "nr": 43,
    "rol": "vast",
-   "tekst": "Formulier Bediening Heilige Doop"
+   "tekst": "Formulier Bediening Heilige Doop",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 44,
    "rol": "vast",
-   "tekst": "Formulier om de Heilige Doop te bedienen aan de kleine kinderen van de gelovigen De hoofdsom van de leer van de Heilige Doop omvat de volgende drie delen."
+   "tekst": "Formulier om de Heilige Doop te bedienen aan de kleine kinderen van de gelovigen De hoofdsom van de leer van de Heilige Doop omvat de volgende drie delen.",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 45,
    "rol": "vast",
-   "tekst": "In de eerste plaats zijn wij met onze kinderen in zonde ontvangen en geboren. Daarom zijn wij mensen op wie de toorn van God rust, zodat wij in Zijn rijk niet k"
+   "tekst": "In de eerste plaats zijn wij met onze kinderen in zonde ontvangen en geboren. Daarom zijn wij mensen op wie de toorn van God rust, zodat wij in Zijn rijk niet k",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 46,
    "rol": "vast",
-   "tekst": "Zo worden wij geroepen om een afkeer van onze zonde te hebben, ons voor God te verootmoedigen en onze reiniging en zaligheid buiten onszelf te zoeken. In de twe"
+   "tekst": "Zo worden wij geroepen om een afkeer van onze zonde te hebben, ons voor God te verootmoedigen en onze reiniging en zaligheid buiten onszelf te zoeken. In de twe",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 47,
    "rol": "vast",
-   "tekst": "in de Naam van de Vader en van de Zoon en van de Heilige Geest Als wij gedoopt worden in de Naam van de Vader, betuigt en verzegelt ons God de Vader dat Hij met"
+   "tekst": "in de Naam van de Vader en van de Zoon en van de Heilige Geest Als wij gedoopt worden in de Naam van de Vader, betuigt en verzegelt ons God de Vader dat Hij met",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 48,
    "rol": "vast",
-   "tekst": "Daarom wil Hij ons met al het goede verzorgen, al het kwade van ons weren of dat kwade voor ons doen meewerken ten goede. Als wij gedoopt worden in de Naam van "
+   "tekst": "Daarom wil Hij ons met al het goede verzorgen, al het kwade van ons weren of dat kwade voor ons doen meewerken ten goede. Als wij gedoopt worden in de Naam van ",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 49,
    "rol": "vast",
-   "tekst": "Zo worden wij van al onze zonden bevrijd en rechtvaardig voor God gerekend. Als wij gedoopt worden in de Naam van de Heilige Geest, verzekert ons de Heilige Gee"
+   "tekst": "Zo worden wij van al onze zonden bevrijd en rechtvaardig voor God gerekend. Als wij gedoopt worden in de Naam van de Heilige Geest, verzekert ons de Heilige Gee",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 50,
    "rol": "vast",
-   "tekst": "Zo wil Hij ons schenken wat wij in Christus hebben, namelijk de afwassing van onze zonde en de dagelijkse vernieuwing van ons leven, totdat wij uiteindelijk in "
+   "tekst": "Zo wil Hij ons schenken wat wij in Christus hebben, namelijk de afwassing van onze zonde en de dagelijkse vernieuwing van ons leven, totdat wij uiteindelijk in ",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 51,
    "rol": "vast",
-   "tekst": "In de derde plaats, omdat elk verbond twee kanten in zich heeft, worden wij door God door middel van de doop opgeroepen en verplicht tot een nieuwe gehoorzaamhe"
+   "tekst": "In de derde plaats, omdat elk verbond twee kanten in zich heeft, worden wij door God door middel van de doop opgeroepen en verplicht tot een nieuwe gehoorzaamhe",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 52,
    "rol": "vast",
-   "tekst": "Dit betekent dat wij innig verbonden zijn met deze enige God – Vader, Zoon en Heilige Geest – Hem vertrouwen en liefhebben met heel ons hart, met heel onze ziel"
+   "tekst": "Dit betekent dat wij innig verbonden zijn met deze enige God – Vader, Zoon en Heilige Geest – Hem vertrouwen en liefhebben met heel ons hart, met heel onze ziel",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 53,
    "rol": "vast",
-   "tekst": "wandelen. En wanneer wij soms uit zwakheid in zonden vallen, moeten wij aan Gods genade niet twijfelen, en ook niet in zonde blijven liggen. De doop is immers e"
+   "tekst": "wandelen. En wanneer wij soms uit zwakheid in zonden vallen, moeten wij aan Gods genade niet twijfelen, en ook niet in zonde blijven liggen. De doop is immers e",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 54,
    "rol": "vast",
-   "tekst": "Hoewel onze kleine kinderen dit alles niet begrijpen, mogen we hen toch niet van de doop uitsluiten. Want zonder dat zij het weten, hebben zij ook deel aan de v"
+   "tekst": "Hoewel onze kleine kinderen dit alles niet begrijpen, mogen we hen toch niet van de doop uitsluiten. Want zonder dat zij het weten, hebben zij ook deel aan de v",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 55,
    "rol": "vast",
-   "tekst": "Immers, wat God zegt tot Abraham, de vader van alle gelovigen, geldt ook voor ons en onze kinderen: ‘Ik zal Mijn verbond maken tussen Mij, u en uw nageslacht na"
+   "tekst": "Immers, wat God zegt tot Abraham, de vader van alle gelovigen, geldt ook voor ons en onze kinderen: ‘Ik zal Mijn verbond maken tussen Mij, u en uw nageslacht na",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 56,
    "rol": "vast",
-   "tekst": "Hetzelfde verklaart Petrus met deze woorden: ‘Want voor u is de belofte en voor uw kinderen en voor allen die veraf zijn, zovelen als de Heere, onze God, ertoe "
+   "tekst": "Hetzelfde verklaart Petrus met deze woorden: ‘Want voor u is de belofte en voor uw kinderen en voor allen die veraf zijn, zovelen als de Heere, onze God, ertoe ",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 57,
    "rol": "vast",
-   "tekst": "gerechtigheid van het geloof. Zo heeft ook Christus de kinderen omhelsd, de handen opgelegd en gezegend. Omdat (onder het nieuwe verbond) de doop in plaats van "
+   "tekst": "gerechtigheid van het geloof. Zo heeft ook Christus de kinderen omhelsd, de handen opgelegd en gezegend. Omdat (onder het nieuwe verbond) de doop in plaats van ",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 58,
    "rol": "vast",
-   "tekst": "De ouders hebben de plicht hun kinderen bij het opgroeien hierin uitvoeriger te onderwijzen. Opdat wij deze heilige instellingen van God tot Zijn eer, tot onze "
+   "tekst": "De ouders hebben de plicht hun kinderen bij het opgroeien hierin uitvoeriger te onderwijzen. Opdat wij deze heilige instellingen van God tot Zijn eer, tot onze ",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 59,
    "rol": "vast",
-   "tekst": "G ebed"
+   "tekst": "G ebed",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 60,
    "rol": "vast",
-   "tekst": ""
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
   },
   {
    "nr": 61,
    "rol": "lied_titel",
-   "tekst": "Psalm 105: 5"
+   "tekst": "Psalm 105: 5",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 62,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 63,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 64,
    "rol": "vast",
-   "tekst": ""
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
   },
   {
    "nr": 65,
    "rol": "doop_namen",
-   "tekst": "Bediening Heilige Doop Viennaly"
+   "tekst": "Bediening Heilige Doop Viennaly",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 66,
    "rol": "vast",
-   "tekst": ""
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
   },
   {
    "nr": 67,
    "rol": "lied_titel",
-   "tekst": "Psalm 134: 3"
+   "tekst": "Psalm 134: 3",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 68,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 69,
    "rol": "lied_titel",
-   "tekst": "Psalm 95 : 5, 6, 7"
+   "tekst": "Psalm 95 : 5, 6, 7",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 70,
    "rol": "collecte",
-   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm"
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 71,
    "rol": "collecte",
-   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees"
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 72,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 73,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 74,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 75,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 76,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 77,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 78,
    "rol": "verkondiging",
-   "tekst": "Verkondiging Hebreeën 4 vers 3a"
+   "tekst": "Verkondiging Hebreeën 4 vers 3a",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 79,
    "rol": "kerntekst",
-   "tekst": "Kerntekst Hebreeën 4 vers 3a 3 Wij die tot geloof gekomen zijn, gaan immers de rust binnen, zoals Hij gezegd heeft: Daarom heb Ik in Mijn toorn gezworen: Mijn r"
+   "tekst": "Kerntekst Hebreeën 4 vers 3a 3 Wij die tot geloof gekomen zijn, gaan immers de rust binnen, zoals Hij gezegd heeft: Daarom heb Ik in Mijn toorn gezworen: Mijn r",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 80,
    "rol": "thema",
-   "tekst": "Serie ‘Hebreeën’ (4): Zullen we ooit rust hebben?"
+   "tekst": "Serie ‘Hebreeën’ (4): Zullen we ooit rust hebben?",
+   "leeg": false,
+   "plaatjes": 0
   },
   {
    "nr": 81,
    "rol": "vast",
-   "tekst": ""
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
   },
   {
    "nr": 82,
    "rol": "lied_titel",
-   "tekst": "Psalm 116: 4"
+   "tekst": "Psalm 116: 4",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 83,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 84,
    "rol": "vast",
-   "tekst": "Dankgebed"
+   "tekst": "Dankgebed",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 85,
    "rol": "lied_titel",
-   "tekst": "Psalm 36 : 2"
+   "tekst": "Psalm 36 : 2",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 86,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 87,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 88,
    "rol": "lied_vers",
-   "tekst": ""
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 89,
    "rol": "vast",
-   "tekst": "Zegen"
+   "tekst": "Zegen",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 90,
    "rol": "vast",
-   "tekst": ""
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
   },
   {
    "nr": 91,
    "rol": "collecte",
-   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm"
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 92,
    "rol": "collecte",
-   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees"
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Leerstoelfonds GB Kerkrentmees",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 93,
    "rol": "mededeling",
-   "tekst": "Donderdag 27 februari programma | 09.30 – 11.30 Wie neem jij mee? We zoeken nog medewerkers om deze dag mogelijk te maken! Meld jij/u je aan? via echtbelangrijk"
+   "tekst": "Donderdag 27 februari programma | 09.30 – 11.30 Wie neem jij mee? We zoeken nog medewerkers om deze dag mogelijk te maken! Meld jij/u je aan? via echtbelangrijk",
+   "leeg": false,
+   "plaatjes": 1
   },
   {
    "nr": 94,
    "rol": "mededeling",
-   "tekst": "Aanmelden: vanaf 1 maart, zie voor meer info de KerkKlets -app en het kerkblad Verbindingsdag 2025 Wanneer: alleen zaterdag 5 juli We starten om 13:00 uur tot o"
+   "tekst": "Aanmelden: vanaf 1 maart, zie voor meer info de KerkKlets -app en het kerkblad Verbindingsdag 2025 Wanneer: alleen zaterdag 5 juli We starten om 13:00 uur tot o",
+   "leeg": false,
+   "plaatjes": 2
   },
   {
    "nr": 95,
    "rol": "vast",
-   "tekst": ""
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
   }
  ],
  "liedplekken": [
   {
    "naam": "Voorzang",
    "titel_dia": 10,
+   "titel_dias": [
+    10
+   ],
    "vers_dias": [
     11,
     12
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 111: 2",
-   "voorzang": true
+   "voorzang": true,
+   "nummer": 111
   },
   {
    "naam": "Lied 2 (na Stil gebed, votum en groet)",
    "titel_dia": 14,
+   "titel_dias": [
+    14
+   ],
    "vers_dias": [
     15,
     16,
     17,
     18
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 95: 1, 2",
-   "voorzang": false
+   "voorzang": false,
+   "nummer": 95
   },
   {
    "naam": "Lied 3 (na Geloofsbelijdenis)",
    "titel_dia": 21,
+   "titel_dias": [
+    21
+   ],
    "vers_dias": [
     22,
     23,
     24,
     25
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 95 : 3, 4",
-   "voorzang": false
+   "voorzang": false,
+   "nummer": 95
   },
   {
    "naam": "Lied 4 (na Gebed)",
    "titel_dia": 61,
+   "titel_dias": [
+    61
+   ],
    "vers_dias": [
     62,
     63
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 105: 5",
-   "voorzang": false
+   "voorzang": false,
+   "nummer": 105
   },
   {
    "naam": "Lied 5 (na Bediening Heilige Doop)",
    "titel_dia": 67,
+   "titel_dias": [
+    67
+   ],
    "vers_dias": [
     68
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 134: 3",
-   "voorzang": false
+   "voorzang": false,
+   "nummer": 134
   },
   {
    "naam": "Lied 6 (na Bediening Heilige Doop)",
    "titel_dia": 69,
+   "titel_dias": [
+    69
+   ],
    "vers_dias": [
     72,
     73,
@@ -554,28 +787,49 @@
     76,
     77
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 95 : 5, 6, 7",
-   "voorzang": false
+   "voorzang": false,
+   "nummer": 95
   },
   {
    "naam": "Lied 7 (na Preek)",
    "titel_dia": 82,
+   "titel_dias": [
+    82
+   ],
    "vers_dias": [
     83
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 116: 4",
-   "voorzang": false
+   "voorzang": false,
+   "nummer": 116
   },
   {
    "naam": "Lied 8 (na Dankgebed)",
    "titel_dia": 85,
+   "titel_dias": [
+    85
+   ],
    "vers_dias": [
     86,
     87,
     88
    ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
    "voorbeeld": "Psalm 36 : 2",
-   "voorzang": false
+   "voorzang": false,
+   "nummer": 36
   }
  ]
 }

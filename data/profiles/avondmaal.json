@@ -1,0 +1,942 @@
+{
+ "slug": "avondmaal",
+ "label": "Heilig Avondmaal",
+ "kind": "voorbeeld",
+ "engine": "rollen",
+ "template_file": "templates/avondmaal_voorbeeld.pptx",
+ "herken_woorden": [
+  "viering heilig avondmaal",
+  "viering van het heilig avondmaal",
+  "bij de bediening",
+  "voorbereiding tafel",
+  "bediening heilig avondmaal"
+ ],
+ "dias": [
+  {
+   "nr": 1,
+   "rol": "titel",
+   "tekst": "Welkom in deze dienst vanuit de Maranatha Kerk Aanvang: 08:45 uur Ds. P.D. Teeuw Serie ‘Hebreeën’ (3): Meer dan Mozes",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 2,
+   "rol": "orde_van_dienst",
+   "tekst": "Orde van dienst Ps 42: 5 Ps 103: 5, 7 Ps 77: 4, 6, 11 Ps 42: 1 Ps 25: 5 Ps 43: 1, 2, 3, 4 Ps 103: 3, 4 Ps 97: 7 Hebreeën 3: 1-6",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 3,
+   "rol": "collecte",
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 4,
+   "rol": "mededeling",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 5,
+   "rol": "collecte",
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Avondmaalscollecte Stichting W",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 6,
+   "rol": "orde_van_dienst",
+   "tekst": "Orde van dienst Ps 42: 5 Ps 103: 5, 7 Ps 77: 4, 6, 11 Ps 42: 1 Ps 25: 5 Ps 43: 1, 2, 3, 4 Ps 103: 3, 4 Ps 97: 7 Hebreeën 3: 1-6",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 7,
+   "rol": "welkom",
+   "tekst": "Welkom in deze dienst Voorganger: Ds. P.D. Teeuw Organist: Jan Dekker",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 8,
+   "rol": "vast",
+   "tekst": "Welkom en mededelingen",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 9,
+   "rol": "lied_titel",
+   "tekst": "Psalm 42: 5 Serie ‘Hebreeën’ (2): Maar wij zien Jezus",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 10,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 11,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 12,
+   "rol": "vast",
+   "tekst": "Stil gebed, votum en groet",
+   "leeg": false,
+   "plaatjes": 2
+  },
+  {
+   "nr": 13,
+   "rol": "lied_titel",
+   "tekst": "Psalm 77: 4, 6, 11",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 14,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 15,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 16,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 17,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 18,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 19,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 20,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 21,
+   "rol": "wet",
+   "tekst": "De Wet van God",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 22,
+   "rol": "geloofsbelijdenis",
+   "tekst": "Geloofsbelijdenis",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 23,
+   "rol": "lied_titel",
+   "tekst": "Psalm 25: 5",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 24,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 25,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 26,
+   "rol": "vast",
+   "tekst": "Gebed",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 27,
+   "rol": "schriftlezing_titel",
+   "tekst": "Schriftlezing Hebreeën 3: 1-6",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 28,
+   "rol": "bijbeltekst",
+   "tekst": "Hebreeën 3 : 1 - 6",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 29,
+   "rol": "bijbeltekst",
+   "tekst": "1 Daarom , heilige broeders , deelgenoten aan de hemelse roeping , let op de Apostel en Hogepriester van onze belijdenis : Christus Jezus . 2 Hij is getrouw aan",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 30,
+   "rol": "bijbeltekst",
+   "tekst": "meer heerlijkheid waard geacht dan Mozes, evenals hij die het huis gebouwd heeft , meer eer ontvangt dan het huis zelf . 4 Immers, elk huis wordt door iemand ge",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 31,
+   "rol": "bijbeltekst",
+   "tekst": "dienaar, om te getuigen van wat later gesproken zou worden; 6 Christus echter is getrouw over Zijn huis als Zoon. Zijn huis zijn wij, als wij tenminste de vrijm",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 32,
+   "rol": "kerntekst",
+   "tekst": "Kerntekst 3 Want Christus is zoveel meer heerlijkheid waard geacht dan Mozes, evenals hij die het huis gebouwd heeft, meer eer ontvangt dan het huis zelf. Hebre",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 33,
+   "rol": "thema",
+   "tekst": "Serie ‘Hebreeën’ (3): Meer dan Mozes",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 34,
+   "rol": "lied_titel",
+   "tekst": "Psalm 103: 3, 4",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 35,
+   "rol": "collecte",
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 36,
+   "rol": "mededeling",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 37,
+   "rol": "collecte",
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Avondmaalscollecte Stichting W",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 38,
+   "rol": "lied_titel",
+   "tekst": "Psalm 103: 3, 4",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 39,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 40,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 41,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 42,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 43,
+   "rol": "verkondiging",
+   "tekst": "Verkondiging Hebreeën 3: 1-6",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 44,
+   "rol": "kerntekst",
+   "tekst": "Kerntekst 3 Want Christus is zoveel meer heerlijkheid waard geacht dan Mozes, evenals hij die het huis gebouwd heeft, meer eer ontvangt dan het huis zelf. Hebre",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 45,
+   "rol": "thema",
+   "tekst": "Serie ‘Hebreeën’ (3): Meer dan Mozes",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 46,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 47,
+   "rol": "lied_titel",
+   "tekst": "Psalm 103: 5, 7",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 48,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 49,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 50,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 51,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 52,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 53,
+   "rol": "vast",
+   "tekst": "Vervolg lezing Formulier om het Heilig Avondmaal te vieren",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 54,
+   "rol": "vast",
+   "tekst": "Laten we nu vervolgens ook overdenken met welke bedoeling de Heere voor ons het Avondmaal heeft ingesteld, namelijk dat wij dit doen tot Zijn gedachtenis. Wij z",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 55,
+   "rol": "vast",
+   "tekst": "Wij vertrouwen allereerst in ons hart ten volle, dat onze Heere Jezus Christus – volgens de beloften die vanaf het begin aan de vaderen in het Oude Testament ge",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 56,
+   "rol": "vast",
+   "tekst": "vanaf het begin van Zijn menswording tot aan het einde van Zijn leven op aarde voor ons gedragen. Hij heeft voor ons alle gehoorzaamheid aan Gods wet en de gere",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 57,
+   "rol": "vast",
+   "tekst": "Daar werd Hij gebonden, opdat Hij ons zou ontbinden. Daarna heeft Hij onnoemelijk veel smaad geleden, opdat wij nooit meer te schande zouden worden. Hij is onsc",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 58,
+   "rol": "vast",
+   "tekst": "opdat Hij de schuldbrief van onze zonden daaraan zou hechten. Zo heeft Hij de vervloeking van ons op Zich geladen, opdat Hij ons met Zijn zegen zou vervullen. H",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 59,
+   "rol": "vast",
+   "tekst": "stem riep: ‘Mijn God! Mijn God! Waarom hebt U Mij verlaten?’ opdat wij door God aangenomen en nooit meer door Hem verlaten zouden worden. Ten slotte heeft Hij m",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 60,
+   "rol": "vast",
+   "tekst": "Opdat wij nu vast en zeker zouden geloven dat wij tot dit genadeverbond behoren, nam de Heere Jezus tijdens Zijn laatste Avondmaal het brood, dankte, brak het e",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 61,
+   "rol": "vast",
+   "tekst": "Evenzo nam Hij na het Avondmaal de drinkbeker, dankte, gaf hun die en zei: ‘Drink allen daaruit. Deze drinkbeker is het nieuwe verbond in Mijn bloed, dat voor u",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 62,
+   "rol": "vast",
+   "tekst": "Dat betekent: zo dikwijls als u van dit brood eet en uit deze beker drinkt, wordt u door dit betrouwbare teken en onderpand herinnerd aan en verzekerd van Mijn ",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 63,
+   "rol": "vast",
+   "tekst": "omdat u anders de eeuwige dood had moeten sterven. Met Mijn gekruisigd lichaam en vergoten bloed voed Ik uw hongerige en dorstige zielen tot het eeuwige leven, ",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 64,
+   "rol": "vast",
+   "tekst": "Uit deze instelling van het Heilig Avondmaal door onze Heere Jezus Christus wordt ons duidelijk dat Hij ons geloof en vertrouwen richt op Zijn volkomen offer, d",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 65,
+   "rol": "vast",
+   "tekst": "Hij voor onze hongerige en dorstige zielen tot ware spijs en drank voor het eeuwige leven geworden. Immers, door Zijn dood heeft Hij de oorzaak van onze eeuwige",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 66,
+   "rol": "vast",
+   "tekst": "Zo hebben wij door die Geest – Die woont in Christus, het Hoofd, en in ons, Zijn leden – met Hem waarachtige gemeenschap en krijgen wij deel aan al Zijn weldade",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 67,
+   "rol": "vast",
+   "tekst": "broederlijke liefde verbonden worden, zoals de heilige apostel spreekt: ‘Omdat het brood één is, zijn wij, die velen zijn, één lichaam, want wij allen hebben de",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 68,
+   "rol": "vast",
+   "tekst": "geperste druiven vloeit één en dezelfde wijn en drank die zich tot één geheel mengt. Zo zullen wij allen, die door het waarachtige geloof in Christus ingelijfd ",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 69,
+   "rol": "vast",
+   "tekst": "Die ons tevoren zo bijzonder heeft liefgehad. Dit zullen wij niet alleen met woorden, maar ook met daden aan elkaar bewijzen. Daartoe helpe ons de almachtige en",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 70,
+   "rol": "vast",
+   "tekst": "Laten wij nu, opdat wij dit alles mogen ontvangen, ons voor God verootmoedigen en Hem met waarachtig geloof om Zijn genade aanroepen.",
+   "leeg": false,
+   "plaatjes": 0
+  },
+  {
+   "nr": 71,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 72,
+   "rol": "lied_titel",
+   "tekst": "Bij voorbereiding tafel Psalm 42: 1",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 73,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 74,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 75,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 76,
+   "rol": "vast",
+   "tekst": "Stil gebed",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 77,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 78,
+   "rol": "vast",
+   "tekst": "Viering Heilig Avondmaal",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 79,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 80,
+   "rol": "lied_titel",
+   "tekst": "Bij de bediening Psalm 43: 1, 2, 3, 4",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 81,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 82,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 83,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 84,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 85,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 86,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 87,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 88,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 89,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 90,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 91,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 92,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 93,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 94,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 95,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 96,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 97,
+   "rol": "vast",
+   "tekst": "Dankgebed",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 98,
+   "rol": "lied_titel",
+   "tekst": "Psalm 97 : 7",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 99,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 100,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 101,
+   "rol": "lied_vers",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 102,
+   "rol": "vast",
+   "tekst": "Zegen",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 103,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 104,
+   "rol": "collecte",
+   "tekst": "Collecten De penningmeesters van Diaconie en College van Kerkrentmeesters stellen het op prijs als u de collecten digitaal wilt voldoen. U kunt hierbij gebruikm",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 105,
+   "rol": "mededeling",
+   "tekst": "",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 106,
+   "rol": "collecte",
+   "tekst": "Collecten U kunt de Kerk App gebruiken om te “ geven ” of de QR code gebruiken om direct naar de collecten te gaan op de website. Avondmaalscollecte Stichting W",
+   "leeg": false,
+   "plaatjes": 1
+  },
+  {
+   "nr": 107,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  },
+  {
+   "nr": 108,
+   "rol": "vast",
+   "tekst": "",
+   "leeg": true,
+   "plaatjes": 0
+  }
+ ],
+ "liedplekken": [
+  {
+   "naam": "Voorzang",
+   "titel_dia": 9,
+   "titel_dias": [
+    9
+   ],
+   "vers_dias": [
+    10,
+    11
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 42: 5 Serie ‘Hebreeën’ (2): Maar wij zien Jezus",
+   "voorzang": true,
+   "nummer": 42
+  },
+  {
+   "naam": "Lied 2 (na Stil gebed, votum en groet)",
+   "titel_dia": 13,
+   "titel_dias": [
+    13
+   ],
+   "vers_dias": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 77: 4, 6, 11",
+   "voorzang": false,
+   "nummer": 77
+  },
+  {
+   "naam": "Lied 3 (na Geloofsbelijdenis)",
+   "titel_dia": 23,
+   "titel_dias": [
+    23
+   ],
+   "vers_dias": [
+    24,
+    25
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 25: 5",
+   "voorzang": false,
+   "nummer": 25
+  },
+  {
+   "naam": "Lied 4 (na Preek)",
+   "titel_dia": 34,
+   "titel_dias": [
+    34,
+    38
+   ],
+   "vers_dias": [
+    39,
+    40,
+    41,
+    42
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 103: 3, 4",
+   "voorzang": false,
+   "nummer": 103
+  },
+  {
+   "naam": "Lied 5 (na Preek)",
+   "titel_dia": 47,
+   "titel_dias": [
+    47
+   ],
+   "vers_dias": [
+    48,
+    49,
+    50,
+    51
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 103: 5, 7",
+   "voorzang": false,
+   "nummer": 103
+  },
+  {
+   "naam": "Lied 6 (na Laten wij nu, opdat wij dit alles mogen)",
+   "titel_dia": 72,
+   "titel_dias": [
+    72
+   ],
+   "vers_dias": [
+    73,
+    74
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Bij voorbereiding tafel Psalm 42: 1",
+   "voorzang": false,
+   "nummer": 42
+  },
+  {
+   "naam": "Lied 7 (na Viering Heilig Avondmaal)",
+   "titel_dia": 80,
+   "titel_dias": [
+    80
+   ],
+   "vers_dias": [
+    82,
+    83,
+    85,
+    86,
+    88,
+    89,
+    91,
+    92,
+    94,
+    95
+   ],
+   "leeg_dias": [
+    81,
+    84,
+    87,
+    90,
+    93
+   ],
+   "leeg_voor_eerste": true,
+   "leeg_tussen": true,
+   "weg_titels": [],
+   "voorbeeld": "Bij de bediening Psalm 43: 1, 2, 3, 4",
+   "voorzang": false,
+   "nummer": 43
+  },
+  {
+   "naam": "Lied 8 (na Dankgebed)",
+   "titel_dia": 98,
+   "titel_dias": [
+    98
+   ],
+   "vers_dias": [
+    99,
+    100,
+    101
+   ],
+   "leeg_dias": [],
+   "leeg_voor_eerste": false,
+   "leeg_tussen": false,
+   "weg_titels": [],
+   "voorbeeld": "Psalm 97 : 7",
+   "voorzang": false,
+   "nummer": 97
+  }
+ ]
+}
